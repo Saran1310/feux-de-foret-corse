@@ -65,7 +65,7 @@ On imagine qu'à l'automne 2027, le SDIS 2A a pris une mauvaise décision à cau
 | 2 | Une seule saison est lue comme une preuve, à un niveau qui a trop peu de jours. En 2025, le niveau 1 a 8 jours en 2A, aucun avec feu, et le niveau 2 avec les départements méditerranéens passe de +14,0 points en 2024 à +3,8 en 2025. | Haute : la mesure de 2027 est une saison, et les saisons varient de plus de 10 points. | Moyenne : la référence est abandonnée ou gardée à tort. | I2 : seuil plancher de 30 jours par niveau, intervalle de l'écart toujours affiché, les deux niveaux lus en même temps (comme dans l'objectif). |
 | 3 | Les feux de 2027 transmis par le SDIS 2A ne sont pas saisis comme ceux de la BDIFF (petits feux, dates) : l'écart vient de la saisie, pas du comportement des feux. | Moyenne. | Moyenne : la mesure d'octobre 2027 est faussée, mais elle est corrigée en 2028 avec la BDIFF. | Quelques feux relus avec le SDIS, comparaison avec la BDIFF en 2028, et test sur le fuseau horaire (moins de 1 point d'écart aux niveaux 1 et 2). |
 
-### Effets pervers et garde-fous
+### Effets pervers et garde-fous (K4)
 
 | Rubrique | Contenu |
 |---|---|
