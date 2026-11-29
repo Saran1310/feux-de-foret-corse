@@ -42,7 +42,7 @@
 | Easy | Oui : deux champs renseignés à 100 %, calcul automatique par `src/calcul_diagnostic.py`. La seule difficulté est d'obtenir les feux de 2027 auprès du SDIS 2A. |
 | Robust | Non seul : il monte à 100 % si on déclenche tous les jours. D'où le garde-fou I2 ci-dessous. |
 
-### Effets pervers et garde-fous
+### Effets pervers et garde-fous (K4)
 
 **Détournement 1 : déclencher tous les jours.** Par qui : celui qui présente le bilan, de bonne foi, pour "ne rien rater". Comment : abaisser le seuil au niveau 1. Effet : I1 passe à 100 % sans que le choix du seuil soit meilleur, et le dispositif est dilué sur tout l'été. **Garde-fou :** I2, le nombre de jours déclenchés par été, affiché à côté de I1 avec son plafond.
 
