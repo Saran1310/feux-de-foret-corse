@@ -209,7 +209,7 @@ Dernière mise à jour : 2026-11-20 (D-015 ajoutée, Q-7 tranchée)
 - **Raison :** D-015 demande une copie exacte de chaque export BDIFF en couche bronze. Sans ce fichier, la fiche S2 et la comparaison de la Q4 ne se refont pas depuis le dépôt (lineage). Il pèse 469 Ko, comme les autres exports.
 - **Conséquences :**
   - Le fichier couvre 2024 et 2025 seulement, pas 2006-2025 : la comparaison avec le reste de la France porte sur les deux saisons de la Météo des forêts.
-  - Il n'est pas chargé dans le pipeline (`src/pipeline.py` lit seulement le 2A et le 2B) et n'a pas de profil de qualité : à générer avec `src/profilage.py` avant tout usage dans le pipeline.
+  - Il n'est pas chargé dans le pipeline (`src/pipeline.py` lit seulement le 2A et le 2B) ; son profil de qualité est dans `docs/qualite/profil-bdiff-france.md`, généré avec `src/profilage.py`.
   - `src/donnees_brutes.py` décrit maintenant les exports quel que soit le nombre de lignes d'information en tête de fichier (2 pour l'export national, 3 pour ceux de la Corse), et le manifeste garde la date des fichiers inchangés.
   - Mêmes règles de licence que D-015 : source citée, droits de reproduction réservés et strictement limités, aucune utilisation commerciale.
 - **Liens :** D-012, D-013, D-015 ; tickets #102 et #107, pull request #106 ; `docs/donnees-brutes.md`
