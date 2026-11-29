@@ -2,7 +2,7 @@
 
 - **Séance :** UE01.B, S2 (construire un indicateur, le protéger)
 - **Objectif suivi :** `kpi/objectif-biolohf-tchatchoua.md` (ticket #72)
-- **Calculs :** `python src/calcul_diagnostic.py` (résultats dans `docs/qualite/calculs-diagnostic.md`), sur la Météo des forêts (`niveau_j1`) croisée avec l'export BDIFF de la Corse-du-Sud (type de feu "F"), du 4 juin au 1er octobre 2024 et 2025 : 240 jours, 139 feux. Chaque chiffre de cette fiche se trouve dans ce fichier de résultats : tableaux par niveau et par règle, « Detail par saison », « Jours declenches par ete » (moyennes par été) et « Feux hors de juin a septembre » (46,5 %).
+- **Calculs :** `python src/calcul_diagnostic.py --mdf data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz data/raw/mdf_2026.csv.gz --bdiff-2a data/raw/bdiff_2A_2006_2025.csv --bdiff-2b data/raw/bdiff_2B_2006_2025.csv --sortie docs/qualite/calculs-diagnostic.md` (résultats dans `docs/qualite/calculs-diagnostic.md`), sur la Météo des forêts (`niveau_j1`) croisée avec l'export BDIFF de la Corse-du-Sud (type de feu "F"), du 4 juin au 1er octobre 2024 et 2025 : 240 jours, 139 feux. Chaque chiffre de cette fiche se trouve dans ce fichier de résultats : tableaux par niveau et par règle, « Detail par saison », « Jours declenches par ete » (moyennes par été) et « Feux hors de juin a septembre » (46,5 %).
 
 ### I1 · Part des feux de l'été partis un jour déclenché (KPI principal)
 
@@ -42,7 +42,7 @@
 | Easy | Oui : deux champs renseignés à 100 %, calcul automatique par `src/calcul_diagnostic.py`. La seule difficulté est d'obtenir les feux de 2027 auprès du SDIS 2A. |
 | Robust | Non seul : il monte à 100 % si on déclenche tous les jours. D'où le garde-fou I2 ci-dessous. |
 
-### Effets pervers et garde-fous
+### Effets pervers et garde-fous (K4)
 
 **Détournement 1 : déclencher tous les jours.** Par qui : celui qui présente le bilan, de bonne foi, pour "ne rien rater". Comment : abaisser le seuil au niveau 1. Effet : I1 passe à 100 % sans que le choix du seuil soit meilleur, et le dispositif est dilué sur tout l'été. **Garde-fou :** I2, le nombre de jours déclenchés par été, affiché à côté de I1 avec son plafond.
 
