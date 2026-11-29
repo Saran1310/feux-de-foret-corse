@@ -168,7 +168,7 @@ Dernière mise à jour : 2026-11-20 (D-015 ajoutée, Q-7 tranchée)
 - **Options envisagées :** BDIFF seule ; DDT 2A seule ; les deux.
 - **Décision :** la **BDIFF** est la source de référence pour les feux (Q1 à Q4). La DDT 2A est gardée en complément pour la localisation.
 - **Raison :** la BDIFF est la seule base nationale documentée, avec la date et la commune de chaque feu (la couverture nationale n'est pas encore vérifiée ; l'export de la France entière, 2024-2025, est dans la couche bronze, voir D-016).
-- **Conséquences :** en cas de désaccord depuis 2023, la BDIFF prévaut. La licence de la BDIFF n'est pas ouverte (« aucune modification ni altération ») : voir la question ouverte Q-7. Le dénominateur de surface boisée suit D-007 et D-008.
+git diff --stat
 - **Liens :** ticket #20, pull request #46, `docs/sources/matrice.md` (décisions 5 et 6), `docs/sources/fiche-bdiff.md`
 
 ### D-014 · Protection de `main` et relecture des pull requests
