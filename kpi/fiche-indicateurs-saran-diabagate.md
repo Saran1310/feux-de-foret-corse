@@ -18,7 +18,7 @@
 | 8. Décision éclairée | **Écart d'au plus [y points] aux niveaux 1 et 2** : la référence tient, le SDIS 2A peut fixer son seuil avec des données plus nombreuses que les siennes. **Écart supérieur à la tolérance** : la référence est réexaminée avant 2028 (une saison différente peut l'expliquer) et, si l'écart se confirme, le SDIS fixe un seuil propre au 2A à partir de ses données. **Un seul niveau dépasse la tolérance** (par exemple le niveau 1 tient et le niveau 2 non) : proposition à valider avec le SDIS. On n'emprunte pas la référence pour le niveau qui dépasse, et on la réexamine pour ce niveau avant 2028. Un niveau sans assez de jours (voir I2) ne décide rien. |
 | 9. Propriétaire | Calcul : Saran Diabagate (`src/analyse_comparaison.py`). Relecture : Arouna Touré (pipeline). |
 
-**Valeur de départ (2024-2025) :** part du 2A de 17,5 % au niveau 1 (10 jours sur 57) et de 40,4 % au niveau 2 (67 sur 166). Écart avec les 94 autres départements : **+14,6 points** au niveau 1 et **+17,6 points** au niveau 2 (proportion globale). Le 2A s'écarte nettement de la moyenne des autres départements aux niveaux 1 et 2. La référence reste à choisir.
+**Valeur de départ (2024-2025) :** part du 2A de 17,5 % au niveau 1 (10 jours sur 57) et de 40,4 % au niveau 2 (67 sur 166). Écart avec les 94 autres départements : **+14,6 points** au niveau 1 et **+17,6 points** au niveau 2 (proportion globale). Le 2A est au-dessus de la moyenne des 94 autres départements aux niveaux 1 et 2. L'écart est plus faible avec la Haute-Corse (+6,3 et +9,7 points), et son intervalle n'exclut pas zéro. La référence reste à choisir.
 
 #### Un paramètre change : la base de référence
 
