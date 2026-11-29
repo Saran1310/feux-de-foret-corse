@@ -1,7 +1,7 @@
 """Compare, par niveau de la Météo des forêts, la part des jours avec au moins un feu
 en Corse-du-Sud (2A), en Haute-Corse (2B) et dans les autres départements.
 
-Usage : python src/analyse_comparaison.py bdiff_france.csv mdf_2024.csv mdf_2025.csv
+Usage : python src/analyse_comparaison.py data/raw/bdiff_france_2024_2025.csv data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz
 Règles : jour d'un bulletin = date de publication (heure de Paris) + 1 jour ; niveau = niveau_j1 ;
 feux de type F ; un jour-département compte s'il a au moins un feu (date de première alerte).
 """
