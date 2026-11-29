@@ -43,14 +43,22 @@ MOTS_SENSIBLES = ("nom", "prenom", "adresse", "telephone", "mail", "email", "dec
 def lire_bdiff(chemin: Path) -> tuple[pd.DataFrame, list[str]]:
     """Lit un export de la consultation publique de la BDIFF.
 
-    L'export commence par trois lignes d'information avant l'en-tete.
+    L'export commence par deux ou trois lignes d'information avant l'en-tete
+    (trois pour les exports d'un departement, deux pour l'export de la France
+    entiere). L'en-tete est la premiere ligne qui commence par `Année`.
     Toutes les colonnes sont lues comme du texte pour ne rien perdre
     (les zeros en tete des codes, par exemple).
     """
     with open(chemin, encoding="utf-8-sig") as f:
-        entete_info = [f.readline().strip().strip('"').replace('";"', " ; ")
-                       for _ in range(3)]
-    df = pd.read_csv(chemin, sep=";", skiprows=3, dtype=str,
+        lignes = []
+        for ligne in f:
+            if ligne.startswith("Ann"):
+                break
+            lignes.append(ligne.strip().strip('"').replace('";"', " ; "))
+        else:
+            raise ValueError(f"En-tete introuvable dans {chemin}")
+    entete_info = lignes
+    df = pd.read_csv(chemin, sep=";", skiprows=len(entete_info), dtype=str,
                      keep_default_na=False, encoding="utf-8-sig")
     df = df.replace("", pd.NA)
     return df, entete_info
