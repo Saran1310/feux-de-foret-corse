@@ -2,7 +2,7 @@
 
 - **Séance :** UE01.B, S2 (construire un indicateur, le protéger)
 - **Objectif suivi :** `kpi/objectif-biolohf-tchatchoua.md` (ticket #72)
-- **Calculs :** `python src/calcul_diagnostic.py` (résultats dans `docs/qualite/calculs-diagnostic.md`), sur la Météo des forêts (`niveau_j1`) croisée avec l'export BDIFF de la Corse-du-Sud (type de feu "F"), du 4 juin au 1er octobre 2024 et 2025 : 240 jours, 139 feux. Chaque chiffre de cette fiche se trouve dans ce fichier de résultats : tableaux par niveau et par règle, « Detail par saison », « Jours declenches par ete » (moyennes par été) et « Feux hors de juin a septembre » (46,5 %).
+- **Calculs :** `python src/calcul_diagnostic.py --mdf data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz data/raw/mdf_2026.csv.gz --bdiff-2a data/raw/bdiff_2A_2006_2025.csv --bdiff-2b data/raw/bdiff_2B_2006_2025.csv --sortie docs/qualite/calculs-diagnostic.md` (résultats dans `docs/qualite/calculs-diagnostic.md`), sur la Météo des forêts (`niveau_j1`) croisée avec l'export BDIFF de la Corse-du-Sud (type de feu "F"), du 4 juin au 1er octobre 2024 et 2025 : 240 jours, 139 feux. Chaque chiffre de cette fiche se trouve dans ce fichier de résultats : tableaux par niveau et par règle, « Detail par saison », « Jours declenches par ete » (moyennes par été) et « Feux hors de juin a septembre » (46,5 %).
 
 ### I1 · Part des feux de l'été partis un jour déclenché (KPI principal)
 
