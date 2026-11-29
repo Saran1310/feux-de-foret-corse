@@ -2,7 +2,7 @@
 
 - **Séance :** UE01.B, S2 (construire un indicateur, le protéger)
 - **Objectif suivi :** `kpi/objectif-saran-diabagate.md` (ticket #71)
-- **Calculs :** `python src/analyse_comparaison.py bdiff_france.csv data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz` (section « Fiche d'indicateurs S2 » de la sortie). Les fichiers de la Météo des forêts sont dans la couche bronze (D-015). L'export BDIFF « France entière » (type de feu "F", du 2024-01-01 au 2025-12-31, 3 908 feux) sert à tous les calculs de cette fiche, mais il n'est pas encore versionné dans la couche bronze : il reste en fichier local (`bdiff_france.csv`). Son ajout à `data/raw/` passera par une pull request à part, avec une décision à écrire dans le journal (D-016, pas encore rédigée).
+- **Calculs :** `python src/analyse_comparaison.py data/raw/bdiff_france_2024_2025.csv data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz` (section « Fiche d'indicateurs S2 » de la sortie). Les fichiers de la Météo des forêts sont dans la couche bronze (D-015). L'export BDIFF « France entière » (type de feu "F", du 2024-01-01 au 2025-12-31, 3 908 feux) sert à tous les calculs de cette fiche. Il est aussi dans la couche bronze, depuis D-016 : `data/raw/bdiff_france_2024_2025.csv`.
 
 ### I1 · Écart entre la part de jours avec feu du 2A et celle de la base de référence (KPI principal)
 
@@ -28,7 +28,7 @@
 | 13 départements méditerranéens | +8,0 | +8,5 | 15,6 points |
 | Haute-Corse | +6,3 | +9,7 | 20,5 points |
 
-- **Ce qui bouge :** la valeur de l'écart, de 6,3 à 14,6 points au niveau 1 et de 8,5 à 17,6 points au niveau 2, selon la référence. Avec la moyenne des autres départements, le 2A paraît très éloigné ; avec la Haute-Corse ou les départements méditerranéens, il l'est moins. Une règle « niveau 2 ou plus » déclencherait le dispositif 17,1 % des jours dans les autres départements, contre 76,2 % des jours en 2A.
+- **Ce qui bouge :** la valeur de l'écart, de 6,3 à 14,6 points au niveau 1 et de 8,5 à 17,6 points au niveau 2, selon la référence. Avec la moyenne des autres départements, le 2A paraît très éloigné ; avec la Haute-Corse ou les départements méditerranéens, il l'est moins. Une règle « niveau 2 ou plus » déclencherait le dispositif 17,1 % des jours dans les autres départements, contre 76,25 % des jours en 2A (183 jours sur 240).
 - **Ce qui ne bouge pas :** la formule, la source, les parts du 2A (17,5 % et 40,4 %), et le sens de l'écart (positif aux deux niveaux avec les trois références). Les intervalles suggèrent un écart positif entre le 2A et les références, mais il faut les lire avec prudence : ils supposent des jours indépendants, alors que des jours consécutifs ont des conditions météorologiques proches, et certains niveaux ont peu de jours. L'intervalle exclut à peine zéro avec les départements méditerranéens et ne l'exclut pas avec la Haute-Corse. Il ne prouve donc aucune différence entre territoires.
 - **Autre variante :** la moyenne des proportions de chaque département, au lieu de la proportion globale, donne des parts de référence plus basses (3,6 % au niveau 1, 16,9 % au niveau 2) et donc des écarts plus grands (13,9 et 23,5 points). La proportion globale est gardée (voir « Rôle de chaque indicateur »). Elle donne plus de poids aux départements qui ont plus de jours observés. Elle décrit l'ensemble des observations, pas un département moyen.
 
@@ -39,7 +39,7 @@
 | Relevant | Oui : il mesure directement si le lien entre l'indice et les feux du 2A ressemble à celui d'une base plus grande, ce qui décide si le SDIS peut s'appuyer sur elle pour son seuil. |
 | Accepted | À confirmer avec le SDIS 2A : le choix de la référence, la définition d'un feu (type "F", toutes surfaces) et la tolérance [y points]. |
 | Credible | Oui si la référence et la définition sont figées avant le 1er juin 2027 ; un écart peut quand même venir d'une saison différente (météo, nombre de feux) ou de la façon de saisir les feux, pas seulement d'un lien différent. |
-| Easy | Oui pour le calcul : cinq champs renseignés à 100 %, tout est recalculé par `src/analyse_comparaison.py`. La difficulté est d'obtenir les feux de 2027 auprès du SDIS 2A, car la BDIFF ne les publiera qu'en 2028. |
+| Easy | Oui pour le calcul : cinq champs renseignés à 100 %, et tout est recalculé par `src/analyse_comparaison.py` à partir de fichiers versionnés dans `data/raw/` (l'export France entière depuis D-016), donc le groupe peut refaire le calcul. La difficulté est d'obtenir les feux de 2027 auprès du SDIS 2A, car la BDIFF ne les publiera qu'en 2028. |
 | Robust | Pas seul : il dépend de la référence choisie (de 6,3 à 14,6 points au niveau 1) et on ne peut plus le lire quand un niveau a trop peu de jours (8 jours au niveau 1 en 2025). C'est le rôle de I2. |
 
 ### I2 · Nombre de jours du 2A au niveau lu (garde-fou de I1)
@@ -61,9 +61,17 @@ On imagine qu'à l'automne 2027, le SDIS 2A a pris une mauvaise décision à cau
 
 | Rang | Raison de l'échec | Probabilité | Gravité | Garde-fou |
 |---|---|---|---|---|
-| 1 | La référence est choisie après coup, ou trop proche du 2A : l'écart est petit et le SDIS emprunte un seuil qui ne vaut pas pour lui. | Moyenne : le choix est libre tant qu'il n'est pas figé. | Haute : le seuil est faux pour tout l'été. | La référence et son critère sont figés avant le 1er juin 2027 (écrit dans l'objectif). Les trois références sont toujours affichées côte à côte (écarts de 6,3 à 14,6 points au niveau 1), avec l'effet d'une règle empruntée : « niveau 2 ou plus » déclencherait 17,1 % des jours dans les autres départements contre 76,2 % en 2A. |
+| 1 | La référence est choisie après coup, ou trop proche du 2A : l'écart est petit et le SDIS emprunte un seuil qui ne vaut pas pour lui. | Moyenne : le choix est libre tant qu'il n'est pas figé. | Haute : le seuil est faux pour tout l'été. | La référence et son critère sont figés avant le 1er juin 2027 (écrit dans l'objectif). Les trois références sont toujours affichées côte à côte (écarts de 6,3 à 14,6 points au niveau 1), avec l'effet d'une règle empruntée : « niveau 2 ou plus » déclencherait 17,1 % des jours dans les autres départements contre 76,25 % en 2A. |
 | 2 | Une seule saison est lue comme une preuve, à un niveau qui a trop peu de jours. En 2025, le niveau 1 a 8 jours en 2A, aucun avec feu, et le niveau 2 avec les départements méditerranéens passe de +14,0 points en 2024 à +3,8 en 2025. | Haute : la mesure de 2027 est une saison, et les saisons varient de plus de 10 points. | Moyenne : la référence est abandonnée ou gardée à tort. | I2 : seuil plancher de 30 jours par niveau, intervalle de l'écart toujours affiché, les deux niveaux lus en même temps (comme dans l'objectif). |
 | 3 | Les feux de 2027 transmis par le SDIS 2A ne sont pas saisis comme ceux de la BDIFF (petits feux, dates) : l'écart vient de la saisie, pas du comportement des feux. | Moyenne. | Moyenne : la mesure d'octobre 2027 est faussée, mais elle est corrigée en 2028 avec la BDIFF. | Quelques feux relus avec le SDIS, comparaison avec la BDIFF en 2028, et test sur le fuseau horaire (moins de 1 point d'écart aux niveaux 1 et 2). |
+
+### Effets pervers et garde-fous
+
+| Rubrique | Contenu |
+|---|---|
+| Détournement | **Par qui :** la personne qui choisit la base de référence (moi aujourd'hui, le SDIS 2A ou le groupe plus tard). **Comment :** elle choisit la référence après avoir vu les résultats, la plus proche du 2A, pour que l'écart paraisse petit (par exemple la Haute-Corse au niveau 1, +6,3 points, plutôt que les 94 autres départements, +14,6). **Effet :** le SDIS 2A emprunte un seuil qui ne vaut pas pour lui, parce qu'une base qui lui ressemble sur le papier ne lui ressemble pas pour les feux. |
+| Garde-fou | La référence et son critère sont figés avant le 1er juin 2027 et écrits dans l'objectif. Les trois références restent affichées côte à côte, avec l'intervalle de l'écart. |
+| Risque résiduel | Un écart peut venir de la façon dont les départements saisissent les petits feux dans la BDIFF (biais 2), et la référence ne le voit pas : on peut croire à une ressemblance, ou à une différence, entre territoires alors que c'est la saisie qui change. Ce risque reste après les garde-fous. Il ne se vérifie qu'en relisant quelques feux avec le SDIS 2A, puis en comparant avec la BDIFF en 2028. Je le dis au SDIS 2A avec chaque résultat. |
 
 ### Rôle de chaque indicateur (ma part du jeu)
 
