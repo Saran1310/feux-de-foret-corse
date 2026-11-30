@@ -19,6 +19,7 @@ Utilisation, depuis la racine du depot :
 
 from __future__ import annotations
 
+import math
 import sys
 import textwrap
 from pathlib import Path
@@ -91,6 +92,14 @@ def enregistrer(fig: plt.Figure, nom: str) -> str:
     fig.savefig(chemin, facecolor=FOND, metadata={"Software": None})
     plt.close(fig)
     return nom
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Intervalle de confiance a 95 % d'une part k / n (methode de Wilson)."""
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    demi = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return 100 * (centre - demi), 100 * (centre + demi)
 
 
 def tableau(entetes: list[str], lignes: list[list[str]]) -> list[str]:
@@ -208,12 +217,19 @@ def danger_et_feux(con: duckdb.DuckDBPyConnection) -> list[str]:
     style(ax)
     nom = enregistrer(fig, "2-danger-et-feux.png")
 
+    bas3, haut3 = wilson(avec[3], jours[3])
+    bas2, haut2 = wilson(avec[2], jours[2])
     md = ["## 2. Pourquoi", "", f"**{titre}**", "", f"![{titre}]({nom})", "",
           "- Niveau prévu la veille (`niveau_j1` de la Météo des forêts) ; "
           "un feu est rattaché au jour de sa première alerte.",
           f"- Les jours de danger faible ne sont pas sans risque : "
           f"{feux[1]} feux sur {sum(feux.values())} ({fr(100 * feux[1] / sum(feux.values()))} %) "
           "ont éclaté un jour de niveau 1.",
+          f"- Le niveau 3 ne compte que {jours[3]} jours : sa part "
+          f"({fr(part[3])} %) est peu précise, entre {fr(bas3, 0)} % et "
+          f"{fr(haut3, 0)} % (intervalle de confiance à 95 %, méthode de "
+          f"Wilson, jours supposés indépendants). Au niveau 2 ({jours[2]} "
+          f"jours), l'intervalle va de {fr(bas2, 0)} % à {fr(haut2, 0)} %.",
           "- Aucun jour de niveau 4 en Corse-du-Sud sur ces deux étés.", ""]
     md += tableau(["Niveau prévu", "Jours", "Jours avec au moins un feu",
                    "Part des jours avec feu", "Feux"],

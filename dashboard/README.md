@@ -46,6 +46,7 @@ Généré par `src/dataviz.py` à partir de la couche or de l'entrepôt (`python
 
 - Niveau prévu la veille (`niveau_j1` de la Météo des forêts) ; un feu est rattaché au jour de sa première alerte.
 - Les jours de danger faible ne sont pas sans risque : 14 feux sur 139 (10,1 %) ont éclaté un jour de niveau 1.
+- Le niveau 3 ne compte que 17 jours : sa part (58,8 %) est peu précise, entre 36 % et 78 % (intervalle de confiance à 95 %, méthode de Wilson, jours supposés indépendants). Au niveau 2 (166 jours), l'intervalle va de 33 % à 48 %.
 - Aucun jour de niveau 4 en Corse-du-Sud sur ces deux étés.
 
 | Niveau prévu | Jours | Jours avec au moins un feu | Part des jours avec feu | Feux |
