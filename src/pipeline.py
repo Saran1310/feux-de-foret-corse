@@ -19,7 +19,9 @@ Les tables de la couche or sont aussi exportees en Parquet dans
 data/processed/or/ pour Power BI (Obtenir des donnees > Parquet).
 
 Le pipeline verifie d'abord que la couche bronze est intacte (manifeste
-SHA-256, src/donnees_brutes.py), puis lance des controles a chaque couche.
+SHA-256, src/donnees_brutes.py), applique les regles de qualite de la
+BDIFF de Corse-du-Sud (src/regles_qualite.py), puis lance des controles a
+chaque couche.
 Il s'arrete au premier controle en echec. Le rapport des controles est ecrit
 dans docs/pipeline/rapport-pipeline.md.
 
@@ -43,6 +45,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import donnees_brutes  # noqa: E402
+import regles_qualite  # noqa: E402
 
 BRONZE = Path("data/raw")
 SORTIE = Path("data/processed")
@@ -114,6 +117,37 @@ class Controle:
         if not ok:
             raise SystemExit(f"Controle en echec ({couche}) : {libelle}. "
                              "Pipeline arrete.")
+
+    def alerte(self, couche: str, libelle: str, detail: str) -> None:
+        """Ecart signale dans le rapport, sans arreter le pipeline."""
+        self.lignes.append(f"| {couche} | {libelle} | ALERTE | {detail} |")
+        print(f"ALERTE [{couche}] {libelle} : {detail}")
+
+
+# ---------------------------------------------------------------------------
+# Regles de qualite (src/regles_qualite.py, ticket #22)
+# ---------------------------------------------------------------------------
+
+def controler_regles(ctl: Controle, df: pd.DataFrame) -> None:
+    """Applique les regles de qualite de la BDIFF de Corse-du-Sud.
+
+    Les regles et leurs seuils sont ceux de src/regles_qualite.py
+    (docs/qualite/regles-et-rapport-qualite.md), calibres sur la
+    Corse-du-Sud. Une regle "bloquer" en echec arrete le pipeline ; une
+    regle "alerter" en echec est ecrite dans le rapport et le pipeline
+    continue.
+    """
+    regles = [regles_qualite.r1_alertes_simultanees(df),
+              *regles_qualite.r2_volume(df),
+              regles_qualite.r3_surfaces(df)]
+    for r in regles:
+        libelle = f"{r['regle']}, seuil : {r['seuil']}"
+        if r["severite"] == "bloquer":
+            ctl("qualite", libelle, not r["echec"], r["resultat"])
+        elif r["echec"]:
+            ctl.alerte("qualite", libelle, r["resultat"])
+        else:
+            ctl("qualite", libelle, True, r["resultat"])
 
 
 # ---------------------------------------------------------------------------
@@ -486,6 +520,10 @@ def ecrire_rapport(con: duckdb.DuckDBPyConnection, ctl: Controle) -> None:
     lignes += ["", "## Controles", "",
                "| Couche | Controle | Resultat | Detail |", "|---|---|---|---|"]
     lignes += ctl.lignes
+    alertes = [l for l in ctl.lignes if "| ALERTE |" in l]
+    lignes += ["", f"{len(alertes)} alerte(s) : le pipeline continue, l'ecart "
+               "est a lire avec les indicateurs concernes (voir "
+               "docs/qualite/regles-et-rapport-qualite.md)."]
     lignes += ["", "## Chiffres de reference (couche or)", "",
                "Recalcules depuis la couche or ; ils doivent etre identiques "
                "a ceux de `docs/qualite/calculs-diagnostic.md`, calcules "
@@ -516,6 +554,8 @@ def main() -> int:
     ctl("bronze", "manifeste SHA-256", True,
         f"{len(attendus)} fichiers identiques")
     charger_bronze(con, ctl, attendus)
+    print("Regles de qualite (BDIFF Corse-du-Sud) :")
+    controler_regles(ctl, regles_qualite.lire_bdiff(BRONZE / BDIFF["2A"]))
     construire_argent(con, ctl)
     construire_or(con, ctl)
 
