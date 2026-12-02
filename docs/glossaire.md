@@ -9,11 +9,11 @@ Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts 
 - **Définition :** Plusieurs feux de la BDIFF qui ont la même commune (`Code INSEE`) et la même date et heure de première alerte, à la minute près. Ce peut être plusieurs départs réels signalés ensemble, ou un même feu saisi plusieurs fois : la BDIFF ne permet pas de trancher.
 - **Sources et colonnes :** BDIFF : `Code INSEE`, `Date de première alerte`. Contrôlé par la règle R1 de `src/regles_qualite.py`.
 - **Divergences :** Compter en feux (une ligne = un feu) ou en alertes distinctes change les indicateurs : l'indicateur I1 de la Q1 vaut 53,2 % en feux (74 sur 139) et 49,6 % en alertes distinctes (64 sur 129) sur les étés 2024-2025.
-- **Règle retenue :** R1 : alerter (sans bloquer) si plus de 2,0 % des feux d'une année sont dans ce cas. Les livrables comptent en feux et donnent l'écart en alertes distinctes (`docs/qualite/regles-et-rapport-qualite.md`).
+- **Règle retenue :** R1 : alerter (sans bloquer) si les feux en trop dépassent 2,0 % des feux d'une année. Les feux en trop d'un groupe sont tous ses feux sauf un. Les livrables comptent en feux et donnent l'écart en alertes distinctes (`docs/qualite/regles-et-rapport-qualite.md`).
 - **Unité ou granularité :** Un groupe de feux : une commune, une minute.
-- **Exemple :** Calcatoggio (`2A048`), alerte du 2025-08-26 à 15 h 11 : trois feux (numéros 11662, 11663 et 11665 de 2025), de 0,2, 1,6 et 0,6 ha. Sur 2006-2025, 86 feux du 2A sur 4 694 (1,8 %) sont dans ce cas ; 5,4 % des feux en 2024 et 4,3 % en 2025, au-dessus du seuil de R1.
+- **Exemple :** Calcatoggio (`2A048`), alerte du 2025-08-26 à 15 h 11 : trois feux (numéros 11662, 11663 et 11665 de 2025), de 0,2, 1,6 et 0,6 ha. Sur 2006-2025, le 2A compte 86 feux répartis en 40 groupes, soit 46 feux en trop sur 4 694 (1,0 %) ; 5,4 % de feux en trop en 2024 et 4,3 % en 2025, au-dessus du seuil de R1.
 - **Statut :** vérifié dans les données ; l'interprétation (doublon ou départs multiples) reste à demander au SDIS 2A
-- **Origine de la définition :** Règle de qualité R1 (ticket #22, pull request #108) ; repérée aussi dans le profil de l'export national (91 lignes sur 3 908, `docs/qualite/profil-bdiff-france.md`).
+- **Origine de la définition :** Règle de qualité R1 (ticket #22, pull request #108) ; repérée aussi dans le profil de l'export national (91 feux répartis en 42 groupes, soit 49 feux en trop sur 3 908, `docs/qualite/profil-bdiff-france.md`).
 - **Ajouté par :** Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
 ## BDIFF
@@ -165,7 +165,7 @@ Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts 
 - **Définition :** Dans ce projet, un feu de forêt est une ligne de la BDIFF de type « F » (forêt) : un incendie qui a touché de la forêt, du maquis, de la garrigue ou d'autres espaces naturels, quelle que soit la surface brûlée. C'est le terme des bases de données, à ne pas confondre avec les « départs de feu » de la direction ni avec les interventions pour incendie du SDIS.
 - **Sources et colonnes :** BDIFF, critère d'export « Type de feu : F » (écrit dans la 3e ligne d'information de chaque export et contrôlé par `src/pipeline.py`). Une ligne = un feu ; les surfaces sont dans `Surface parcourue (m2)` et ses sous-colonnes (`Surface forêt (m2)`, `Surface maquis garrigues (m2)`…).
 - **Divergences :** Aucune taille minimale dans les données : sur 4 694 feux du 2A, la surface va de 1 m2 à plusieurs milliers d'hectares, et 4 222 font moins de 1 ha. Prométhée et les interventions du SDIS peuvent compter autrement (feux de végétation, interventions). La question Q-3 (quel seuil de surface) reste ouverte ; tout seuil doit dire s'il est strict ou non (89 feux sont enregistrés à exactement 1 ha).
-- **Règle retenue :** Appliquée dans les livrables : tous les feux de type F de la BDIFF, sans seuil de surface (D-013). Un seuil éventuel (Q-3) sera consigné dans `docs/decisions.md`.
+- **Règle retenue :** Appliquée dans les livrables : tous les feux de type F de la BDIFF, sans seuil de surface. Un seuil éventuel (Q-3) sera consigné dans `docs/decisions.md`.
 - **Unité ou granularité :** Un feu (clé `Année` + `Numéro`).
 - **Exemple :** Voir l'exemple de la fiche « BDIFF » (Sari-Solenzara, 2025, 182 ha). À l'autre bout, 412 feux du 2A sont enregistrés à 50 m2.
 - **Statut :** à vérifier (définition officielle du type F à confirmer dans la documentation de la BDIFF ; Q-3 ouverte)
