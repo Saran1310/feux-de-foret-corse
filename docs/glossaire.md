@@ -1,18 +1,32 @@
 # Glossaire — Corse
 
-Dernière mise à jour : 2026-11-18
+Dernière mise à jour : 2026-11-29 (version 1, ticket #121)
+
+Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts », « Danger élevé » et « Saison feux » sont complétées avec les noms de colonnes et les chiffres relevés dans les fichiers de `data/raw/`, et la fiche « Alertes simultanées » est ajoutée. Les autres fiches sont inchangées depuis la version 0 (D-003). Une définition reste « à vérifier » tant que la documentation de la source ne l'a pas confirmée ; « vérifié dans les données » veut dire que les colonnes et l'exemple ont été relevés dans le fichier, pas que la définition est validée.
+
+## Alertes simultanées
+
+- **Définition :** Plusieurs feux de la BDIFF qui ont la même commune (`Code INSEE`) et la même date et heure de première alerte, à la minute près. Ce peut être plusieurs départs réels signalés ensemble, ou un même feu saisi plusieurs fois : la BDIFF ne permet pas de trancher.
+- **Sources et colonnes :** BDIFF : `Code INSEE`, `Date de première alerte`. Contrôlé par la règle R1 de `src/regles_qualite.py`.
+- **Divergences :** Compter en feux (une ligne = un feu) ou en alertes distinctes change les indicateurs : l'indicateur I1 de la Q1 vaut 53,2 % en feux (74 sur 139) et 49,6 % en alertes distinctes (64 sur 129) sur les étés 2024-2025.
+- **Règle retenue :** R1 : alerter (sans bloquer) si les feux en trop dépassent 2,0 % des feux d'une année. Les feux en trop d'un groupe sont tous ses feux sauf un. Les livrables comptent en feux et donnent l'écart en alertes distinctes (`docs/qualite/regles-et-rapport-qualite.md`).
+- **Unité ou granularité :** Un groupe de feux : une commune, une minute.
+- **Exemple :** Calcatoggio (`2A048`), alerte du 2025-08-26 à 15 h 11 : trois feux (numéros 11662, 11663 et 11665 de 2025), de 0,2, 1,6 et 0,6 ha. Sur 2006-2025, le 2A compte 86 feux répartis en 40 groupes, soit 46 feux en trop sur 4 694 (1,0 %) ; 5,4 % de feux en trop en 2024 et 4,3 % en 2025, au-dessus du seuil de R1.
+- **Statut :** vérifié dans les données ; l'interprétation (doublon ou départs multiples) reste à demander au SDIS 2A
+- **Origine de la définition :** Règle de qualité R1 (ticket #22, pull request #108) ; repérée aussi dans le profil de l'export national (91 feux répartis en 42 groupes, soit 49 feux en trop sur 3 908, `docs/qualite/profil-bdiff-france.md`).
+- **Ajouté par :** Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
 ## BDIFF
 
-- **Définition :** Base de données nationale sur les incendies de forêt en France, tenue par l'IGN et le ministère de l'Agriculture. Elle recense chaque feu avec sa date, sa commune, sa surface et sa cause.
-- **Sources et colonnes :** BDIFF (IGN / ministère de l'Agriculture) : date, commune, surface, cause. Noms de colonnes à relever à l'ouverture de la source.
-- **Divergences :** Elle n'a pas de coordonnées précises, et l'heure et la cause sont à vérifier. Ses définitions et ses seuils de surface peuvent différer de ceux de Prométhée et des interventions du SDIS (voir « Feu de forêt »).
-- **Règle retenue :** à décider par le groupe (à consigner dans le journal des décisions)
-- **Unité ou granularité :** Un feu, rattaché à une commune. Couverture : France, depuis 2006.
-- **Exemple :** À trouver dans la source.
-- **Statut :** à vérifier
-- **Origine de la définition :** Analyse individuelle d'Arouna. À confirmer dans la documentation de la BDIFF.
-- **Ajouté par :** Arouna TOURE, repris par Saran DIABAGATE, 2026-11-17
+- **Définition :** Base de données sur les incendies de forêt en France, éditée par le ministère de l'Agriculture et hébergée par l'IGN. Elle recense chaque feu avec sa date de première alerte, sa commune, ses surfaces et, quand elle est connue, sa cause. Source de référence du projet pour les feux (D-013).
+- **Sources et colonnes :** Exports CSV de la consultation publique, copiés à l'identique dans `data/raw/` (D-015, D-016) : `bdiff_2A_2006_2025.csv`, `bdiff_2B_2006_2025.csv`, `bdiff_france_2024_2025.csv`. 24 colonnes ; celles utilisées : `Année`, `Numéro`, `Département`, `Code INSEE`, `Nom de la commune`, `Date de première alerte`, `Surface parcourue (m2)` et les sous-surfaces, `Nature` (cause), `Décès ou bâtiments touchés`. Clé unique : `Année` + `Numéro` (`Numéro` seul n'est pas unique).
+- **Divergences :** Pas de coordonnées précises : le lieu s'arrête à la commune. Les surfaces sont en m2 (1 ha = 10 000 m2). La cause (`Nature`) est vide pour 47 % des feux du 2A. L'en-tête des exports a 3 lignes d'information pour un département, 2 pour la France entière. Ses définitions peuvent différer de celles de Prométhée et du SDIS (voir « Feu de forêt »).
+- **Règle retenue :** BDIFF comme source de référence pour les feux (D-013) ; feux de 2026 exclus (D-009) ; copie exacte en couche bronze, transformations à partir de la couche argent (D-015).
+- **Unité ou granularité :** Un feu, rattaché à une commune et à une date et heure de première alerte. Export 2A : 4 694 feux de 2006 à 2025, 124 communes.
+- **Exemple :** Année 2025, numéro 9246, Sari-Solenzara (`2A269`), alerte le 2025-06-23 à 16 h 49, `Surface parcourue (m2)` = 1 821 100 (182 ha), dont 1 817 600 m2 de forêt : le plus grand feu du 2A en 2025.
+- **Statut :** vérifié dans les données (colonnes, clé, exemple) ; définitions officielles à recopier depuis le document « Définitions » du site
+- **Origine de la définition :** Fiche de source `docs/sources/fiche-bdiff.md`, profils `docs/qualite/profil-bdiff.md`, `profil-bdiff-2b.md` et `profil-bdiff-france.md`.
+- **Ajouté par :** Arouna TOURE, repris par Saran DIABAGATE, 2026-11-17 ; complété par Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
 ## Chef de centre
 
@@ -53,14 +67,14 @@ Dernière mise à jour : 2026-11-18
 ## Danger élevé
 
 - **Définition :** Niveau de danger de feu de forêt annoncé par la Météo des forêts. Quand un chef de centre dit que l'indice « annonce un danger élevé », il faut préciser de quel niveau il parle.
-- **Sources et colonnes :** Archives de la Météo des forêts (Météo-France, data.gouv.fr) : niveau par département et par jour. Nom de colonne à relever.
-- **Divergences :** La carte compte 4 niveaux : 1 vert (faible), 2 jaune (modéré), 3 orange (élevé), 4 rouge (très élevé). « Danger élevé » peut désigner le niveau 3 seul, ou les niveaux 3 et 4. À trancher avec le SDIS, car le seuil actuel est l'objet de la commande.
-- **Règle retenue :** à décider par le groupe (à consigner dans le journal des décisions)
+- **Sources et colonnes :** Météo des forêts, colonne `niveau_j1` (voir « Météo des forêts »), croisée avec `Date de première alerte` de la BDIFF.
+- **Divergences :** « Danger élevé » peut désigner le niveau 3 (orange) seul, les niveaux 3 et 4 ; le seuil de déclenchement pourrait aussi être placé dès le niveau 2. Le choix change tout : sur la fenêtre des étés 2024-2025 en Corse-du-Sud (240 jours), le niveau 2 ou plus couvre 183 jours et 89,9 % des feux, le niveau 3 ou plus 17 jours et 9,4 % des feux. Le niveau 4 n'a jamais été annoncé sur ces deux saisons.
+- **Règle retenue :** à décider par le groupe avec le SDIS (question Q-1 ; le seuil actuel du SDIS est demandé, D-011).
 - **Unité ou granularité :** Un niveau (1 à 4) par département et par jour.
-- **Exemple :** À trouver dans la source.
-- **Statut :** à vérifier
-- **Origine de la définition :** Analyses individuelles de Tchatchoua, d'Arouna et d'Ahmed. À confirmer dans la documentation de Météo-France.
-- **Ajouté par :** Biolohf TCHATCHOUA, Arouna TOURE et Ahmed PHILIPPE, repris par Saran DIABAGATE, 2026-11-17
+- **Exemple :** Corse-du-Sud, étés 2024-2025 : 57 jours au niveau 1, 166 au niveau 2, 17 au niveau 3, 0 au niveau 4.
+- **Statut :** à vérifier (Q-1 ouverte)
+- **Origine de la définition :** Analyses individuelles de Tchatchoua, d'Arouna et d'Ahmed ; chiffres du diagnostic de binôme `kpi/diagnostic-binome-ahmed-biolohf.md` et de `kpi/02_fiches_indicateurs.md`.
+- **Ajouté par :** Biolohf TCHATCHOUA, Arouna TOURE et Ahmed PHILIPPE, repris par Saran DIABAGATE, 2026-11-17 ; complété par Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
 ## Danger et risque
 
@@ -148,15 +162,15 @@ Dernière mise à jour : 2026-11-18
 
 ## Feu de forêt
 
-- **Définition :** Incendie qui touche un espace boisé ou de végétation. C'est le terme des bases de données, à ne pas confondre avec les « départs de feu » de la direction ni avec les interventions pour incendie.
-- **Sources et colonnes :** BDIFF, Prométhée et interventions du SDIS 2A. À comparer.
-- **Divergences :** Les définitions et les seuils de surface diffèrent selon les bases : feu de forêt ou feu de végétation, taille minimale, types de feux comptés. À harmoniser avant de compter.
-- **Règle retenue :** à décider par le groupe (à consigner dans le journal des décisions)
-- **Unité ou granularité :** Un feu.
-- **Exemple :** À trouver dans une source.
-- **Statut :** à vérifier
-- **Origine de la définition :** Analyses individuelles d'Arouna et de Tchatchoua, et commande du SDIS 2A.
-- **Ajouté par :** Biolohf TCHATCHOUA et Arouna TOURE, repris par Saran DIABAGATE, 2026-11-17
+- **Définition :** Dans ce projet, un feu de forêt est une ligne de la BDIFF de type « F » (forêt) : un incendie qui a touché de la forêt, du maquis, de la garrigue ou d'autres espaces naturels, quelle que soit la surface brûlée. C'est le terme des bases de données, à ne pas confondre avec les « départs de feu » de la direction ni avec les interventions pour incendie du SDIS.
+- **Sources et colonnes :** BDIFF, critère d'export « Type de feu : F » (écrit dans la 3e ligne d'information de chaque export et contrôlé par `src/pipeline.py`). Une ligne = un feu ; les surfaces sont dans `Surface parcourue (m2)` et ses sous-colonnes (`Surface forêt (m2)`, `Surface maquis garrigues (m2)`…).
+- **Divergences :** Aucune taille minimale dans les données : sur 4 694 feux du 2A, la surface va de 1 m2 à plusieurs milliers d'hectares, et 4 222 font moins de 1 ha. Prométhée et les interventions du SDIS peuvent compter autrement (feux de végétation, interventions). La question Q-3 (quel seuil de surface) reste ouverte ; tout seuil doit dire s'il est strict ou non (89 feux sont enregistrés à exactement 1 ha).
+- **Règle retenue :** Appliquée dans les livrables : tous les feux de type F de la BDIFF, sans seuil de surface. Un seuil éventuel (Q-3) sera consigné dans `docs/decisions.md`.
+- **Unité ou granularité :** Un feu (clé `Année` + `Numéro`).
+- **Exemple :** Voir l'exemple de la fiche « BDIFF » (Sari-Solenzara, 2025, 182 ha). À l'autre bout, 412 feux du 2A sont enregistrés à 50 m2.
+- **Statut :** à vérifier (définition officielle du type F à confirmer dans la documentation de la BDIFF ; Q-3 ouverte)
+- **Origine de la définition :** Analyses individuelles d'Arouna et de Tchatchoua, commande du SDIS 2A ; complétée avec les exports BDIFF de `data/raw/`.
+- **Ajouté par :** Biolohf TCHATCHOUA et Arouna TOURE, repris par Saran DIABAGATE, 2026-11-17 ; complété par Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
 ## Guet (GAAr)
 
@@ -196,15 +210,15 @@ Dernière mise à jour : 2026-11-18
 
 ## Météo des forêts
 
-- **Définition :** Dispositif national de Météo-France qui annonce le niveau de danger de feux de forêt et de végétation, par département, sur une échelle de 4 niveaux (vert, jaune, orange, rouge), pour le jour suivant (J+1) et le surlendemain (J+2), pendant l'été.
-- **Sources et colonnes :** Archives de la Météo des forêts sur data.gouv.fr : niveau par département et par jour. Noms de colonnes à relever.
-- **Divergences :** La carte publique existe depuis juin 2023, mais les archives disponibles ne commencent qu'en juin 2024 d'après Arouna. Elle ne fonctionne que de juin à septembre et ne donne rien en dehors. Il faut décider quelle prévision on utilise (J+1 ou J+2) : d'après Arouna, c'est J+1 qui sert à déclencher le dispositif. Les chefs de centre trouvent que l'indice annonce souvent un danger élevé sans feu.
-- **Règle retenue :** à décider par le groupe (à consigner dans le journal des décisions)
-- **Unité ou granularité :** Un niveau (1 à 4) par département, par jour de prévision et par échéance.
-- **Exemple :** À trouver dans la source.
-- **Statut :** à vérifier
-- **Origine de la définition :** Commande du SDIS 2A et analyses individuelles de Saran, de Tchatchoua, d'Arouna et d'Ahmed. À confirmer dans la documentation de Météo-France.
-- **Ajouté par :** Saran DIABAGATE, Biolohf TCHATCHOUA, Arouna TOURE et Ahmed PHILIPPE, 2026-11-17
+- **Définition :** Dispositif national de Météo-France qui annonce le niveau de danger de feux de forêt et de végétation, par département, sur une échelle de 4 niveaux (1 vert, 2 jaune, 3 orange, 4 rouge), pour le lendemain (J+1) et le surlendemain (J+2), pendant l'été.
+- **Sources et colonnes :** Archives sur data.gouv.fr (Licence Ouverte 2.0), copiées dans `data/raw/mdf_2024.csv.gz`, `mdf_2025.csv.gz`, `mdf_2026.csv.gz`. Colonnes : `date` (date et heure de publication, en UTC), `num_dep`, `niveau_j1`, `niveau_j2`, et le nom du département (`nom_dep` en 2024 et 2026, `dep_nom` en 2025).
+- **Divergences :** `date` est une date de publication : le jour concerné par `niveau_j1` est le lendemain, après conversion à l'heure de Paris. Les archives commencent en juin 2024 alors que la carte existe depuis juin 2023. Rien d'octobre à mai : 46,5 % des feux du 2A partent hors de juin-septembre et n'ont aucun niveau associé. Séparateur différent en 2026 (point-virgule).
+- **Règle retenue :** `niveau_j1` (prévision J+1), retenu provisoirement (D-010, question Q-4 ouverte).
+- **Unité ou granularité :** Un bulletin : un département, une date de publication, deux niveaux (J+1 et J+2). Pour la Corse-du-Sud : 371 bulletins (120 en 2024, 120 en 2025, 131 en 2026).
+- **Exemple :** `2025-06-03T14:50:06Z`, `2A`, `niveau_j1` = 1, `niveau_j2` = 1 : bulletin publié le 3 juin 2025 à 16 h 50 (heure de Paris), qui annonce le niveau 1 pour le 4 juin.
+- **Statut :** vérifié dans les données (colonnes, période, exemple) ; documentation de Météo-France à citer pour la définition des niveaux
+- **Origine de la définition :** Commande du SDIS 2A, analyses individuelles ; fiche `docs/sources/fiche-meteo-des-forets.md` et profil `docs/qualite/profil-mdf.md`.
+- **Ajouté par :** Saran DIABAGATE, Biolohf TCHATCHOUA, Arouna TOURE et Ahmed PHILIPPE, 2026-11-17 ; complété par Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
 ## OLD
 
@@ -256,15 +270,15 @@ Dernière mise à jour : 2026-11-18
 
 ## Saison feux
 
-- **Définition :** Période de l'été pendant laquelle le SDIS s'attend aux feux de forêt. La commande vise la saison 2027, que la direction attend aussi active que celle de 2026, voire davantage.
-- **Sources et colonnes :** La Météo des forêts n'existe que de juin à septembre. Les dates exactes de la saison sont à confirmer avec le SDIS.
-- **Divergences :** Les dates de la saison ne sont pas définies dans la commande. Les feux peuvent aussi arriver hors de la période où l'indice est publié.
-- **Règle retenue :** à décider par le groupe (à consigner dans le journal des décisions)
+- **Définition :** Période de l'été pendant laquelle le SDIS s'attend aux feux de forêt et peut renforcer son dispositif. La commande vise la saison 2027.
+- **Sources et colonnes :** BDIFF, `Date de première alerte` ; Météo des forêts, `date` et `niveau_j1`.
+- **Divergences :** Trois périodes coexistent : l'« été » des livrables (juin à septembre, sur la date d'alerte), la fenêtre couverte par `niveau_j1` (du 4 juin au 1er octobre en 2024 et 2025 ; du 29 mai au 6 octobre en 2026) et la saison réelle des feux, plus large : 46,5 % des feux du 2A partent entre octobre et mai. Les dates officielles de la saison du SDIS ne sont pas connues. La version 0 donnait la saison 2026 comme référence : c'est contraire à D-009, qui exclut les feux de 2026 (année incomplète) ; seule la Météo des forêts 2026 reste utilisable.
+- **Règle retenue :** Dans les livrables, « été » = juin à septembre des années 2006-2025 (feux de 2026 exclus, D-009) ; pour les croisements avec la Météo des forêts, les jours couverts par `niveau_j1` en 2024 et 2025 (D-010). Les dates de la saison du SDIS restent à demander.
 - **Unité ou granularité :** Une saison (une année).
-- **Exemple :** Saison 2026 : à utiliser comme référence.
-- **Statut :** à vérifier
-- **Origine de la définition :** Commande du SDIS 2A et analyse individuelle d'Arouna.
-- **Ajouté par :** Saran DIABAGATE et Arouna TOURE, 2026-11-17
+- **Exemple :** Étés 2024 et 2025 : 139 feux en Corse-du-Sud de juin à septembre, tous dans la fenêtre de `niveau_j1`.
+- **Statut :** à vérifier (dates du SDIS à demander)
+- **Origine de la définition :** Commande du SDIS 2A et analyse individuelle d'Arouna ; mise en accord avec D-009 et D-010 en version 1.
+- **Ajouté par :** Saran DIABAGATE et Arouna TOURE, 2026-11-17 ; corrigé par Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
 ## SDIS 2A
 
