@@ -12,7 +12,10 @@ Deux familles de tests :
 1. Lineage : une ligne de la couche or renvoie, par fichier_source et
    ligne_source, a la ligne exacte du fichier brut dont elle vient, avec les
    memes valeurs.
-2. Coherence : les chiffres recalcules depuis la couche or sont ceux que
+2. Barriere de qualite : un fichier volontairement faux arrete le
+   pipeline sur une regle bloquante (R2a, R3) ; l'alerte R1 ne l'arrete
+   pas.
+3. Coherence : les chiffres recalcules depuis la couche or sont ceux que
    src/calcul_diagnostic.py obtient directement sur les fichiers bruts
    (docs/qualite/calculs-diagnostic.md). Deux chemins de calcul differents
    donnent le meme resultat.
@@ -26,6 +29,10 @@ import sys
 from pathlib import Path
 
 import duckdb
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import pipeline  # noqa: E402
+import regles_qualite  # noqa: E402
 
 ENTREPOT = Path("data/processed/entrepot.duckdb")
 BRONZE = Path("data/raw")
@@ -92,7 +99,43 @@ def test_lineage_danger() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 2. Coherence avec docs/qualite/calculs-diagnostic.md
+# 2. Barriere de qualite (regles de src/regles_qualite.py, ticket #111)
+# ---------------------------------------------------------------------------
+
+def bdiff_2a():
+    return regles_qualite.lire_bdiff(BRONZE / "bdiff_2A_2006_2025.csv")
+
+
+def arrete(df) -> bool:
+    """Vrai si les regles de qualite arretent le pipeline sur ce fichier."""
+    try:
+        pipeline.controler_regles(pipeline.Controle(), df)
+    except SystemExit:
+        return True
+    return False
+
+
+def test_qualite_fichier_reel_passe_avec_alerte_r1() -> None:
+    ctl = pipeline.Controle()
+    pipeline.controler_regles(ctl, bdiff_2a())
+    alertes = [l for l in ctl.lignes if "| ALERTE |" in l]
+    assert len(alertes) == 1 and "R1" in alertes[0]
+    assert "2024 : 5.4 %" in alertes[0] and "2025 : 4.3 %" in alertes[0]
+
+
+def test_qualite_annee_absente_arrete_r2a() -> None:
+    df = bdiff_2a()
+    assert arrete(df[df["Année"] != 2015])
+
+
+def test_qualite_surface_incoherente_arrete_r3() -> None:
+    df = bdiff_2a()
+    df.loc[df.index[0], "Surface parcourue (m2)"] += 1
+    assert arrete(df)
+
+
+# ---------------------------------------------------------------------------
+# 3. Coherence avec docs/qualite/calculs-diagnostic.md
 # ---------------------------------------------------------------------------
 
 def test_totaux_bdiff() -> None:

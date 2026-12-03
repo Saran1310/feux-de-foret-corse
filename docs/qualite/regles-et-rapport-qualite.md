@@ -6,6 +6,7 @@
 - **Source commune :** BDIFF, Corse-du-Sud, type de feu « F », 2006-2025 (`data/raw/bdiff_2A_2006_2025.csv`, 4 694 feux, couche bronze, D-015)
 - **Profil :** `docs/qualite/profil-bdiff.md` (S3, travail personnel, étape 1)
 - **Calculs :** `python src/regles_qualite.py data/raw/bdiff_2A_2006_2025.csv` refait toutes les valeurs de ce fichier et applique la barrière de qualité (le script s'arrête si une règle bloquante échoue).
+- **Dans le pipeline :** depuis le ticket #111, `python src/pipeline.py` applique ces règles juste après le chargement de la couche bronze, sans commande en plus : une règle bloquante en échec arrête le pipeline, une alerte (R1) est écrite dans `docs/pipeline/rapport-pipeline.md` et le pipeline continue. `tests/test_pipeline.py` vérifie qu'une année retirée (R2a) ou une surface modifiée (R3) arrête bien le pipeline.
 
 ## Pourquoi ces trois règles
 

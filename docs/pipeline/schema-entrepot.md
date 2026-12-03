@@ -18,10 +18,11 @@ python tests/test_pipeline.py
 Le pipeline :
 
 1. vérifie que la couche bronze est intacte (manifeste SHA-256, voir `docs/donnees-brutes.md`) ;
-2. construit les trois couches dans `data/processed/entrepot.duckdb` ;
-3. lance les contrôles de chaque couche et s'arrête au premier échec ;
-4. exporte les tables de la couche or en Parquet dans `data/processed/or/` pour Power BI ;
-5. écrit le rapport `docs/pipeline/rapport-pipeline.md`.
+2. applique les règles de qualité de la BDIFF de Corse-du-Sud (`src/regles_qualite.py`, voir `docs/qualite/regles-et-rapport-qualite.md`) ;
+3. construit les trois couches dans `data/processed/entrepot.duckdb` ;
+4. lance les contrôles de chaque couche et s'arrête au premier échec ;
+5. exporte les tables de la couche or en Parquet dans `data/processed/or/` pour Power BI ;
+6. écrit le rapport `docs/pipeline/rapport-pipeline.md`.
 
 `data/processed/` n'est pas versionné : tout ce qu'il contient se reconstruit avec la commande ci-dessus, en quelques secondes. Le rapport est versionné : le relancer sur un autre poste doit donner un fichier identique.
 
@@ -107,11 +108,12 @@ Le jour visé suit la méthode de `src/calcul_diagnostic.py` : la date du fichie
 
 Chaque contrôle arrête le pipeline s'il échoue. Liste et résultats : `docs/pipeline/rapport-pipeline.md`.
 
+- **Qualité (BDIFF Corse-du-Sud) :** les règles R1, R2a, R2b et R3 de `src/regles_qualite.py`, avec leurs seuils. Une règle « bloquer » en échec (R2a, année absente ; R3, surfaces incohérentes) arrête le pipeline ; une règle « alerter » en échec (R1, alertes simultanées ; R2b, volume annuel) est écrite dans le rapport avec le statut ALERTE, et le pipeline continue. Les seuils sont calibrés sur la Corse-du-Sud : les règles ne sont pas appliquées à la Haute-Corse (voir les limites du rapport de qualité). Le manifeste SHA-256 bloque déjà toute modification des fichiers de référence : la barrière protège surtout un nouvel export, une fois le manifeste régénéré.
 - **Bronze :** empreintes identiques au manifeste ; critères d'export BDIFF (type F, département, période) ; nombre de lignes égal au manifeste ; colonnes attendues.
 - **Argent :** autant de lignes qu'en bronze ; clé unique ; dates dans la période exportée ; commune, date et surface renseignées ; aucune surface négative ; code INSEE cohérent avec le département ; un seul nom par code INSEE ; un bulletin par département et par jour ; niveaux entre 1 et 4.
 - **Or :** aucune ligne de fait sans sa dimension ; clés uniques ; un niveau par jour et par département ; surface totale identique entre argent et or.
 
-`tests/test_pipeline.py` vérifie en plus que les chiffres recalculés depuis la couche or sont ceux que `src/calcul_diagnostic.py` obtient directement sur les fichiers bruts : deux chemins de calcul différents donnent le même résultat.
+`tests/test_pipeline.py` vérifie aussi la barrière de qualité : le fichier réel passe avec la seule alerte R1, une année retirée arrête le pipeline sur R2a, une surface modifiée d'un mètre carré l'arrête sur R3. Il vérifie en plus que les chiffres recalculés depuis la couche or sont ceux que `src/calcul_diagnostic.py` obtient directement sur les fichiers bruts : deux chemins de calcul différents donnent le même résultat.
 
 ## Utilisation dans Power BI
 

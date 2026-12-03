@@ -40,6 +40,10 @@ Genere par `src/pipeline.py` (`python src/pipeline.py`). Ne pas modifier a la ma
 | bronze | mdf_2024.csv.gz : lignes chargees | OK | 11520 (manifeste : 11520) |
 | bronze | mdf_2025.csv.gz : lignes chargees | OK | 11520 (manifeste : 11520) |
 | bronze | mdf_2026.csv.gz : lignes chargees | OK | 12576 (manifeste : 12576) |
+| qualite | R1 alertes simultanées (unicité), seuil : au plus 2.0 % de feux en trop par année | ALERTE | 46 feux en trop sur 4694 ; années au-dessus : 2024 : 5.4 %, 2025 : 4.3 % |
+| qualite | R2a année absente (complétude des périodes), seuil : 0 année sans feu | OK | 0 année sans feu |
+| qualite | R2b volume annuel (complétude des périodes), seuil : au moins 40 % de la moyenne des 5 années précédentes | OK | aucune année sous 40 % |
+| qualite | R3 surfaces cohérentes (cohérence), seuil : 0 ligne où le détail diffère du total | OK | 0 ligne fautive |
 | argent | feu : une ligne par ligne bronze | OK | 9686 lignes |
 | argent | feu : cle (annee, numero) unique | OK | 0 doublon |
 | argent | feu : date d'alerte dans l'annee et la periode exportees | OK | 0 feu hors periode |
@@ -62,6 +66,8 @@ Genere par `src/pipeline.py` (`python src/pipeline.py`). Ne pas modifier a la ma
 | or | fait_feu : cle id_feu unique | OK | 0 doublon |
 | or | fait_danger_jour : un niveau par jour vise et departement | OK | 0 doublon |
 | or | fait_feu : surface totale conservee (argent -> or) | OK | 37405.7 ha |
+
+1 alerte(s) : le pipeline continue, l'ecart est a lire avec les indicateurs concernes (voir docs/qualite/regles-et-rapport-qualite.md).
 
 ## Chiffres de reference (couche or)
 
