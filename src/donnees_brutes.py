@@ -7,8 +7,8 @@ qu'elle est intacte et permet de savoir si les sources ont change.
 Trois commandes, depuis la racine du depot :
 
     python src/donnees_brutes.py telecharger [--comparer]
-        Telecharge les saisons de la Meteo des forets absentes de data/raw/
-        (licence ouverte). Avec --comparer, telecharge la version actuelle
+        Telecharge les fichiers en licence ouverte absents de data/raw/
+        (saisons de la Meteo des forets, communes d'Admin Express). Avec --comparer, telecharge la version actuelle
         de chaque saison dans un dossier temporaire et la compare au
         manifeste, sans toucher a data/raw/. Les exports BDIFF se font a la
         main : procedure dans docs/donnees-brutes.md.
@@ -57,6 +57,18 @@ FICHIERS = {
     "bdiff_france_2024_2025.csv": {
         "source": "BDIFF, France entiere, 2024-2025",
         "obtention": "export manuel, procedure dans docs/donnees-brutes.md",
+    },
+    "admin_express_communes_corse.csv": {
+        "source": "Admin Express COG (IGN), communes de Corse-du-Sud et de "
+                  "Haute-Corse",
+        "obtention": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0"
+                     "&REQUEST=GetFeature"
+                     "&TYPENAMES=ADMINEXPRESS-COG.LATEST:commune"
+                     "&OUTPUTFORMAT=csv"
+                     "&PROPERTYNAME=code_insee,nom_officiel,"
+                     "code_insee_du_departement"
+                     "&CQL_FILTER=code_insee_du_departement%20IN%20"
+                     "(%272A%27,%272B%27)&SORTBY=code_insee",
     },
     "mdf_2024.csv.gz": {
         "source": "Archives de la Meteo des forets, saison 2024",
