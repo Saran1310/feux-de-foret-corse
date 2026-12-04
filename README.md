@@ -37,6 +37,8 @@ Les analyses de ce dépôt sont faites à partir de la base BDIFF (Base de donn�
 
 Les niveaux de danger viennent des Archives de la Météo des forêts de Météo-France, publiées sur data.gouv.fr sous Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence).
 
+La liste officielle des communes vient d'Admin Express (IGN), sous Licence Ouverte 2.0.
+
 Procédure d'obtention, vérification des fichiers et impact des mises à jour : `docs/donnees-brutes.md`.
 
 ## Méthode de travail
