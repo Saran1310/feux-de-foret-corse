@@ -13,7 +13,8 @@ la couche bronze (data/raw/), en trois couches :
   une valeur absente reste absente ;
 - or : schema en etoile pour le tableau de bord (voir
   docs/pipeline/schema-entrepot.md) : dimensions date, departement et
-  commune ; faits feu et danger_jour.
+  commune (toutes les communes de Corse d'Admin Express, y compris celles
+  qui n'ont jamais eu de feu) ; faits feu et danger_jour.
 
 Les tables de la couche or sont aussi exportees en Parquet dans
 data/processed/or/ pour Power BI (Obtenir des donnees > Parquet).
@@ -55,6 +56,9 @@ RAPPORT = Path("docs/pipeline/rapport-pipeline.md")
 
 BDIFF = {"2A": "bdiff_2A_2006_2025.csv", "2B": "bdiff_2B_2006_2025.csv"}
 MDF = ["mdf_2024.csv.gz", "mdf_2025.csv.gz", "mdf_2026.csv.gz"]
+ADMIN_EXPRESS = "admin_express_communes_corse.csv"
+COLONNES_ADMIN_EXPRESS = ["code_insee", "nom_officiel",
+                          "code_insee_du_departement"]
 
 # Ligne du fichier ou commencent les donnees (numerotation a partir de 1).
 # BDIFF : 3 lignes d'information, puis l'en-tete (ligne 4).
@@ -224,6 +228,22 @@ def charger_bronze(con: duckdb.DuckDBPyConnection, ctl: Controle,
     enregistrer(con, "v_mdf", mdf)
     con.execute("CREATE TABLE bronze.mdf AS SELECT * FROM v_mdf")
 
+    # Referentiel des communes (Admin Express, IGN) : toutes les communes de
+    # Corse, y compris celles qui n'ont jamais eu de feu.
+    ae = lire_texte(BRONZE / ADMIN_EXPRESS, sep=",")
+    ae.insert(0, "fichier_source", ADMIN_EXPRESS)
+    ae.insert(1, "ligne_source", range(2, 2 + len(ae)))
+    ctl("bronze", f"{ADMIN_EXPRESS} : lignes chargees",
+        len(ae) == attendus[ADMIN_EXPRESS],
+        f"{len(ae)} (manifeste : {attendus[ADMIN_EXPRESS]})")
+    manque = [c for c in COLONNES_ADMIN_EXPRESS if c not in ae.columns]
+    ctl("bronze", "Admin Express : colonnes attendues", not manque,
+        "manquantes : " + ", ".join(manque) if manque else
+        ", ".join(COLONNES_ADMIN_EXPRESS))
+    enregistrer(con, "v_ae", ae)
+    con.execute("CREATE TABLE bronze.admin_express_commune AS "
+                "SELECT * FROM v_ae")
+
 
 # ---------------------------------------------------------------------------
 # Argent
@@ -275,6 +295,16 @@ def construire_argent(con: duckdb.DuckDBPyConnection, ctl: Controle) -> None:
 
     def q(sql: str) -> list[tuple]:
         return con.execute(sql).fetchall()
+
+    con.execute("""
+        CREATE TABLE argent.commune AS
+        SELECT TRIM(code_insee) AS code_insee,
+               TRIM(nom_officiel) AS nom_commune,
+               TRIM(code_insee_du_departement) AS departement,
+               fichier_source, ligne_source
+        FROM bronze.admin_express_commune
+    """)
+
     n_bronze = q("SELECT count(*) FROM bronze.bdiff")[0][0]
     n = q("SELECT count(*) FROM argent.feu")[0][0]
     ctl("argent", "feu : une ligne par ligne bronze", n == n_bronze,
@@ -322,6 +352,23 @@ def construire_argent(con: duckdb.DuckDBPyConnection, ctl: Controle) -> None:
                 )[0][0]
     ctl("argent", "bulletin_danger : niveaux entre 1 et 4", niveaux == 0,
         f"{niveaux} niveau hors bornes")
+    n = q("SELECT count(*) - count(DISTINCT code_insee) FROM argent.commune"
+          )[0][0]
+    ctl("argent", "commune : code INSEE unique", n == 0, f"{n} doublon")
+    n = q("SELECT count(*) FROM argent.commune WHERE NOT regexp_matches("
+          "code_insee, '^2[AB][0-9]{3}$') OR left(code_insee, 2) <> "
+          "departement OR nom_commune IS NULL")[0][0]
+    ctl("argent", "commune : code INSEE corse, coherent avec le departement, "
+        "nom renseigne", n == 0, f"{n} commune incoherente")
+    hors = q("SELECT count(DISTINCT code_insee) FROM argent.feu WHERE "
+             "code_insee NOT IN (SELECT code_insee FROM argent.commune)")[0][0]
+    if hors:
+        ctl.alerte("argent", "feu : commune de la BDIFF absente d'Admin "
+                   "Express", f"{hors} code(s) INSEE, gardes avec le nom de "
+                   "la BDIFF (dans_admin_express faux)")
+    else:
+        ctl("argent", "feu : commune de la BDIFF presente dans Admin Express",
+            True, "0 code absent")
     sans_nom = q("SELECT count(*) FROM argent.bulletin_danger "
                  "WHERE nom_departement IS NULL")[0][0]
     ctl("argent", "bulletin_danger : nom de departement renseigne",
@@ -359,9 +406,17 @@ def construire_or(con: duckdb.DuckDBPyConnection, ctl: Controle) -> None:
 
     con.execute("""
         CREATE TABLE gold.dim_commune AS
-        SELECT code_insee, any_value(nom_commune) AS nom_commune,
-               any_value(departement) AS departement
-        FROM argent.feu GROUP BY code_insee ORDER BY code_insee
+        WITH feux AS (
+            SELECT code_insee, any_value(nom_commune) AS nom_bdiff,
+                   any_value(departement) AS departement
+            FROM argent.feu GROUP BY code_insee)
+        SELECT code_insee,
+               coalesce(c.nom_commune, f.nom_bdiff) AS nom_commune,
+               coalesce(c.departement, f.departement) AS departement,
+               c.code_insee IS NOT NULL AS dans_admin_express,
+               f.code_insee IS NOT NULL AS a_eu_un_feu
+        FROM argent.commune c FULL OUTER JOIN feux f USING (code_insee)
+        ORDER BY code_insee
     """)
 
     con.execute("""
@@ -467,8 +522,13 @@ def chiffres(con: duckdb.DuckDBPyConnection) -> list[str]:
           "WHERE departement = '{dep}'")
     ligne("Surface parcourue 2006-2025 (ha)", "SELECT sum(surface_parcourue_ha)"
           " FROM gold.fait_feu WHERE departement = '{dep}'", "{:.1f}")
+    ligne("Communes du referentiel (Admin Express)", "SELECT count(*) FROM "
+          "gold.dim_commune WHERE departement = '{dep}' AND "
+          "dans_admin_express")
     ligne("Communes ayant eu au moins un feu", "SELECT count(*) FROM "
-          "gold.dim_commune WHERE departement = '{dep}'")
+          "gold.dim_commune WHERE departement = '{dep}' AND a_eu_un_feu")
+    ligne("Communes sans aucun feu 2006-2025", "SELECT count(*) FROM "
+          "gold.dim_commune WHERE departement = '{dep}' AND NOT a_eu_un_feu")
     ligne("Part des feux de cause non renseignee", "SELECT round(100 * "
           "avg(CASE WHEN cause_renseignee THEN 0 ELSE 1 END), 1) FROM "
           "gold.fait_feu WHERE departement = '{dep}'", "{} %")
