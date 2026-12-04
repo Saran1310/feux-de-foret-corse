@@ -16,13 +16,14 @@ Les couches argent et or sont construites par le pipeline (ticket #23). La couch
 
 Avec l'accord de l'enseignante (20 novembre 2026), les fichiers bruts de la BDIFF sont versionnés dans le dépôt : la restriction de la licence porte sur l'usage commercial et sur la modification des données présentées comme celles de la BDIFF, pas sur une analyse faite à partir de la base.
 
-## Les six fichiers de la couche bronze
+## Les sept fichiers de la couche bronze
 
 | Fichier | Source | Licence | Comment l'obtenir à nouveau |
 |---|---|---|---|
 | `bdiff_2A_2006_2025.csv` | BDIFF, Corse-du-Sud | Droits de reproduction réservés et strictement limités | Export manuel, procédure ci-dessous |
 | `bdiff_2B_2006_2025.csv` | BDIFF, Haute-Corse | Droits de reproduction réservés et strictement limités | Export manuel, procédure ci-dessous |
 | `bdiff_france_2024_2025.csv` | BDIFF, France entière, 2024-2025 | Droits de reproduction réservés et strictement limités | Export manuel, procédure ci-dessous (D-016) |
+| `admin_express_communes_corse.csv` | Admin Express COG (IGN), les 360 communes de Corse-du-Sud et de Haute-Corse (code INSEE, nom officiel, département) | Licence Ouverte 2.0 (Etalab) | `python src/donnees_brutes.py telecharger` (service WFS de l'IGN, ticket #97) |
 | `mdf_2024.csv.gz` | Archives de la Météo des forêts, saison 2024 | Licence Ouverte 2.0 (Etalab) | `python src/donnees_brutes.py telecharger` |
 | `mdf_2025.csv.gz` | Archives de la Météo des forêts, saison 2025 | Licence Ouverte 2.0 (Etalab) | même commande |
 | `mdf_2026.csv.gz` | Archives de la Météo des forêts, saison 2026 | Licence Ouverte 2.0 (Etalab) | même commande |
@@ -67,6 +68,7 @@ Les sources peuvent changer entre nos exports et l'évaluation du projet.
 | Source | Ce qui peut changer | Impact |
 |---|---|---|
 | BDIFF | Corrections des années passées (causes complétées, surfaces revues) ; publication de l'année 2026 en 2027 | Un nouvel export peut donner d'autres nombres de feux et d'autres pourcentages que ceux du dépôt |
+| Admin Express | Édition mensuelle : fusion ou changement de nom d'une commune | Nom ou nombre de communes différent ; une commune de la BDIFF absente du référentiel est signalée par une ALERTE du pipeline |
 | Météo des forêts | Republication d'un fichier ; changement de format (déjà observé : `nom_dep` devenu `dep_nom` en 2025, séparateur point-virgule en 2026) | Résultats différents, ou échec du chargement si le format change encore |
 
 Dates relevées pour nos fichiers de référence : sur data.gouv.fr, fichiers de la Météo des forêts mis à jour le 24 juin 2026 (saison 2024), le 25 juin 2026 (saison 2025) et le 5 octobre 2026 (saison 2026) ; dates de nos exports et téléchargements dans `data/manifeste.csv`.
@@ -79,7 +81,8 @@ Si une source a changé, les fichiers du dépôt restent la référence de nos r
 
 - **BDIFF** : utilisation autorisée à des fins personnelles, associatives ou professionnelles, sans vente, location ni usage commercial ou publicitaire. La reproduction doit respecter l'intégrité des données (« aucune modification, ni altération »), citer explicitement le site https://bdiff.agriculture.gouv.fr et mentionner que les droits de reproduction sont réservés et strictement limités (mentions légales du site, section 7). Dans ce dépôt : les exports sont reproduits tels quels dans la couche bronze ; tout ce qui est calculé ensuite est présenté comme « fait à partir de la base BDIFF », jamais comme la base de la BDIFF.
 - **Météo des forêts** : Licence Ouverte / Open Licence version 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence), réutilisation libre avec mention de la source.
+- **Admin Express** (IGN) : Licence Ouverte version 2.0, réutilisation libre avec mention de la source (fiche `docs/sources/fiche-admin-express.md`).
 
 Mention à placer sous chaque graphique et dans le tableau de bord :
 
-> Fait à partir de la base BDIFF, https://bdiff.agriculture.gouv.fr (droits de reproduction réservés et strictement limités), et des Archives de la Météo des forêts de Météo-France, data.gouv.fr (Licence Ouverte 2.0).
+> Fait à partir de la base BDIFF, https://bdiff.agriculture.gouv.fr (droits de reproduction réservés et strictement limités), des Archives de la Météo des forêts de Météo-France, data.gouv.fr (Licence Ouverte 2.0), et d'Admin Express, IGN (Licence Ouverte 2.0).

@@ -89,9 +89,13 @@ Le jour visé suit la méthode de `src/calcul_diagnostic.py` : la date du fichie
 
 `id_date` (clé, `AAAAMMJJ`), `date`, `annee`, `mois`, `nom_mois`, `jour_du_mois`, `jour_semaine`, `week_end`, `ete_juin_septembre`.
 
-### dim_commune : une commune ayant eu au moins un feu
+### dim_commune : une commune de Corse (référentiel Admin Express)
 
-`code_insee` (clé), `nom_commune`, `departement`. 124 communes en Corse-du-Sud, 226 en Haute-Corse.
+`code_insee` (clé), `nom_commune`, `departement`, `dans_admin_express`, `a_eu_un_feu`.
+
+- Construite à partir d'Admin Express (IGN, `data/raw/admin_express_communes_corse.csv`), le référentiel officiel des communes : toutes les communes apparaissent, y compris celles qui n'ont eu aucun feu de 2006 à 2025 (ticket #97). Ainsi, dans le tableau de bord, une commune sans feu s'affiche avec 0, au lieu de disparaître.
+- 124 communes en Corse-du-Sud, toutes avec au moins un feu ; 236 en Haute-Corse, dont 10 sans aucun feu.
+- `nom_commune` est le nom officiel d'Admin Express. Une commune de la BDIFF absente d'Admin Express (commune fusionnée, par exemple) est gardée avec le nom de la BDIFF et `dans_admin_express` faux, et le pipeline le signale par une ALERTE ; avec les fichiers actuels, il n'y en a aucune.
 
 ### dim_departement : un département de la Météo des forêts
 
@@ -128,3 +132,15 @@ Dans Power BI Desktop : Obtenir des données, Parquet, puis choisir chaque fichi
 | `fait_danger_jour[departement]` | `dim_departement[departement]` | plusieurs à un |
 
 Mention à placer sous chaque visuel : voir `docs/donnees-brutes.md`, section « Licences et citation ».
+
+### Règle d'usage agrégé des données sensibles (ticket #97, D-017)
+
+La fiche BDIFF demande de n'utiliser la cause « Malveillance » et les décès ou bâtiments touchés qu'en agrégé : un feu de malveillance ne doit pas pouvoir être rattaché à une commune et à une date. Dans tout visuel ou tableau du tableau de bord :
+
+1. aucune ligne ne décrit un feu un par un avec les colonnes `cause` ou `deces_ou_batiments_touches` ;
+2. une case qui croise la cause ou les dégâts avec une commune et qui contient **moins de 5 feux** n'est pas affichée : elle est regroupée dans « autres communes » ou masquée ;
+3. les dégâts (un seul feu avec un bâtiment touché en Corse-du-Sud de 2006 à 2025) n'apparaissent qu'en total.
+
+Le seuil de 5 a été validé par le groupe sur le ticket #97 : sur la Corse-du-Sud, 61 communes sur 93 ont moins de 5 feux de malveillance (130 feux) et sont regroupées ; les 32 autres communes restent affichées avec 637 feux, soit 83 % des feux de malveillance. La règle porte seulement sur l'affichage : les données de l'entrepôt ne sont pas modifiées (D-015). Elle est aussi décrite dans `docs/qualite/regles-et-rapport-qualite.md`.
+
+Le tableau de bord Python (`dashboard/`) respecte déjà cette règle : il montre des nombres de feux et des surfaces par commune, jamais la cause ni les dégâts.

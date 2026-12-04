@@ -167,6 +167,15 @@ def test_concentration_communes_2a() -> None:
     assert r == [("Ajaccio", 327), ("Porto-Vecchio", 317), ("Sartène", 265)]
 
 
+def test_communes_sans_feu() -> None:
+    """dim_commune couvre tout le referentiel Admin Express (#97)."""
+    r = q("SELECT departement, count(*), "
+          "count(*) FILTER (WHERE dans_admin_express), "
+          "count(*) FILTER (WHERE NOT a_eu_un_feu) "
+          "FROM gold.dim_commune GROUP BY 1 ORDER BY 1")
+    assert r == [("2A", 124, 124, 0), ("2B", 236, 236, 10)]
+
+
 def test_grands_feux_2a() -> None:
     r = q("SELECT count(*) FROM gold.fait_feu WHERE departement = '2A' "
           "AND classe_surface = 'plus de 50 ha'")

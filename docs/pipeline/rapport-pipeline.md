@@ -11,11 +11,13 @@ Genere par `src/pipeline.py` (`python src/pipeline.py`). Ne pas modifier a la ma
 | Couche | Table | Lignes |
 |---|---|---|
 | argent | `bulletin_danger` | 35616 |
+| argent | `commune` | 360 |
 | argent | `feu` | 9686 |
+| bronze | `admin_express_commune` | 360 |
 | bronze | `bdiff` | 9686 |
 | bronze | `bdiff_criteres` | 2 |
 | bronze | `mdf` | 35616 |
-| or | `dim_commune` | 350 |
+| or | `dim_commune` | 360 |
 | or | `dim_date` | 7670 |
 | or | `dim_departement` | 96 |
 | or | `fait_danger_jour` | 35616 |
@@ -25,7 +27,7 @@ Genere par `src/pipeline.py` (`python src/pipeline.py`). Ne pas modifier a la ma
 
 | Couche | Controle | Resultat | Detail |
 |---|---|---|---|
-| bronze | manifeste SHA-256 | OK | 6 fichiers identiques |
+| bronze | manifeste SHA-256 | OK | 7 fichiers identiques |
 | bronze | bdiff_2A_2006_2025.csv : critere d'export "Type de feu : F" | OK | present dans la ligne 3 |
 | bronze | bdiff_2A_2006_2025.csv : critere d'export "Département(s) : 2A" | OK | present dans la ligne 3 |
 | bronze | bdiff_2A_2006_2025.csv : critere d'export "2006-01-01" | OK | present dans la ligne 3 |
@@ -40,6 +42,8 @@ Genere par `src/pipeline.py` (`python src/pipeline.py`). Ne pas modifier a la ma
 | bronze | mdf_2024.csv.gz : lignes chargees | OK | 11520 (manifeste : 11520) |
 | bronze | mdf_2025.csv.gz : lignes chargees | OK | 11520 (manifeste : 11520) |
 | bronze | mdf_2026.csv.gz : lignes chargees | OK | 12576 (manifeste : 12576) |
+| bronze | admin_express_communes_corse.csv : lignes chargees | OK | 360 (manifeste : 360) |
+| bronze | Admin Express : colonnes attendues | OK | code_insee, nom_officiel, code_insee_du_departement |
 | qualite | R1 alertes simultanées (unicité), seuil : au plus 2.0 % de feux en trop par année | ALERTE | 46 feux en trop sur 4694 ; années au-dessus : 2024 : 5.4 %, 2025 : 4.3 % |
 | qualite | R2a année absente (complétude des périodes), seuil : 0 année sans feu | OK | 0 année sans feu |
 | qualite | R2b volume annuel (complétude des périodes), seuil : au moins 40 % de la moyenne des 5 années précédentes | OK | aucune année sous 40 % |
@@ -54,6 +58,9 @@ Genere par `src/pipeline.py` (`python src/pipeline.py`). Ne pas modifier a la ma
 | argent | bulletin_danger : une ligne par ligne bronze | OK | 35616 lignes |
 | argent | bulletin_danger : un bulletin par departement et par jour | OK | 0 doublon |
 | argent | bulletin_danger : niveaux entre 1 et 4 | OK | 0 niveau hors bornes |
+| argent | commune : code INSEE unique | OK | 0 doublon |
+| argent | commune : code INSEE corse, coherent avec le departement, nom renseigne | OK | 0 commune incoherente |
+| argent | feu : commune de la BDIFF presente dans Admin Express | OK | 0 code absent |
 | argent | bulletin_danger : nom de departement renseigne | OK | 0 ligne sans nom |
 | or | fait_feu.id_date present dans dim_date | OK | 0 ligne orpheline |
 | or | fait_feu.code_insee present dans dim_commune | OK | 0 ligne orpheline |
@@ -77,7 +84,9 @@ Recalcules depuis la couche or ; ils doivent etre identiques a ceux de `docs/qua
 |---|---|---|
 | Feux 2006-2025 | 4694 | 4992 |
 | Surface parcourue 2006-2025 (ha) | 13133.2 | 24272.6 |
+| Communes du referentiel (Admin Express) | 124 | 236 |
 | Communes ayant eu au moins un feu | 124 | 226 |
+| Communes sans aucun feu 2006-2025 | 0 | 10 |
 | Part des feux de cause non renseignee | 47.1 % | 47.0 % |
 | Feux en 2025 | 93 | 84 |
 | Jours vises par la Meteo des forets (3 saisons) | 371 | 371 |
