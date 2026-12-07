@@ -2,7 +2,7 @@
 
 Une entrée par décision, la plus récente en bas. On ne supprime jamais une entrée : si une décision change, on ajoute une nouvelle entrée qui remplace l'ancienne et on l'indique.
 
-Dernière mise à jour : 2026-11-20 (D-015 ajoutée, Q-7 tranchée)
+Dernière mise à jour : 2026-12-05 (D-017 ajoutée, confirmations des quatre membres notées)
 
 ## Modèle d'entrée
 
@@ -214,6 +214,16 @@ Dernière mise à jour : 2026-11-20 (D-015 ajoutée, Q-7 tranchée)
   - Mêmes règles de licence que D-015 : source citée, droits de reproduction réservés et strictement limités, aucune utilisation commerciale.
 - **Liens :** D-012, D-013, D-015 ; tickets #102 et #107, pull request #106 ; `docs/donnees-brutes.md`
 
+### D-017 · Seuil d'affichage : aucune case sous 5 feux
+- **Date :** 2026-12-03 (proposée le 2026-11-29)
+- **Décidé par :** Saran DIABAGATE (cheffe de projet), sur proposition d'Ahmed PHILIPPE. Les quatre membres sont d'accord sur le ticket #97 : Ahmed (2026-11-29), Biolohf TCHATCHOUA (2026-11-30) et Arouna TOURE (2026-12-04).
+- **Contexte :** la fiche de la BDIFF demande de ne pas relier un feu de malveillance à une commune et à une date. Le tableau de bord croise la cause et les dégâts avec la commune.
+- **Options envisagées :** un seuil de 3 feux (40 communes masquées pour la malveillance), de 5, ou de 10 (71 communes masquées).
+- **Décision :** aucune case qui croise la cause ou les dégâts avec une commune ne s'affiche si elle contient moins de 5 feux : elle est regroupée (« autres communes ») ou masquée. La règle porte sur l'affichage, pas sur les données (D-015).
+- **Raison :** sur la BDIFF 2A, 2006-2025, 767 feux de malveillance sont répartis sur 93 communes. 61 communes ont moins de 5 feux (130 feux) ; les 32 autres restent affichées et regroupent 637 feux, soit 83 %. Par commune et par année, 26 cases sur 352 passent le seuil : on ne peut pas relier un feu de malveillance à une commune et à une année. Un seul feu a touché un bâtiment en 20 ans (2024) : il n'est jamais affiché seul. Chiffres d'Ahmed PHILIPPE, vérifiés sur le fichier.
+- **Conséquences :** la règle est à appliquer dans le tableau de bord et à écrire dans `docs/pipeline/schema-entrepot.md` avec la règle d'usage agrégé du ticket #97 (Arouna TOURE, pull request #124).
+- **Liens :** ticket #97 ; `docs/qualite/regles-et-rapport-qualite.md` (section « Repérage des données personnelles ») ; D-015
+
 ---
 
 ## Décisions en attente de confirmation
@@ -234,6 +244,7 @@ Ces entrées sont des propositions de la cheffe de projet, pas encore validées 
 | Protection de `main` et relecture des pull requests | D-014 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) (ticket #57) |
 | Licence de la BDIFF : copie exacte en couche bronze | D-015 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
 | Export BDIFF de la France entière versionné en couche bronze | D-016 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
+| Seuil d'affichage : aucune case sous 5 feux | D-017 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-04), ticket #97 |
 
 ---
 
@@ -257,4 +268,4 @@ Chaque décision prise ici devra aussi mettre à jour la fiche du glossaire conc
 
 | # | Question | Réponse | Décision |
 |---|---|---|---|
-| Q-7 | La licence de la BDIFF (« aucune modification, ni altération ») permet-elle de transformer les données dans le pipeline ? | Oui, à partir de la couche argent, la couche bronze restant une copie exacte (enseignante, 2026-11-20). | D-015 |
+| Q-7 | La licence de la BDIFF (« aucune modification, ni altération ») permet-elle de transformer les données dans le pipeline ? | Oui, à partir de la couche argent, la couche bronze restant une copie exacte. | D-015 |
