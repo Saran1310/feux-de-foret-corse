@@ -91,7 +91,7 @@ Le profil signale automatiquement cinq colonnes (`Nom de la commune`, `Décès o
 | `Nature` = « Malveillance » | Pas directement, mais elle désigne une infraction possible : rattachée à une commune et à une heure précises, elle peut renvoyer à une enquête en cours. | 767 feux en 2A. | Utilisable seulement en agrégé (par année, par département) ; pas de visuel qui montre un feu de malveillance avec sa commune et sa date. |
 | Toutes les autres colonnes | Non. | Aucun nom de personne, aucune adresse, aucune coordonnée précise (le lieu s'arrête à la commune). | Aucune restriction. |
 
-**Règle de restitution proposée :** dans le tableau de bord, aucune case croisant la cause ou les dégâts avec une commune ne s'affiche si elle contient moins de 5 feux (elle est regroupée ou masquée). Ce seuil est à valider avec le groupe ; il complète D-015, qui interdit de modifier les données mais n'impose rien sur leur affichage.
+**Règle de restitution validée :** dans le tableau de bord, aucune case croisant la cause ou les dégâts avec une commune ne s'affiche si elle contient moins de 5 feux (elle est regroupée ou masquée). Le groupe a validé ce seuil (D-017, ticket #97) et la règle est écrite dans `docs/pipeline/schema-entrepot.md` (pull request [#124](https://github.com/Saran1310/feux-de-foret-corse/pull/124)). Elle complète D-015, qui interdit de modifier les données mais n'impose rien sur leur affichage.
 
 ## Limites
 
