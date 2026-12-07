@@ -52,7 +52,7 @@ Dernière mise à jour : 2026-11-20 (D-015 ajoutée, Q-7 tranchée)
 - **Date :** 2026-11-17
 - **Décidé par :** Saran DIABAGATE (auteure de la pull request).
 - **Relu et approuvé par :** Biolohf TCHATCHOUA et Arouna TOURE.
-- **Relecture demandée, non rendue :** Ahmed PHILIPPE.
+- **Relu par :** Ahmed PHILIPPE (2026-11-29) : il confirme la version 0 et signale les fiches à mettre à jour, ce que fait la version 1 (ticket #121, pull request #122, fusionnée le 2026-12-03).
 - **Contexte :** le glossaire est à rendre en fin de S1, avec au moins 8 termes, par pull request.
 - **Décision :** fusionner dans `main` un glossaire de 23 termes (pull request #3, effectivement fusionnée), construit à partir des termes inconnus des 4 analyses individuelles. Statut « à vérifier » pour presque tous, car aucune définition n'est encore confirmée dans la documentation des sources.
 - **Raison :** le document du cours demande de ne pas gommer les divergences et de garder le statut « à vérifier » tant que la source n'a pas confirmé.
@@ -61,7 +61,7 @@ Dernière mise à jour : 2026-11-20 (D-015 ajoutée, Q-7 tranchée)
 
 ### D-004 · Questions communes du groupe
 - **Date :** 2026-11-17
-- **Statut :** proposition de Saran DIABAGATE, **à confirmer par les trois autres membres** (la pull request #33 est fusionnée depuis le 2026-11-17).
+- **Statut :** proposition de Saran DIABAGATE, confirmée par Ahmed PHILIPPE (2026-11-29), Biolohf TCHATCHOUA (2026-11-30) et Arouna TOURE (2026-12-05). La pull request #33 est fusionnée depuis le 2026-11-17.
 - **Contexte :** les quatre analyses individuelles posent des questions différentes (4, 4, 6 et 10 questions). Il faut un socle commun pour l'inventaire des sources et la matrice questions × sources. Les analyses individuelles ne sont plus modifiées.
 - **Options envisagées :**
   - A. garder 4 questions communes (répartition géographique des feux, lien entre niveau de danger et feux, nombre de jours selon le seuil, comparaison Corse-du-Sud / Haute-Corse / France) ;
@@ -222,17 +222,18 @@ Ces entrées sont des propositions de la cheffe de projet, pas encore validées 
 
 | Sujet | Entrée | Personnes concernées | Statut |
 |---|---|---|---|
-| Méthode de fusion par merge commit | D-002 | Les 4 membres | À confirmer |
-| Questions communes du groupe | D-004 | Les 4 membres | À confirmer (la pull request #33 est fusionnée) |
-| Validation du glossaire | D-003 | Ahmed PHILIPPE | Relecture demandée, non rendue |
-| Répartition des sources de l'exercice 2 | D-005 | Les 4 membres | À confirmer |
-| Analyses individuelles dans `main` | D-006 | Les 4 membres | À confirmer |
-| Millésime 2018 de CORINE Land Cover | D-007 | Les 4 membres | À confirmer (ticket #43) |
-| Ne pas additionner CORINE Land Cover et BD Forêt | D-008 | Les 4 membres | À confirmer (ticket #43) |
-| Feux de 2026 exclus | D-009 | Ahmed PHILIPPE (avait proposé « renoncer » ; sa section 5 est alignée sur « approximer », commit 0725b14) | À confirmer (ticket #61) |
-| Décisions de la matrice : seuil, coût, 2B, source de référence | D-010 à D-013 | Les 4 membres | À confirmer (ticket #56) |
-| Protection de `main` et relecture des pull requests | D-014 | Les 4 membres | À confirmer (ticket #57) |
-| Licence de la BDIFF : copie exacte en couche bronze | D-015 | Les 4 membres | À confirmer |
+| Méthode de fusion par merge commit | D-002 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
+| Questions communes du groupe | D-004 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) (la pull request #33 est fusionnée) |
+| Validation du glossaire | D-003 | Ahmed PHILIPPE | Relue par Ahmed (2026-11-29) : version 0 confirmée ; version 1 fusionnée (pull request #122, 2026-12-03) |
+| Répartition des sources de l'exercice 2 | D-005 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
+| Analyses individuelles dans `main` | D-006 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
+| Millésime 2018 de CORINE Land Cover | D-007 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) (ticket #43) |
+| Ne pas additionner CORINE Land Cover et BD Forêt | D-008 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) (ticket #43) |
+| Feux de 2026 exclus | D-009 | Ahmed PHILIPPE (avait proposé « renoncer » ; sa section 5 est alignée sur « approximer », commit 0725b14) | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) (ticket #61) |
+| Décisions de la matrice : seuil, coût, 2B, source de référence | D-010 à D-013 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) (ticket #56) |
+| Protection de `main` et relecture des pull requests | D-014 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) (ticket #57) |
+| Licence de la BDIFF : copie exacte en couche bronze | D-015 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
+| Export BDIFF de la France entière versionné en couche bronze | D-016 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
 
 ---
 
