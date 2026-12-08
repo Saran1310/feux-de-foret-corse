@@ -95,6 +95,14 @@ Conclusion : la Haute-Corse suit le même niveau mais pas les mêmes variations.
 - La couverture 2027 s'appuiera sur les feux du SDIS 2A, à confirmer avec la BDIFF en 2028.
 - 46,5 % des feux partent hors de juin à septembre : l'indicateur ne les voit pas.
 
+**Trois explications possibles d'une variation en 2027.** Si I1 ou I2 change en 2027, trois causes sont possibles. Le tableau dit, pour chacune, ce qu'on observerait et comment on le vérifierait.
+
+| Explication | Ce qu'on observerait | Comment le vérifier |
+|---|---|---|
+| L'action a joué | Avec le seuil retenu, I1 resterait au moins égal à la cible et I2 au plus égal au plafond. L'effet réel du dispositif (des feux éteints plus tôt, donc plus petits ou absents des données) se verrait dans la surface parcourue des feux des jours déclenchés, pas dans I1. | Comparer la surface médiane des feux des jours déclenchés avec celle de 2024 et 2025, et avec la Haute-Corse prise comme repère (pas comme groupe de comparaison valide). Un écart n'est lu que s'il dépasse la variation observée de 2024 à 2025. |
+| Le contexte a changé | Une saison plus sèche ou plus humide change le nombre de jours de niveau 2 ou plus (I2) et le nombre de feux (I1, plus bruité quand il y a moins de feux). | Comparer avec les départements qui n'appliquent pas la recommandation : si leur nombre de jours de niveau 2 ou plus (même indice) et leur nombre de feux bougent dans le même sens, la météo explique la variation. Rapporter les variations à celles déjà observées : +58 % pour I2 de 2024 à 2025, +69 % pour le nombre de feux de 2023 à 2024. |
+| La mesure a changé | Le nombre de feux ou leur date change sans changement réel : définition d'un feu (Q-3), alertes simultanées (règle R1, 5,4 % en 2024 et 4,3 % en 2025), complétude des données du SDIS 2A, pratiques de saisie. | Comparer les feux de 2027 du SDIS 2A avec la BDIFF de 2028 (même période, même définition) ; recalculer I1 avec la définition de 2024 et 2025 ; relire le taux de la règle R1 en 2027 et la part des feux sans date lisible. |
+
 ## 12. Question 4 (Saran DIABAGATE)
 
 À compléter : dire si la Q4 évalue une action ou si elle sert de comparaison pour les autres questions, puis écrire le groupe de comparaison (le reste de la France), la période, la règle de lecture et les limites.
