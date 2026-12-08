@@ -76,7 +76,24 @@ L'effet attribuable à la recommandation est la variation de l'indicateur dans l
 
 ## 11. Question 3 (Biolohf TCHATCHOUA)
 
-À compléter : l'indicateur d'effet, le groupe de comparaison proposé et le résultat de son test, la période, la règle de lecture avec le seuil d'alerte (ou « non estimable » avec la raison), et les limites.
+**Indicateur d'effet.** I1 (part des feux de l'été partis un jour déclenché), lu avec I2 (jours déclenchés par été). I1 et I2 se calculent à partir de l'indice de la Météo des forêts et des feux, que le dispositif soit appliqué ou non : choisir un seuil ne les fait pas bouger directement. Ils disent si le seuil retenu attraperait les feux et ce qu'il coûte en jours, pas si le seuil a eu un effet sur les feux. Le seul lien avec l'action est le biais 3 de la fiche (des feux évités par le dispositif), qu'on ne peut pas mesurer. En 2027, ce plan vérifie donc que la couverture et le coût restent au niveau attendu, sans prétendre prouver un effet.
+
+**Groupe de comparaison proposé : la Haute-Corse (2B).** Le SDIS 2B n'applique pas la recommandation, et l'île a la même météo générale. Test sur l'historique (feux de la saison du 4 juin au 1er octobre, 2006 à 2025) :
+- Niveau : les feux par été évoluent ensemble (corrélation 0,84 depuis 2006, 0,65 depuis 2011). Les deux départements baissent : 2A de 237 à 63 feux, 2B de 265 à 57.
+- Variations d'une année à l'autre : depuis 2011, elles vont dans le même sens seulement 6 années sur 15 (corrélation -0,08). En 2024, le 2A fait +69 % et le 2B -57 %. En 2025, -17 % contre +90 %.
+- I1 au niveau 2 : 2A 81,6 % puis 100 % ; 2B 83,3 % puis 94,7 %. Les valeurs sont proches, mais sur deux saisons seulement.
+
+Conclusion : la Haute-Corse suit le même niveau mais pas les mêmes variations. Elle sert de repère, pas de groupe de comparaison valide pour le nombre de feux. Les 13 départements méditerranéens restent à tester avec l'export France. Le choix final est consigné dans `docs/decisions.md`.
+
+**Période.** Avant : 2024 et 2025 pour I1 et I2 (120 jours par saison), 2006 à 2025 pour le test du groupe. Après : saison 2027, mêmes règles des deux côtés.
+
+**Règle de lecture.** Le seuil d'alerte est non estimable : deux saisons ne donnent qu'une variation (I1 passe de 81,6 % à 100 %), et I2 en donne deux, dues au climat de l'été. Repère provisoire, à valider : pas de conclusion sous 10 points d'écart sur un été de 60 à 80 feux. La cible de I1 ([80 %]) et le plafond de I2 ([92] jours) sont provisoires, à fixer avec le SDIS 2A.
+
+**Limites.**
+- Le grain est le département : un jour déclenché ne dit pas où le dispositif est placé.
+- Deux saisons seulement, et 17 jours au niveau 3 : les pourcentages sont instables.
+- La couverture 2027 s'appuiera sur les feux du SDIS 2A, à confirmer avec la BDIFF en 2028.
+- 46,5 % des feux partent hors de juin à septembre : l'indicateur ne les voit pas.
 
 ## 12. Question 4 (Saran DIABAGATE)
 
