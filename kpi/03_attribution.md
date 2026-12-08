@@ -37,12 +37,7 @@ La règle de choix est la même pour toutes les questions :
 
 Chaque question propose son groupe dans sa section.
 
-Choix de la séance 3, consignés dans `docs/decisions.md` (D-018, proposée) :
-- historique retenu : 2024 et 2025, soit 120 jours par saison ;
-- groupe de comparaison : choisi avant le 1er juin 2027, comparabilité testée sur l'historique ;
-- période : voir la section 5.
-
-Les termes sont définis dans `docs/glossaire.md` (« Attribution », « Bruit », « Groupe de comparaison », « Historique retenu », « Seuil d'alerte »).
+Les choix de la séance 3 (historique retenu, groupe de comparaison, période) sont consignés dans `kpi/decisions-kpi.md` (D-018 à D-020, proposées) et les termes sont définis dans `kpi/glossaire-kpi.md`.
 
 ## 5. Période
 
