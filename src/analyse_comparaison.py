@@ -164,3 +164,18 @@ for libelle, sous in [("2024", x[x.annee == 2024]), ("2025", x[x.annee == 2025])
             lo, hi = newcombe(k1, n1, k2, n2)
             print(f"{libelle:9s} niveau {n} : 2A {k1}/{n1} = {100*k1/n1:4.1f} % | {nom:9s} {k2}/{n2} = {100*k2/n2:4.1f} % "
                   f"| écart {100*k1/n1-100*k2/n2:+5.1f} [{lo:+5.1f} ; {hi:+5.1f}], largeur {hi-lo:4.1f}")
+
+print("\n== Bruit : variation de l'écart du 2A d'une saison à l'autre (points), avec l'intervalle de chaque écart")
+print("Lisible = le 2A a au moins 30 jours au niveau lu les deux saisons (seuil plancher de I2). Deux saisons : une seule variation observée.")
+for nom, g in references.items():
+    for n in (1, 2):
+        ecarts = {}
+        for annee in (2024, 2025):
+            k1, n1 = comptes(x[(x.annee == annee) & (x.groupe == "2A")], n)
+            k2, n2 = comptes(g[g.annee == annee], n)
+            lo, hi = newcombe(k1, n1, k2, n2)
+            ecarts[annee] = (100 * k1 / n1 - 100 * k2 / n2, n1, hi - lo)
+        variation = ecarts[2025][0] - ecarts[2024][0]
+        lisible = "oui" if min(v[1] for v in ecarts.values()) >= 30 else "non"
+        print(f"niveau {n} : 2A - {nom:9s} 2024 {ecarts[2024][0]:+5.1f} ({ecarts[2024][1]} jours, largeur {ecarts[2024][2]:4.1f}) | "
+              f"2025 {ecarts[2025][0]:+5.1f} ({ecarts[2025][1]} jours, largeur {ecarts[2025][2]:4.1f}) | variation {variation:+5.1f} | lisible : {lisible}")
