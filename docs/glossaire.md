@@ -1,8 +1,8 @@
 # Glossaire — Corse
 
-Dernière mise à jour : 2026-11-29 (version 1, ticket #121)
+Dernière mise à jour : 2026-12-08 (version 2, ticket #137)
 
-Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts », « Danger élevé » et « Saison feux » sont complétées avec les noms de colonnes et les chiffres relevés dans les fichiers de `data/raw/`, et la fiche « Alertes simultanées » est ajoutée. Les autres fiches sont inchangées depuis la version 0 (D-003). Une définition reste « à vérifier » tant que la documentation de la source ne l'a pas confirmée ; « vérifié dans les données » veut dire que les colonnes et l'exemple ont été relevés dans le fichier, pas que la définition est validée.
+Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts », « Danger élevé » et « Saison feux » sont complétées avec les noms de colonnes et les chiffres relevés dans les fichiers de `data/raw/`, et la fiche « Alertes simultanées » est ajoutée. Version 2 : cinq fiches s'ajoutent pour la séance 3 (« Attribution », « Bruit », « Groupe de comparaison », « Historique retenu », « Seuil d'alerte »). Les autres fiches sont inchangées depuis la version 0 (D-003). Une définition reste « à vérifier » tant que la documentation de la source ne l'a pas confirmée ; « vérifié dans les données » veut dire que les colonnes et l'exemple ont été relevés dans le fichier, pas que la définition est validée.
 
 ## Alertes simultanées
 
@@ -16,6 +16,18 @@ Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts 
 - **Origine de la définition :** Règle de qualité R1 (ticket #22, pull request #108) ; repérée aussi dans le profil de l'export national (91 feux répartis en 42 groupes, soit 49 feux en trop sur 3 908, `docs/qualite/profil-bdiff-france.md`).
 - **Ajouté par :** Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
+## Attribution
+
+- **Définition :** Rattacher la variation d'un indicateur à l'action recommandée, et non à autre chose. La recommandation n'est pas déployée : le projet écrit un plan d'attribution, pas un résultat. L'effet attribuable est la variation de l'indicateur dans le territoire traité, moins sa variation dans le groupe de comparaison.
+- **Sources et colonnes :** `kpi/03_attribution.md` (sections 4 à 6). Pas de colonne propre : le plan s'appuie sur les indicateurs des fiches et sur les colonnes `Département`, `Date de première alerte` et `niveau_j1`.
+- **Divergences :** Une variation qui reste dans le bruit donne « pas de conclusion », ce qui ne veut pas dire « pas d'effet ». Quand le seuil d'alerte n'est pas estimable, le résultat se lit comme un repère, sans chiffre de conclusion.
+- **Règle retenue :** On conclut à un effet seulement si l'écart entre le territoire traité et le groupe de comparaison dépasse le seuil d'alerte de l'indicateur (`kpi/03_attribution.md`, section 6).
+- **Unité ou granularité :** Un écart, en points de pourcentage ou en jours, entre deux variations.
+- **Exemple :** Pour la Q4, le territoire traité est la Corse-du-Sud, la période « avant » est 2024-2025 et la période « après » est la saison 2027.
+- **Statut :** défini ; plan en cours d'écriture, une section par question
+- **Origine de la définition :** Séance 3 (« Mesurer un indicateur ») et `kpi/03_attribution.md`.
+- **Ajouté par :** Saran DIABAGATE, v2, 2026-12-08 (ticket #137)
+
 ## BDIFF
 
 - **Définition :** Base de données sur les incendies de forêt en France, éditée par le ministère de l'Agriculture et hébergée par l'IGN. Elle recense chaque feu avec sa date de première alerte, sa commune, ses surfaces et, quand elle est connue, sa cause. Source de référence du projet pour les feux (D-013).
@@ -27,6 +39,18 @@ Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts 
 - **Statut :** vérifié dans les données (colonnes, clé, exemple) ; définitions officielles à recopier depuis le document « Définitions » du site
 - **Origine de la définition :** Fiche de source `docs/sources/fiche-bdiff.md`, profils `docs/qualite/profil-bdiff.md`, `profil-bdiff-2b.md` et `profil-bdiff-france.md`.
 - **Ajouté par :** Arouna TOURE, repris par Saran DIABAGATE, 2026-11-17 ; complété par Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
+
+## Bruit
+
+- **Définition :** Variation d'un indicateur d'une saison à l'autre alors qu'aucune action n'a eu lieu. Elle donne l'ordre de grandeur de ce qui peut changer sans cause.
+- **Sources et colonnes :** Calcul : `src/analyse_comparaison.py`, section « Bruit » (BDIFF : `Date de première alerte`, `Département` ; Météo des forêts : `niveau_j1`). Détail dans la fiche Q4 de `kpi/fiche-indicateurs-saran-diabagate.md`.
+- **Divergences :** Avec deux saisons, on observe une seule variation, qui dépend de la référence choisie (3,5, 4,4 ou 10,2 points au niveau 2). Au niveau 1, le 2A n'a que 8 jours en 2025, sous le plancher de 30 jours : la variation n'est pas interprétée.
+- **Règle retenue :** Une variation qui reste dans le bruit ne permet pas de conclure (voir « Attribution »).
+- **Unité ou granularité :** Points de pourcentage (variation de l'écart du 2A avec une référence entre deux saisons).
+- **Exemple :** Niveau 2, 2A comparé aux 94 autres départements : écart de +19,6 points en 2024, de +16,1 en 2025, soit une variation de 3,5 points.
+- **Statut :** vérifié dans les données (calcul reproductible) ; un seuil d'alerte n'est pas estimable avec deux saisons
+- **Origine de la définition :** Séance 3 et fiche Q4 (ticket #134, pull request #135).
+- **Ajouté par :** Saran DIABAGATE, v2, 2026-12-08 (ticket #137)
 
 ## Chef de centre
 
@@ -172,6 +196,18 @@ Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts 
 - **Origine de la définition :** Analyses individuelles d'Arouna et de Tchatchoua, commande du SDIS 2A ; complétée avec les exports BDIFF de `data/raw/`.
 - **Ajouté par :** Biolohf TCHATCHOUA et Arouna TOURE, repris par Saran DIABAGATE, 2026-11-17 ; complété par Ahmed PHILIPPE, v1, 2026-11-29 (ticket #121)
 
+## Groupe de comparaison
+
+- **Définition :** Territoires que la recommandation ne concerne pas et qui ont une météo et une tendance proches de celles du territoire traité. Ils servent à lire ce qui aurait changé sans l'action.
+- **Sources et colonnes :** BDIFF (`Département`, `Date de première alerte`) et Météo des forêts (`niveau_j1`). Règle de choix dans `kpi/03_attribution.md`, section 4.
+- **Divergences :** Pour la Q4, trois références restent côte à côte : les 94 autres départements, la Haute-Corse et 13 départements méditerranéens. Cette dernière liste a été choisie par Saran DIABAGATE, sans source officielle ni critère forestier, et n'est validée ni par le groupe ni par le SDIS 2A.
+- **Règle retenue :** Le groupe est choisi avant de regarder les résultats de 2027. Sa comparabilité est testée sur l'historique (tendance, niveau, variations d'une année à l'autre), et on écrit pourquoi il est comparable (D-018, proposée).
+- **Unité ou granularité :** Un ensemble de départements.
+- **Exemple :** Q4 : le 2A est comparé à la Haute-Corse, dont l'écart avec le 2A est de +12,3 points en 2024 et de +7,9 en 2025 au niveau 2.
+- **Statut :** règle commune écrite ; choix du groupe de chaque question en cours
+- **Origine de la définition :** Séance 3 et `kpi/03_attribution.md`.
+- **Ajouté par :** Saran DIABAGATE, v2, 2026-12-08 (ticket #137)
+
 ## Guet (GAAr)
 
 - **Définition :** Surveillance de terrain : vigies fixes ou guet aérien. Le GAAr est le guet aérien armé, avec des avions bombardiers d'eau qui volent en surveillance.
@@ -183,6 +219,18 @@ Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts 
 - **Statut :** à vérifier
 - **Origine de la définition :** Analyse individuelle d'Arouna et commande du SDIS 2A.
 - **Ajouté par :** Arouna TOURE, repris par Saran DIABAGATE, 2026-11-17
+
+## Historique retenu
+
+- **Définition :** Les saisons utilisées pour mesurer la valeur de référence et le bruit d'un indicateur.
+- **Sources et colonnes :** Météo des forêts (`niveau_j1`) et BDIFF (`Date de première alerte`).
+- **Divergences :** La BDIFF remonte à 2006, mais la Météo des forêts n'existe que pour 2024 et 2025 avant 2026 (D-010). Les feux de 2026 sont exclus (D-009). Un indicateur qui n'utilise que la BDIFF peut prendre un historique plus long, à justifier dans sa fiche.
+- **Règle retenue :** 2024 et 2025, soit 120 jours par saison (du 4 juin au 1er octobre) pour tout indicateur qui utilise la Météo des forêts (D-018, proposée).
+- **Unité ou granularité :** Une saison (120 jours par département).
+- **Exemple :** Q4 : 240 jours par département sur les deux saisons, dont 139 feux en Corse-du-Sud.
+- **Statut :** proposé, en attente de confirmation (D-018)
+- **Origine de la définition :** Séance 3, D-009, D-010 et D-018.
+- **Ajouté par :** Saran DIABAGATE, v2, 2026-12-08 (ticket #137)
 
 ## IFM (Indice Forêt Météo)
 
@@ -291,6 +339,18 @@ Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts 
 - **Statut :** à vérifier
 - **Origine de la définition :** Commande du SDIS 2A et analyses individuelles de Saran, d'Ahmed et d'Arouna. À confirmer avec le SDIS.
 - **Ajouté par :** Saran DIABAGATE, Ahmed PHILIPPE et Arouna TOURE, 2026-11-17
+
+## Seuil d'alerte
+
+- **Définition :** Plus forte variation habituelle d'un indicateur d'une année à l'autre. Au-delà, on lit un écart comme un signal ; en dessous, on écrit « pas de conclusion ».
+- **Sources et colonnes :** Calculé à partir de la variation d'une saison à l'autre (voir « Bruit »). Chaque fiche d'indicateur le donne ou écrit « non estimable ».
+- **Divergences :** Il faut plusieurs variations pour estimer une variation habituelle. Avec deux saisons, on n'en a qu'une : le seuil est alors « non estimable ».
+- **Règle retenue :** Dans la fiche Q4, le seuil d'alerte est non estimable, et la tolérance `[y points]` de l'objectif reste à fixer avec le SDIS 2A.
+- **Unité ou granularité :** Points de pourcentage, ou unité de l'indicateur.
+- **Exemple :** Q4 : variation de 3,5, 4,4 et 10,2 points au niveau 2 selon la référence, sans seuil estimable.
+- **Statut :** défini ; non estimable pour la Q4, autres fiches en cours
+- **Origine de la définition :** Séance 3 et `kpi/03_attribution.md` (section 6).
+- **Ajouté par :** Saran DIABAGATE, v2, 2026-12-08 (ticket #137)
 
 ## Zonage infra-départemental
 
