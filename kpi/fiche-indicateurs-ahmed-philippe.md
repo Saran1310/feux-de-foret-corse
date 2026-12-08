@@ -1,8 +1,8 @@
 ## Fiches d'indicateurs : Ahmed Philippe (Q1)
 
-- **Séance :** UE01.B, S2 (construire un indicateur, le protéger)
+- **Séance :** UE01.B, S2 (construire un indicateur, le protéger) ; S3 (mesurer un indicateur : référence, bruit, seuil d'alerte), ticket #136
 - **Objectif suivi :** `kpi/objectif-ahmed-philippe.md` (ticket #73)
-- **Calculs :** `python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv` (section « Fiche d'indicateurs S2 » de la sortie), sur l'export BDIFF de la Corse-du-Sud versionné dans la couche bronze (type de feu "F", 2006-2025, 4 694 feux, D-015)
+- **Calculs :** `python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv` (sections « Fiche d'indicateurs S2 » et « Séance 3 » de la sortie ; ajouter `data/raw/bdiff_2B_2006_2025.csv` en second argument pour le test de la Haute-Corse), sur l'export BDIFF de la Corse-du-Sud versionné dans la couche bronze (type de feu "F", 2006-2025, 4 694 feux, D-015)
 
 ### I1 · Part des feux de l'été partis dans les communes prioritaires (KPI principal)
 
@@ -64,6 +64,20 @@
 | Décision éclairée | Si I1 est bon mais I2 bas, les grands feux partent hors de la liste : la direction garde une réserve mobile et regarde les communes à grands feux (Fozzano, Quenza, Sari-Solenzara), même si elles ont peu de départs. |
 | Biais | Très instable : un seul grand feu fait la valeur (Sari-Solenzara, 182 ha le 23 juin 2025). Sur 2016-2025, avec la même méthode, I2 varie de 10,3 % (2025) à 90,8 % (2021). Il se lit toujours avec la surface totale et le plus grand feu de l'été. |
 | Propriétaire | Ahmed Philippe, relu par Arouna Touré. |
+
+### Référence, bruit et seuil d'alerte (séance 3)
+
+Le bruit est mesuré été par été, de 2016 à 2025, avec la même méthode que l'objectif : chaque été, la liste est faite sur les 10 années précédentes, puis on regarde les feux de cet été-là. La valeur est la même sur la couche argent du pipeline, qui garde une ligne par feu de la couche bronze (4 694 feux en Corse-du-Sud, `docs/pipeline/rapport-pipeline.md`).
+
+| Rubrique | I1 (part des feux) | I2 (part des hectares) |
+|---|---|---|
+| Référence | 53,2 % (74 feux sur 139, étés 2024 et 2025). On compare toujours un été à d'autres étés : juin, juillet et août font chacun environ 15 % des feux de l'année, décembre 1,4 %. | 30,2 % (91 ha sur 302, étés 2024 et 2025). |
+| Historique retenu | Étés 2016 à 2025 : la liste a besoin des 10 années précédentes et la BDIFF commence en 2006. Dix étés donnent neuf variations. | Les mêmes étés. |
+| Bruit estimé | Plus forte variation d'un été à l'autre : **13,0 points** (de 49,5 % en 2019 à 62,5 % en 2020). Écart-type sur les dix étés : 6,5 points. | Plus forte variation : **77,2 points** (de 90,8 % en 2021 à 13,6 % en 2022). Écart-type : 30,2 points. |
+| Seuil d'alerte | Une variation de plus de 13,0 points d'un été à l'autre est inhabituelle : elle demande une explication (liste, saisie des feux, saison exceptionnelle) avant toute décision. | **Non estimable** : un seul grand feu fait passer I2 de 10 % à 90 %. I2 ne déclenche aucune alerte seul ; il se lit avec I1, la surface totale de l'été et son plus grand feu, au-dessus du plancher de 20 ha. |
+| L'écart visé dépasse-t-il le bruit ? | Non : l'objectif vise +6,8 points (de 53,2 % à 60 %), moins que la plus forte variation habituelle. Un seul été ne pourra pas prouver que l'objectif est atteint ; il faut plusieurs étés. | Sans objet : I2 n'a pas de cible. |
+| Tendance | Le nombre de feux d'été baisse : 196 par été en moyenne sur 2006-2010, 137 sur 2011-2015, 102 sur 2016-2020, 67 sur 2021-2025. I1 est une part, donc moins touché : 59,4 % sur 2016-2020, 51,6 % sur 2021-2025. Deux blocs ne suffisent pas pour trancher entre tendance et bruit. Moins il y a de feux, plus chacun pèse : un feu vaut 1,6 point de I1 à l'été 2025. Le bruit risque donc d'augmenter. | Les hectares dépendent de quelques grands feux, pas de la tendance du nombre de feux. |
+| Autres saisonnalités | Le jour de la semaine ne change rien (de 338 à 385 feux d'été selon le jour sur 20 ans). L'heure ne change pas l'indicateur, calculé sur l'été entier, mais compte pour l'action : 56,5 % des alertes d'été tombent entre 12 h et 18 h. | Février fait 25,2 % des hectares de 2006-2025, hors de l'été suivi : limite de I2 à signaler. |
 
 ### Pre-mortem
 
