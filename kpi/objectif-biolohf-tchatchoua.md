@@ -62,7 +62,9 @@ Mesurée sur les deux saisons communes aux deux sources (4 juin au 1er octobre 2
 
 Ces valeurs sont calculées à partir des niveaux 1 à 4 (57, 166, 17 et 0 jours ; 14, 112, 13 et 0 feux) de la Météo des forêts croisée avec la BDIFF, recalculés par `src/calcul_diagnostic.py` (`docs/qualite/calculs-diagnostic.md`). En 2026, le niveau 2 ou plus aurait déclenché 128 jours (indice seul, feux de 2026 exclus).
 
-Valeurs à mesurer, non disponibles aujourd'hui : le seuil réellement appliqué par le SDIS 2A, le nombre de jours finançables par été et le coût par jour du dispositif.
+Valeurs non disponibles aujourd'hui, donc non mesurées (aucune source publiée ne les contient) : le seuil réellement appliqué par le SDIS 2A, le nombre de jours finançables par été et le coût par jour du dispositif. Elles sont à demander au SDIS 2A.
+
+**Écart visé et bruit.** La cible de couverture ([80 %]) est un plancher déjà atteint (89,9 %) : il n'y a pas d'écart à gagner. Le bruit n'est pas estimable avec deux saisons (voir « Référence, bruit et seuil d'alerte » de la fiche) ; l'intervalle à 95 % de la couverture, lié au petit nombre de feux, va de 83,8 % à 93,9 %. Une couverture un peu sous 80 % une saison ne prouverait donc pas que le seuil est mauvais. Pour le plafond de [92] jours, la moyenne mesurée (91,5) est juste sous le plafond et l'écart entre 2024 (71) et 2025 (112) est bien plus grand : l'écart visé ne dépasse pas le bruit.
 
 ## 7. Test de cohérence
 
