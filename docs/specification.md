@@ -90,6 +90,8 @@ Chaque question a un indicateur principal (I1) et un garde-fou (I2). Les défini
 
 Les scripts de la Q1 et de la Q4 affichent leurs résultats dans le terminal (section « Fiche d'indicateurs S2 »). Ceux de la Q2 et de la Q3 écrivent un fichier dans `docs/qualite/` : après un lancement, `git status` ne doit pas signaler de différence sur `docs/qualite/indicateurs-q2.md` ni sur `docs/qualite/calculs-diagnostic.md`.
 
+Pour la Q2, la section 6 de `docs/qualite/indicateurs-q2.md` donne aussi les chiffres de la séance 3 (référence, bruit, seuil d'alerte et comparabilité de la Haute-Corse) ; ils sont repris dans `kpi/fiche-indicateurs-arouna-toure.md`.
+
 ## 7. Le tableau de bord
 
 ```

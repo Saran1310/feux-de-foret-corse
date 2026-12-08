@@ -48,7 +48,15 @@ Valeurs de départ de l'objectif, pour un déclenchement au niveau 3 :
 
 La part des feux des seuls jours de danger faible (niveau 1 : 14 feux sur 139, soit 10,1 %) n'est pas retenue comme garde-fou : elle ne dépend pas du seuil choisi, et elle peut augmenter si le dispositif fonctionne, puisque les feux évités les jours de déclenchement font monter la part des autres jours.
 
-Si le groupe retient un autre sens pour "danger élevé" (question Q-1 de `docs/decisions.md`), les valeurs changent : avec un seuil au niveau 2, la part des jours d'alerte sans feu est de 57,9 % (106 jours sur 183). Le seuil actuel du SDIS 2A n'est pas connu (décision 3 de la matrice) : la valeur de référence du seuil réellement appliqué reste à mesurer.
+Si le groupe retient un autre sens pour "danger élevé" (question Q-1 de `docs/decisions.md`), les valeurs changent : avec un seuil au niveau 2, la part des jours d'alerte sans feu est de 57,9 % (106 jours sur 183). Le seuil actuel du SDIS 2A n'est pas connu (décision 3 de la matrice) : la valeur de référence du seuil réellement appliqué est **non disponible**, car le SDIS 2A ne l'a pas communiquée (D-011). Elle est à demander avec le coût d'un jour de dispositif ; la référence ci-dessus porte sur la règle théorique du niveau 3.
+
+## Mesure de la séance 3
+
+- **Valeur mesurée :** 41,2 % (7 jours sans feu sur 17 jours de déclenchement, étés 2024 et 2025), sur la couche or du pipeline. Elle était déjà calculée en S1 ; seule la valeur du seuil réellement appliqué par le SDIS 2A reste « non disponible » (voir ci-dessus).
+- **Bruit :** non estimable, car deux étés ne donnent qu'une variation, et l'été 2024 (3 jours de déclenchement) est sous le seuil plancher. Deux ordres de grandeur estimés : l'intervalle à 95 % de la valeur de départ va de 21,6 % à 64,0 %, et la part des jours d'été avec feu, qui fait bouger I1, a varié au plus de 12,5 points d'un été à l'autre sur 2021-2025 (`kpi/fiche-indicateurs-arouna-toure.md`, séance 3).
+- **L'écart visé dépasse-t-il le bruit ?** Non : -8,2 points, soit 1,4 jour sur 17, moins que ces deux ordres de grandeur. L'objectif ne pourra pas être confirmé sur le seul été 2027 ; il faudra cumuler les saisons et lire la comparaison avec la Haute-Corse (`kpi/03_attribution.md`, section 10).
+- **Tendance qui joue contre l'objectif :** la part des jours d'été avec au moins un feu baisse depuis 2006 (67,7 % en moyenne sur 2006-2010, 35,0 % sur 2021-2025). À règle égale, I1 monte quand les jours avec feu se raréfient : un I1 stable en 2027 peut donc cacher une amélioration.
+- **Calcul :** `python src/pipeline.py` puis `python src/indicateurs_q2.py`, section 6 de `docs/qualite/indicateurs-q2.md`.
 
 ## Test de cohérence
 

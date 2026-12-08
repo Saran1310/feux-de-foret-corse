@@ -16,6 +16,12 @@ Definitions (identiques a src/calcul_diagnostic.py) :
 - I1 : part des jours de declenchement sans aucun feu ;
 - I2 : part des feux partis hors des jours de declenchement.
 
+Seance 3 (section 6 de la sortie) : jours de declenchement par saison dans
+la meme fenetre (4 juin au 1er octobre), intervalles de confiance de Wilson
+a 95 %, historique de la BDIFF 2006-2025 (part des jours de la fenetre avec
+au moins un feu, moyennes par bloc de cinq ans, variations d'une saison a
+l'autre), comparabilite de la Haute-Corse et ecart vise de l'objectif.
+
 Utilisation, depuis la racine du depot :
 
     python src/pipeline.py
@@ -24,6 +30,7 @@ Utilisation, depuis la racine du depot :
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -40,8 +47,34 @@ REGLES = {
 }
 
 
+# Fenetre des saisons de la Meteo des forets 2024 et 2025 (jours vises du
+# 4 juin au 1er octobre), appliquee aussi a 2026 et a l'historique BDIFF
+# pour comparer des periodes equivalentes.
+FENETRE = "(month(dd.date) * 100 + day(dd.date)) BETWEEN 604 AND 1001"
+CIBLE_I1 = 33.0  # cible provisoire de l'objectif (kpi/objectif-arouna-toure.md)
+
+
 def pct(n: int, d: int) -> str:
     return "sans objet" if d == 0 else f"{100 * n / d:.1f} %"
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> str:
+    """Intervalle de confiance de Wilson a 95 % d'une proportion k sur n."""
+    if n == 0:
+        return "sans objet"
+    p = k / n
+    den = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / den
+    demi = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return f"{100 * (centre - demi):.1f} % a {100 * (centre + demi):.1f} %"
+
+
+def correlation(x: list[float], y: list[float]) -> float:
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    num = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    den = math.sqrt(sum((a - mx) ** 2 for a in x)
+                    * sum((b - my) ** 2 for b in y))
+    return num / den
 
 
 def jours(con: duckdb.DuckDBPyConnection) -> None:
@@ -73,6 +106,129 @@ def mesure(con: duckdb.DuckDBPyConnection, dep: str, regle: str,
     return {"declenches": declenches, "sans_feu": sans_feu, "feux": feux,
             "hors": feux - couverts,
             "i1": pct(sans_feu, declenches), "i2": pct(feux - couverts, feux)}
+
+
+def seance_3(con: duckdb.DuckDBPyConnection) -> list[str]:
+    """Section 6 de la sortie : chiffres de la seance 3."""
+    l = ["## 6. Seance 3 : reference, bruit et seuil d'alerte", ""]
+
+    # 6.1 KPI secondaire : jours de declenchement, meme fenetre chaque saison
+    l += ["### 6.1 Jours de declenchement par saison, du 4 juin au 1er "
+          "octobre (niveau_j1 >= 3)", "",
+          "La Meteo des forets ne demande pas les feux : la saison 2026 est "
+          "utilisable pour ce compte (D-009 n'exclut que les feux de 2026).",
+          "",
+          "| Departement | Saison | Jours vises | Jours declenches | "
+          "Variation sur la saison precedente |",
+          "|---|---|---|---|---|"]
+    for dep in ("2A", "2B"):
+        rows = con.execute(f"""
+            SELECT dd.annee, count(*), count(*) FILTER (WHERE niveau_j1 >= 3)
+            FROM gold.fait_danger_jour d JOIN gold.dim_date dd USING (id_date)
+            WHERE d.departement = '{dep}' AND {FENETRE}
+            GROUP BY 1 ORDER BY 1
+        """).fetchall()
+        avant = None
+        for saison, vises, decl in rows:
+            if avant is None:
+                var = ""
+            else:
+                d = decl - avant
+                var = f"{d:+d} jour{'s' if abs(d) > 1 else ''}"
+            l.append(f"| {dep} | {saison} | {vises} | {decl} | {var} |")
+            avant = decl
+    l.append("")
+
+    # 6.2 Precision de la mesure : intervalles de Wilson
+    l += ["### 6.2 Intervalles de confiance a 95 % (Wilson, jours ou feux "
+          "supposes independants)", "",
+          "| Departement | Indicateur | Periode | Valeur | Intervalle |",
+          "|---|---|---|---|---|"]
+    for dep in ("2A", "2B"):
+        for nom, saisons in (("2024 et 2025", (2024, 2025)),
+                             ("2024", (2024,)), ("2025", (2025,))):
+            m = mesure(con, dep, "niveau_j1 >= 3", saisons)
+            l.append(f"| {dep} | I1 | {nom} | {m['sans_feu']} sur "
+                     f"{m['declenches']} | {wilson(m['sans_feu'], m['declenches'])} |")
+            l.append(f"| {dep} | I2 | {nom} | {m['hors']} sur {m['feux']} | "
+                     f"{wilson(m['hors'], m['feux'])} |")
+    l.append("")
+
+    # 6.3 Historique BDIFF : part des jours de la fenetre avec au moins un feu
+    rows = con.execute(f"""
+        WITH jours AS (
+            SELECT dd.annee, dd.id_date FROM gold.dim_date dd
+            WHERE {FENETRE} AND dd.annee BETWEEN 2006 AND 2025),
+        feux AS (
+            SELECT departement, id_date, count(*) AS n
+            FROM gold.fait_feu GROUP BY 1, 2)
+        SELECT j.annee, t.dep, count(*),
+               count(*) FILTER (WHERE coalesce(f.n, 0) > 0)
+        FROM jours j CROSS JOIN (VALUES ('2A'), ('2B')) t(dep)
+        LEFT JOIN feux f ON f.id_date = j.id_date AND f.departement = t.dep
+        GROUP BY 1, 2 ORDER BY 2, 1
+    """).fetchall()
+    part: dict[str, dict[int, float]] = {"2A": {}, "2B": {}}
+    compte: dict[str, dict[int, tuple[int, int]]] = {"2A": {}, "2B": {}}
+    for annee, dep, n, avec in rows:
+        part[dep][annee] = 100 * avec / n
+        compte[dep][annee] = (avec, n)
+    annees = sorted(part["2A"])
+    l += ["### 6.3 Historique de la BDIFF : part des jours du 4 juin au 1er "
+          "octobre avec au moins un feu", "",
+          "Contexte de I1 : quand les jours avec feu se rarefient, les jours "
+          "de declenchement sans feu deviennent plus frequents a regle egale.",
+          "",
+          "| Saison | 2A | Variation 2A | 2B | Variation 2B |",
+          "|---|---|---|---|---|"]
+    for i, a in enumerate(annees):
+        va = "" if i == 0 else f"{part['2A'][a] - part['2A'][annees[i - 1]]:+.1f}"
+        vb = "" if i == 0 else f"{part['2B'][a] - part['2B'][annees[i - 1]]:+.1f}"
+        (ka, na), (kb, nb) = compte["2A"][a], compte["2B"][a]
+        l.append(f"| {a} | {ka} sur {na} ({part['2A'][a]:.1f} %) | {va} | "
+                 f"{kb} sur {nb} ({part['2B'][a]:.1f} %) | {vb} |")
+    l += ["", "Moyenne par bloc de cinq saisons (tendance) :", "",
+          "| Bloc | 2A | 2B |", "|---|---|---|"]
+    for debut in range(2006, 2026, 5):
+        bloc = range(debut, debut + 5)
+        ma = sum(part["2A"][a] for a in bloc) / 5
+        mb = sum(part["2B"][a] for a in bloc) / 5
+        l.append(f"| {debut}-{debut + 4} | {ma:.1f} % | {mb:.1f} % |")
+    l.append("")
+    for dep in ("2A", "2B"):
+        recent = [part[dep][a] for a in range(2021, 2026)]
+        var = [recent[i + 1] - recent[i] for i in range(4)]
+        plus = max(var, key=abs)
+        l.append(f"- {dep}, bloc 2021-2025 (niveau actuel, apres la baisse) :"
+                 f" plus forte variation d'une saison a l'autre {plus:+.1f} "
+                 f"points.")
+    l.append("")
+
+    # 6.4 Comparabilite de la Haute-Corse sur l'historique
+    xa = [part["2A"][a] for a in annees]
+    xb = [part["2B"][a] for a in annees]
+    va = [xa[i + 1] - xa[i] for i in range(len(xa) - 1)]
+    vb = [xb[i + 1] - xb[i] for i in range(len(xb) - 1)]
+    meme = sum(1 for a, b in zip(va, vb) if a * b > 0)
+    l += ["### 6.4 Comparabilite de la Haute-Corse (2006-2025)", "",
+          f"- Correlation des parts de jours avec feu : "
+          f"{correlation(xa, xb):.2f}.",
+          f"- Correlation des variations d'une saison a l'autre : "
+          f"{correlation(va, vb):.2f}.",
+          f"- Variations de meme sens : {meme} sur {len(va)}.", ""]
+
+    # 6.5 Ecart vise de l'objectif
+    m = mesure(con, "2A", "niveau_j1 >= 3", (2024, 2025))
+    depart = 100 * m["sans_feu"] / m["declenches"]
+    ecart = depart - CIBLE_I1
+    l += ["### 6.5 Ecart vise de l'objectif", "",
+          f"- I1 de depart : {depart:.1f} % ({m['sans_feu']} sur "
+          f"{m['declenches']}) ; cible provisoire : {CIBLE_I1:.1f} %.",
+          f"- Ecart vise : {ecart:.1f} points, soit "
+          f"{ecart * m['declenches'] / 100:.1f} jours sur "
+          f"{m['declenches']} (un jour pese {100 / m['declenches']:.1f} "
+          f"points).", ""]
+    return l
 
 
 def main() -> int:
@@ -160,6 +316,9 @@ def main() -> int:
           f"({pct(a[0], a[1])}).",
           f"- Autres jours avec feu : {a[2]} sur {a[3]} ({pct(a[2], a[3])}).",
           ""]
+
+    # 6. Seance 3 : reference, bruit, seuil d'alerte, comparabilite
+    l += seance_3(con)
     con.close()
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text("\n".join(l) + "\n", encoding="utf-8")

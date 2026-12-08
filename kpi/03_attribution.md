@@ -16,7 +16,7 @@ Certains indicateurs ne s'attribuent pas : quand un indicateur compare sans qu'u
 | Question | Action recommandée au SDIS 2A | Indicateur d'effet | Propriétaire |
 |---|---|---|---|
 | Q1 | Concentrer le dispositif sur une liste de communes prioritaires arrêtée avant la saison 2027 | I1 de la Q1 (`kpi/fiche-indicateurs-ahmed-philippe.md`) | Ahmed PHILIPPE |
-| Q2 | Déclencher le renfort à partir d'un niveau d'alerte | I1 de la Q2 (`kpi/fiche-indicateurs-arouna-toure.md`) | Arouna TOURE |
+| Q2 | Garder le déclenchement du renfort au niveau 3 de la Météo des forêts (prévision de la veille) et lui ajouter un critère, à préciser avec le SDIS 2A, pour réduire les jours déclenchés sans feu | I1 de la Q2 (`kpi/fiche-indicateurs-arouna-toure.md`) | Arouna TOURE |
 | Q3 | Choisir le seuil de déclenchement du dispositif | I1 de la Q3 (`kpi/fiche-indicateurs-biolohf-tchatchoua.md`) | Biolohf TCHATCHOUA |
 | Q4 | S'appuyer sur la comparaison avec les autres départements pour fixer le seuil du 2A | I1 de la Q4 (`kpi/fiche-indicateurs-saran-diabagate.md`) | Saran DIABAGATE |
 
@@ -74,7 +74,23 @@ L'effet attribuable à la recommandation est la variation de l'indicateur dans l
 
 ## 10. Question 2 (Arouna TOURE)
 
-À compléter : l'indicateur d'effet, le groupe de comparaison proposé et le résultat de son test, la période, la règle de lecture avec le seuil d'alerte (ou « non estimable » avec la raison), et les limites.
+- **Action évaluée :** la règle de déclenchement de 2027 : niveau 3 ou plus de la Météo des forêts annoncé la veille (`niveau_j1`), plus un critère à préciser avec le SDIS 2A (vent ou sécheresse observés). La règle est arrêtée avant le 1er juin 2027 et ne change pas pendant la saison.
+- **Territoire traité :** la Corse-du-Sud, jours du 4 juin au 1er octobre.
+- **Indicateur d'effet :** I1, la part des jours de déclenchement sans aucun feu. Variation attendue : de 41,2 % (7 jours sur 17, étés 2024 et 2025) à 33 %, soit -8,2 points. Bruit : non estimable avec deux étés ; seuil d'alerte : non estimable (`kpi/fiche-indicateurs-arouna-toure.md`, séance 3). I1 se lit toujours avec I2 (limite de 90,6 %) et le nombre de jours de déclenchement.
+- **Groupe de comparaison :** la Haute-Corse, avec la règle du niveau 3 seul, que la recommandation ne concerne pas (autre SDIS). Même indice, même source, même fenêtre de jours.
+- **Test sur l'historique (BDIFF, 2006-2025) :** I1 n'existe que depuis 2024 ; on teste donc sa base, la part des jours d'été avec au moins un feu. Les deux départements suivent la même baisse (en moyenne sur cinq étés, de 67,7 % à 35,0 % en Corse-du-Sud, de 54,2 % à 33,0 % en Haute-Corse) et leurs niveaux sont liés (corrélation de 0,74). Mais d'un été à l'autre, ils ne varient dans le même sens que 8 fois sur 19 (corrélation des variations : 0,46). Sur 2024-2025, I1 monte dans les deux (Corse-du-Sud : 0 jour sur 3, puis 7 sur 14 ; Haute-Corse : 0 sur 1, puis 3 sur 8). La Haute-Corse est donc comparable sur la tendance, pas sur une saison isolée. Elle n'a jamais eu 10 jours de niveau 3 dans une saison (1 en 2024, 8 en 2025, 9 en 2026) : son I1 ne se lit qu'en cumulant les saisons.
+- **Deuxième point de comparaison, sur le même territoire :** les jours de niveau 3 sont publiés. Sur les mêmes jours de 2027, on calcule donc aussi I1 avec l'ancienne règle (niveau 3 seul). Comparer les deux règles sur les mêmes jours retire l'effet de la météo et du nombre de feux de l'été.
+- **Période :** avant, les étés 2024 et 2025 (2026 s'ajoutera quand la BDIFF le publiera, en 2027) ; après, l'été 2027, avec les feux saisis par le SDIS 2A en octobre 2027, confirmés par la BDIFF en 2028. Ces choix sont faits avant de voir les résultats de 2027.
+- **Règle de lecture :** effet attribuable = (I1 de la Corse-du-Sud en 2027 avec la nouvelle règle - 41,2 %) - (I1 de la Haute-Corse en 2027 avec le niveau 3 seul - 33,3 %). On conclut à un effet seulement si les quatre conditions sont réunies : (1) au moins 10 jours de déclenchement en Corse-du-Sud et 10 jours de niveau 3 en Haute-Corse sur la période lue, sinon on cumule les saisons suivantes ; (2) l'écart dépasse le seuil d'alerte de I1 ; (3) I2 de la Corse-du-Sud ne dépasse pas 90,6 % ; (4) sur les mêmes jours de 2027, I1 de la nouvelle règle est plus bas que celui du niveau 3 seul. Tant que le seuil d'alerte n'est pas estimable, la condition (2) ne peut pas être remplie : on écrit « pas de conclusion » et le résultat est lu comme un repère (section 6).
+- **Les trois explications d'un changement, et comment les départager :**
+
+| Explication | Ce qu'on observerait si elle était vraie | Comment le vérifier |
+|---|---|---|
+| L'action a marché | Sur les mêmes jours de 2027, la nouvelle règle a moins de jours déclenchés sans feu que le niveau 3 seul ; I1 baisse en Corse-du-Sud plus qu'en Haute-Corse ; I2 reste sous 90,6 %. Le résultat se répète d'une saison à l'autre. | Condition (4) de la règle de lecture, puis l'écart avec la Haute-Corse, refait à chaque saison en cumulant les jours. |
+| Autre chose a changé (météo, nombre de feux) | I1 bouge aussi avec le niveau 3 seul et en Haute-Corse, dans le même sens ; la part des jours d'été avec feu s'écarte de son niveau récent (35,0 % en moyenne sur 2021-2025, variations de 12,5 points au plus). Si les jours avec feu continuent de baisser, I1 monte quelle que soit la règle. | Comparer la part des jours avec feu de 2027 à l'historique BDIFF ; comparer les deux règles sur les mêmes jours ; lire le nombre de jours de niveau 3 annoncés en 2027. |
+| Pas un vrai changement (bruit, mesure) | Moins de 10 jours de déclenchement, un intervalle à 95 % qui contient 41,2 % (21,6 % à 64,0 % au départ, sur 17 jours), ou des feux comptés autrement : saisie du SDIS 2A au lieu de la BDIFF, alertes simultanées (règle R1), définition d'un feu (Q-3). | Seuil plancher et intervalle de Wilson (`src/indicateurs_q2.py`) ; règles de qualité R1 à R3 sur les données de 2027 ; nouveau calcul avec la BDIFF en 2028. |
+
+- **Limites :** avec 3 à 18 jours de déclenchement par saison, un jour pèse de 5 à 33 points, et une saison seule ne permet pas de conclure. Le dispositif peut éviter des feux les jours déclenchés : un jour réussi ressemble alors à une fausse alerte, et l'effet de l'action est sous-estimé (biais 2 de la fiche). La Haute-Corse ne varie pas comme la Corse-du-Sud d'un été à l'autre (8 fois sur 19 dans le même sens). Le critère ajouté à l'indice n'est pas encore défini avec le SDIS 2A, et le seuil qu'il applique aujourd'hui n'est pas connu (D-011).
 
 ## 11. Question 3 (Biolohf TCHATCHOUA)
 
