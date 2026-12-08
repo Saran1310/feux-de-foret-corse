@@ -32,6 +32,18 @@
 - **Ce qui ne bouge pas :** la formule, la source, les parts du 2A (17,5 % et 40,4 %), et le sens de l'écart (positif aux deux niveaux avec les trois références). Les intervalles suggèrent un écart positif entre le 2A et les références, mais il faut les lire avec prudence : ils supposent des jours indépendants, alors que des jours consécutifs ont des conditions météorologiques proches, et certains niveaux ont peu de jours. L'intervalle exclut à peine zéro avec les départements méditerranéens et ne l'exclut pas avec la Haute-Corse. Il ne prouve donc aucune différence entre territoires.
 - **Autre variante :** la moyenne des proportions de chaque département, au lieu de la proportion globale, donne des parts de référence plus basses (3,6 % au niveau 1, 16,9 % au niveau 2) et donc des écarts plus grands (13,9 et 23,5 points). La proportion globale est gardée (voir « Rôle de chaque indicateur »). Elle donne plus de poids aux départements qui ont plus de jours observés. Elle décrit l'ensemble des observations, pas un département moyen.
 
+#### Référence, bruit et seuil d'alerte (séance 3)
+
+| Rubrique | Contenu |
+|---|---|
+| Référence | Les trois références de la fiche : les 94 autres départements, la Haute-Corse et les 13 départements méditerranéens. Elles restent affichées côte à côte, sans en privilégier une. Les 94 autres départements servent à la valeur de départ ; le choix définitif se fige avant le 1er juin 2027 et se consigne dans le journal. Les 13 départements méditerranéens sont une référence exploratoire, validée ni par le groupe ni par le SDIS 2A. |
+| Historique retenu | 2024 et 2025, les deux saisons de la Météo des forêts, soit 120 jours par saison. |
+| Bruit estimé | Variation de l'écart du 2A entre 2024 et 2025, au niveau 2 : **3,5 points** avec les 94 autres départements (+19,6 puis +16,1), **4,4 points** avec la Haute-Corse (+12,3 puis +7,9) et **10,2 points** avec les départements méditerranéens (+14,0 puis +3,8). Au niveau 1, le 2A n'a que 8 jours en 2025, sous le plancher de 30 jours de I2 : la variation entre saisons n'est pas interprétée. |
+| Seuil d'alerte | Non estimable. Deux saisons ne donnent qu'une seule variation, pas une variation habituelle. |
+| Précision de la mesure | L'intervalle à 95 % de l'écart du 2A mesure de 19 à 32 points de large par saison au niveau 2, et 15,1 points sur 2024-2025 avec les 94 autres départements. Il est plus large que les variations observées : la stabilité entre les deux saisons ne dit pas que l'écart est mesuré avec cette précision. |
+| Effet sur la tolérance [y points] | Les variations observées donnent un premier ordre de grandeur de la sensibilité de l'indicateur à la saison et à la référence. Elles ne permettent pas de fixer une tolérance robuste. La tolérance est à discuter avec le SDIS 2A et à réévaluer quand d'autres saisons seront disponibles. |
+| Calcul | `python src/analyse_comparaison.py data/raw/bdiff_france_2024_2025.csv data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz` : sections « Écart du 2A avec chaque référence, par saison » et « Bruit » de la sortie. |
+
 #### Avis RACER
 
 | Critère | Avis |
