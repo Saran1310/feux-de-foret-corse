@@ -2,7 +2,9 @@
 
 Une entrée par décision, la plus récente en bas. On ne supprime jamais une entrée : si une décision change, on ajoute une nouvelle entrée qui remplace l'ancienne et on l'indique.
 
-Dernière mise à jour : 2026-12-08 (D-018 proposée)
+Dernière mise à jour : 2026-12-05 (D-017 ajoutée, confirmations des quatre membres notées)
+
+Les décisions du cours de KPI (historique retenu, groupe de comparaison, période, indicateur impossible à calculer) sont dans `kpi/decisions-kpi.md` (D-018 à D-021).
 
 ## Modèle d'entrée
 
@@ -224,16 +226,6 @@ Dernière mise à jour : 2026-12-08 (D-018 proposée)
 - **Conséquences :** la règle est à appliquer dans le tableau de bord et à écrire dans `docs/pipeline/schema-entrepot.md` avec la règle d'usage agrégé du ticket #97 (Arouna TOURE, pull request #124).
 - **Liens :** ticket #97 ; `docs/qualite/regles-et-rapport-qualite.md` (section « Repérage des données personnelles ») ; D-015
 
-### D-018 · Séance 3 : historique retenu et règles de lecture
-- **Date :** 2026-12-08 (proposée)
-- **Décidé par :** proposée par Saran DIABAGATE (cheffe de projet) à partir de la fiche Q4, à confirmer par Ahmed PHILIPPE, Biolohf TCHATCHOUA et Arouna TOURE.
-- **Contexte :** la séance 3 demande, pour chaque indicateur, une référence, un historique retenu, le bruit et un seuil d'alerte. La Météo des forêts n'existe que pour 2024 et 2025 avant 2026 (D-009, D-010).
-- **Options envisagées :** (A) 2024 et 2025, les deux saisons communes à la Météo des forêts et à la BDIFF ; (B) pour un indicateur qui n'utilise que la BDIFF, un historique plus long depuis 2006 ; (C) ajouter 2026, exclu par D-009 (année incomplète).
-- **Décision :** l'historique retenu est 2024 et 2025, soit 120 jours par saison (du 4 juin au 1er octobre), pour tout indicateur qui utilise la Météo des forêts. Un indicateur qui n'utilise que la BDIFF peut prendre un historique plus long s'il le justifie dans sa fiche. Le groupe de comparaison d'une question est choisi avant le 1er juin 2027, sans regarder les résultats de 2027, et sa comparabilité est testée sur l'historique (règle de `kpi/03_attribution.md`, section 4). Quand l'historique ne donne qu'une variation d'une saison à l'autre, le seuil d'alerte s'écrit « non estimable ».
-- **Raison :** deux saisons ne donnent qu'une variation, pas une variation habituelle. Figer la référence avant 2027 évite de la choisir après coup.
-- **Conséquences :** pour la Q4, le bruit au niveau 2 est de 3,5 points (94 autres départements), 4,4 (Haute-Corse) et 10,2 (13 départements méditerranéens) ; le niveau 1 n'est pas interprété (8 jours en 2025) ; la tolérance `[y points]` reste à fixer avec le SDIS 2A. La question Q-6 reste ouverte pour une série plus longue.
-- **Liens :** ticket #137 ; tickets #132 et #134 ; pull requests #133 et #135 ; `kpi/03_attribution.md` ; fiches du glossaire « Attribution », « Bruit », « Groupe de comparaison », « Historique retenu » et « Seuil d'alerte »
-
 ---
 
 ## Décisions en attente de confirmation
@@ -255,7 +247,6 @@ Ces entrées sont des propositions de la cheffe de projet, pas encore validées 
 | Licence de la BDIFF : copie exacte en couche bronze | D-015 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
 | Export BDIFF de la France entière versionné en couche bronze | D-016 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-05) |
 | Seuil d'affichage : aucune case sous 5 feux | D-017 | Les 4 membres | Confirmé par Ahmed (2026-11-29), Biolohf (2026-11-30) et Arouna (2026-12-04), ticket #97 |
-| Historique retenu et règles de lecture (séance 3) | D-018 | Les 4 membres | Proposée le 2026-12-08 (ticket #137), en attente de confirmation d'Ahmed, de Biolohf et d'Arouna |
 
 ---
 
@@ -270,7 +261,7 @@ Chaque décision prise ici devra aussi mettre à jour la fiche du glossaire conc
 | Q-3 | Qu'appelle-t-on « un feu » : départ de feu, feu de forêt, feu de végétation, intervention ? Quel seuil de surface ? | Saran, Arouna, Tchatchoua | Feu de forêt, Départ de feu |
 | Q-4 | Quelle prévision utiliser : J+1 ou J+2 ? (J+1 retenu provisoirement dans D-010) | Arouna | Météo des forêts |
 | Q-5 | Le périmètre du SDIS 2A est-il le même que celui du département 2A ? | Tchatchoua | Département, SDIS 2A |
-| Q-6 | Quelle période de référence pour comparer les saisons (archives depuis juin 2024, feux depuis 2006 ou 1973) ? Pour la séance 3, 2024 et 2025 (D-018, proposée). | Saran, Arouna | Météo des forêts, BDIFF, Prométhée |
+| Q-6 | Quelle période de référence pour comparer les saisons (archives depuis juin 2024, feux depuis 2006 ou 1973) ? Pour la séance 3, voir D-018 dans `kpi/decisions-kpi.md`. | Saran, Arouna | Météo des forêts, BDIFF, Prométhée |
 | Q-8 | L'énoncé de l'exercice 3 cite `docs/journal-des-decisions.md` ; le dépôt utilise `docs/decisions.md`. À signaler à l'enseignante. | Saran | Sans objet |
 
 ---
