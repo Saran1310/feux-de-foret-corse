@@ -33,6 +33,15 @@ def feux_par_ete(feux):
     return pd.Series({a: int(((f["a"] == a) & fenetre(f["jour"], a)).sum()) for a in range(2006, 2026)})
 
 
+def wilson(k, n, z=1.96):
+    """Intervalle de Wilson à 95 % d'une proportion k/n, en pourcentage."""
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    r = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5)
+    return (c - r) / d * 100, (c + r) / d * 100
+
+
 def rapport(mdf, feux_2a, feux_2b):
     # A. Nombre de feux du 2A par été (contexte de I1) et bruit d'un été à l'autre
     s = feux_par_ete(feux_2a)
@@ -74,6 +83,17 @@ def rapport(mdf, feux_2a, feux_2b):
                 c = int(x.loc[x["n1"] >= seuil, "feux"].sum())
                 print(f"{dep} {a} niveau>={seuil} : jours {int((x['n1'] >= seuil).sum())}/{len(x)} ; "
                       f"feux couverts {c}/{tot} = {100 * c / tot:.1f} %")
+
+    # C bis. Intervalle de Wilson à 95 % de la couverture I1 du 2A au niveau 2 (feux supposés indépendants)
+    j = cd.table_jours(mdf, feux_2a, "2A")
+    j["a"] = j["jour"].dt.year
+    print("\n## I1 : intervalle de Wilson à 95 % (2A, niveau>=2, feux supposés indépendants)\n")
+    for nom, annees in (("2024 et 2025", (2024, 2025)), ("2024", (2024,)), ("2025", (2025,))):
+        x = j[j["a"].isin(annees)]
+        k = int(x.loc[x["n1"] >= 2, "feux"].sum())
+        n = int(x["feux"].sum())
+        bas, haut = wilson(k, n)
+        print(f"{nom} : {k}/{n} = {100 * k / n:.1f} % ; intervalle {bas:.1f} % à {haut:.1f} %")
 
     # D. Test du groupe de comparaison (Haute-Corse) sur l'historique des feux par été
     d = pd.DataFrame({"2A": s, "2B": feux_par_ete(feux_2b)})

@@ -72,6 +72,12 @@ niv>=3 : variation 2024->2025 +367 % | 2025->2026 +29 %
 2B 2025 niveau>=2 : jours 102/120 ; feux couverts 54/57 = 94.7 %
 2B 2025 niveau>=3 : jours 8/120 ; feux couverts 7/57 = 12.3 %
 
+## I1 : intervalle de Wilson à 95 % (2A, niveau>=2, feux supposés indépendants)
+
+2024 et 2025 : 125/139 = 89.9 % ; intervalle 83.8 % à 93.9 %
+2024 : 62/76 = 81.6 % ; intervalle 71.4 % à 88.7 %
+2025 : 63/63 = 100.0 % ; intervalle 94.3 % à 100.0 %
+
 ## Groupe de comparaison : Haute-Corse (2B)
 
     2006  2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025
