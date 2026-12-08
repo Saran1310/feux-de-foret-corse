@@ -4,6 +4,8 @@ Une entrée par décision, la plus récente en bas. On ne supprime jamais une en
 
 Dernière mise à jour : 2026-12-05 (D-017 ajoutée, confirmations des quatre membres notées)
 
+Les décisions du cours de KPI (historique retenu, groupe de comparaison, période, indicateur impossible à calculer) sont dans `kpi/decisions-kpi.md` (D-018 à D-021).
+
 ## Modèle d'entrée
 
 ### D-000 · Titre court
@@ -259,7 +261,7 @@ Chaque décision prise ici devra aussi mettre à jour la fiche du glossaire conc
 | Q-3 | Qu'appelle-t-on « un feu » : départ de feu, feu de forêt, feu de végétation, intervention ? Quel seuil de surface ? | Saran, Arouna, Tchatchoua | Feu de forêt, Départ de feu |
 | Q-4 | Quelle prévision utiliser : J+1 ou J+2 ? (J+1 retenu provisoirement dans D-010) | Arouna | Météo des forêts |
 | Q-5 | Le périmètre du SDIS 2A est-il le même que celui du département 2A ? | Tchatchoua | Département, SDIS 2A |
-| Q-6 | Quelle période de référence pour comparer les saisons (archives depuis juin 2024, feux depuis 2006 ou 1973) ? | Saran, Arouna | Météo des forêts, BDIFF, Prométhée |
+| Q-6 | Quelle période de référence pour comparer les saisons (archives depuis juin 2024, feux depuis 2006 ou 1973) ? Pour la séance 3, voir D-018 dans `kpi/decisions-kpi.md`. | Saran, Arouna | Météo des forêts, BDIFF, Prométhée |
 | Q-8 | L'énoncé de l'exercice 3 cite `docs/journal-des-decisions.md` ; le dépôt utilise `docs/decisions.md`. À signaler à l'enseignante. | Saran | Sans objet |
 
 ---

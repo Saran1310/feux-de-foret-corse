@@ -35,7 +35,9 @@ La règle de choix est la même pour toutes les questions :
 2. On vérifie sur l'historique que le groupe et le territoire traité évoluaient dans le même sens avant l'action : tendance, niveau et variations d'une année à l'autre.
 3. On écrit pourquoi le groupe est comparable et ce qui pourrait le rendre moins comparable.
 
-Chaque question propose son groupe dans sa section, et le choix est consigné dans `docs/decisions.md`.
+Chaque question propose son groupe dans sa section.
+
+Les choix de la séance 3 (historique retenu, groupe de comparaison, période) sont consignés dans `kpi/decisions-kpi.md` (D-018 à D-020, proposées) et les termes sont définis dans `kpi/glossaire-kpi.md`.
 
 ## 5. Période
 

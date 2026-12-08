@@ -4,6 +4,8 @@ Dernière mise à jour : 2026-11-29 (version 1, ticket #121)
 
 Version 1 : les fiches « Feu de forêt », « BDIFF », « Météo des forêts », « Danger élevé » et « Saison feux » sont complétées avec les noms de colonnes et les chiffres relevés dans les fichiers de `data/raw/`, et la fiche « Alertes simultanées » est ajoutée. Les autres fiches sont inchangées depuis la version 0 (D-003). Une définition reste « à vérifier » tant que la documentation de la source ne l'a pas confirmée ; « vérifié dans les données » veut dire que les colonnes et l'exemple ont été relevés dans le fichier, pas que la définition est validée.
 
+Les termes du cours de KPI (attribution, bruit, groupe de comparaison, historique retenu, seuil d'alerte, situation de référence) sont dans `kpi/glossaire-kpi.md`.
+
 ## Alertes simultanées
 
 - **Définition :** Plusieurs feux de la BDIFF qui ont la même commune (`Code INSEE`) et la même date et heure de première alerte, à la minute près. Ce peut être plusieurs départs réels signalés ensemble, ou un même feu saisi plusieurs fois : la BDIFF ne permet pas de trancher.
