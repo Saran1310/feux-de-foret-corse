@@ -6,9 +6,13 @@ de la Corse-du-Sud (type de feu F, date de première alerte du 2006-01-01 au 202
 mêmes critères que docs/qualite/profil-bdiff.md).
 
 Usage :
-    python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv
+    python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv [data/raw/bdiff_2B_2006_2025.csv]
+
+Le second fichier (Haute-Corse) est facultatif : il sert seulement à tester
+la Haute-Corse comme groupe de comparaison (section « Séance 3 »).
 """
 
+import math
 import sys
 
 import pandas as pd
@@ -44,7 +48,7 @@ def pct(a, b):
     return f"{100 * a / b:.1f} %"
 
 
-def main(chemin):
+def main(chemin, chemin_2b=None):
     df = lire_bdiff(chemin)
     ete = df[df["ete"]]
     noms = df.drop_duplicates("Code INSEE").set_index("Code INSEE")["Nom de la commune"]
@@ -101,6 +105,7 @@ def main(chemin):
           + ", ".join(f"{noms[c]} {v:.0f} ha" for c, v in surf.head(3).items()))
 
     fiche_s2(df, ete, test)
+    seance_s3(df, ete, chemin_2b)
 
 
 def part_surface(feux, liste):
@@ -159,7 +164,86 @@ def fiche_s2(df, ete, test):
               f"{par_commune.loc[nom, 'ha']:.0f} ha")
 
 
+def serie_ete(df, ete, premiere=2016, derniere=2025):
+    """I1, I2 et feux dans et hors liste, été par été (liste des 10 années précédentes)."""
+    lignes = []
+    for annee in range(premiere, derniere + 1):
+        liste_a = classement(df, range(annee - 10, annee)).index[:TAILLE_LISTE]
+        e = ete[ete["Année"] == annee]
+        a, b = part_dans_liste(e, liste_a)
+        h, t = part_surface(e, liste_a)
+        lignes.append({"annee": annee, "feux": b, "dans": a, "hors": b - a,
+                       "i1": 100 * a / b, "ha": t, "i2": 100 * h / t if t else float("nan")})
+    s = pd.DataFrame(lignes).set_index("annee")
+    s["var_i1"] = s["i1"].diff()
+    s["var_i2"] = s["i2"].diff()
+    return s
+
+
+def seance_s3(df, ete, chemin_2b=None):
+    """Chiffres de la séance 3 : référence, bruit, seuil d'alerte, tendance, saisonnalité, comparaison."""
+    print("\n=== Séance 3 : référence, bruit, seuil d'alerte, attribution ===")
+    s = serie_ete(df, ete)
+
+    print("\nI1 et I2 été par été, variation par rapport à l'été précédent (points)")
+    for annee, r in s.iterrows():
+        v1 = "" if pd.isna(r["var_i1"]) else f" ({r['var_i1']:+.1f})"
+        v2 = "" if pd.isna(r["var_i2"]) else f" ({r['var_i2']:+.1f})"
+        print(f"  {annee} : I1 {r['i1']:.1f} %{v1}, {int(r['dans'])} sur {int(r['feux'])} feux ; "
+              f"I2 {r['i2']:.1f} %{v2}, {r['ha']:.1f} ha")
+    for nom in ("i1", "i2"):
+        var = s[f"var_{nom}"].abs()
+        print(f"  Bruit {nom.upper()} : plus forte variation {var.max():.1f} points "
+              f"({int(var.idxmax()) - 1} -> {int(var.idxmax())}), écart-type {s[nom].std():.1f} points")
+    print(f"  Écart visé par l'objectif : 60,0 - 53,2 = 6,8 points, "
+          f"{'sous' if 6.8 < s['var_i1'].abs().max() else 'au-dessus de'} la plus forte variation de I1")
+    print(f"  Poids d'un feu dans I1 à l'été 2025 : {100 / s.loc[2025, 'feux']:.1f} point")
+
+    print("\nTendance : feux d'été par an, moyenne par bloc de 5 ans")
+    par_an = ete.groupby("Année").size()
+    for debut in range(2006, 2026, 5):
+        print(f"  {debut}-{debut + 4} : {par_an.loc[debut:debut + 4].mean():.0f} feux par été")
+    for debut in (2016, 2021):
+        bloc = s.loc[debut:debut + 4]
+        print(f"  I1 {debut}-{debut + 4} : {100 * bloc['dans'].sum() / bloc['feux'].sum():.1f} %")
+
+    print("\nSaisonnalité (2006-2025) : part de chaque mois, en feux et en hectares")
+    mois = df["date"].dt.month
+    feux_mois = df.groupby(mois).size() / len(df)
+    ha_mois = df.groupby(mois)["ha"].sum() / df["ha"].sum()
+    for m in range(1, 13):
+        print(f"  mois {m:02d} : {100 * feux_mois.get(m, 0):.1f} % des feux, "
+              f"{100 * ha_mois.get(m, 0):.1f} % des hectares")
+    heure = ete["date"].dt.hour
+    print(f"  Étés : {100 * heure.between(12, 17).mean():.1f} % des alertes entre 12 h et 18 h, "
+          f"{100 * heure.between(0, 5).mean():.1f} % entre 0 h et 6 h")
+    jours = ete["date"].dt.day_of_week.value_counts()
+    print(f"  Étés : de {jours.min()} à {jours.max()} feux selon le jour de la semaine")
+
+    print("\nGroupe de comparaison : communes du 2A hors liste (même liste que I1, été par été)")
+    var_dans = s["dans"].apply(math.log).diff().dropna()
+    var_hors = s["hors"].apply(math.log).diff().dropna()
+    meme_sens = int(((var_dans > 0) == (var_hors > 0)).sum())
+    print(f"  Variation d'un été à l'autre dans le même sens : {meme_sens} fois sur {len(var_dans)}")
+    print(f"  Corrélation des variations (logarithme des nombres de feux) : {var_dans.corr(var_hors):.2f}")
+    ecart = 100 * s["dans"].pct_change() - 100 * s["hors"].pct_change()
+    print("  Écart d'évolution, liste moins hors liste (points de %), été par été, sans action :")
+    print("   " + ", ".join(f"{a} {v:+.1f}" for a, v in ecart.dropna().items()))
+    print(f"  Plus fort écart sans action : {ecart.abs().max():.1f} points ({int(ecart.abs().idxmax())}) : "
+          f"seuil de la règle de lecture")
+
+    if chemin_2b:
+        df_2b = lire_bdiff(chemin_2b)
+        s_2b = serie_ete(df_2b, df_2b[df_2b["ete"]])
+        print("\nHaute-Corse, même méthode (groupe de comparaison écarté)")
+        print(f"  I1 2B : moyenne {s_2b['i1'].mean():.1f} %, écart-type {s_2b['i1'].std():.1f} points, "
+              f"plus forte variation {s_2b['var_i1'].abs().max():.1f} points")
+        meme = int(((s["var_i1"] > 0) == (s_2b["var_i1"] > 0))[1:].sum())
+        print(f"  Variation de I1 dans le même sens que le 2A : {meme} fois sur {len(s) - 1} ; "
+              f"2022 : 2A {s.loc[2022, 'var_i1']:+.1f}, 2B {s_2b.loc[2022, 'var_i1']:+.1f}")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(*sys.argv[1:])
