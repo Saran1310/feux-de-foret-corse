@@ -44,12 +44,12 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 
 - **Définition :** Les saisons utilisées pour mesurer la situation de référence et le bruit d'un indicateur, avec la raison du choix.
 - **Sources et colonnes :** Météo des forêts (`niveau_j1`) et BDIFF (`Date de première alerte`).
-- **Divergences :** La BDIFF remonte à 2006, mais la Météo des forêts n'existe que pour 2024 et 2025 avant 2026 (D-010 de `docs/decisions.md`). Les feux de 2026 sont exclus (D-009 du même fichier). Un indicateur qui n'utilise que la BDIFF peut prendre un historique plus long, à justifier dans sa fiche.
-- **Règle retenue :** 2024 et 2025, soit 120 jours par saison (du 4 juin au 1er octobre), pour tout indicateur qui utilise la Météo des forêts (D-018, proposée, `kpi/decisions-kpi.md`).
+- **Divergences :** La BDIFF remonte à 2006. La Météo des forêts couvre aussi 2026 (jours du 29 mai au 6 octobre), mais les feux de 2026 sont exclus (D-009 de `docs/decisions.md`) : les niveaux et les feux ne se croisent que sur 2024 et 2025 (D-010 du même fichier). Un indicateur qui n'utilise que la BDIFF peut prendre un historique plus long. Un indicateur qui n'utilise que la Météo des forêts, sans feux, peut ajouter 2026. Dans les deux cas, la fiche le justifie. Deux définitions de l'été coexistent : la Q1 compte les feux de juin à septembre, par mois (`src/objectif_q1.py`), et les Q2, Q3 et Q4 utilisent la fenêtre de la Météo des forêts (du 4 juin au 1er octobre, 120 jours). La fiche « Saison feux » de `docs/glossaire.md` le signale déjà.
+- **Règle retenue :** 2024 et 2025, soit 120 jours par saison (du 4 juin au 1er octobre), pour tout indicateur qui croise la Météo des forêts avec des feux (D-018, proposée, `kpi/decisions-kpi.md`). Chaque indicateur garde la fenêtre de sa source, écrite dans sa fiche, et deux indicateurs ne se comparent que sur la même fenêtre.
 - **Unité ou granularité :** Une saison (120 jours par département).
 - **Exemple :** Q4 : 240 jours par département sur les deux saisons, dont 139 feux en Corse-du-Sud.
 - **Statut :** proposé, en attente de confirmation (D-018)
-- **Origine de la définition :** Consigne du dossier KPI (partie D), D-009 et D-010.
+- **Origine de la définition :** Consigne du dossier KPI (partie D), D-009 et D-010 ; corrigée après la relecture d'Arouna TOURE (pull request #139).
 - **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137)
 
 ## Seuil d'alerte
