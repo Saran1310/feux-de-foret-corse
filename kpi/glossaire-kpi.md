@@ -52,6 +52,18 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 - **Origine de la définition :** Consigne du dossier KPI (partie D), D-009 et D-010 ; corrigée après la relecture d'Arouna TOURE (pull request #139).
 - **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137)
 
+## Intervalle de confiance
+
+- **Définition :** Plage de valeurs compatible avec la mesure d'un indicateur. À 95 %, on s'attend à ce que la vraie valeur y soit dans 95 cas sur 100, si les hypothèses du calcul sont vraies.
+- **Sources et colonnes :** Calcul : `src/analyse_comparaison.py` (Q4) et `src/indicateurs_q2.py` (Q2). Wilson pour une part, Newcombe pour la différence de deux parts.
+- **Divergences :** Le calcul suppose des jours indépendants. Les jours consécutifs et les départements voisins se ressemblent, donc les vrais intervalles sont plus larges que ceux qui sont écrits.
+- **Règle retenue :** On écrit l'intervalle à côté de la valeur chaque fois qu'elle repose sur peu de jours ou de feux, et on le lit comme un minimum d'incertitude.
+- **Unité ou granularité :** Points de pourcentage, ou unité de l'indicateur.
+- **Exemple :** Q4 : part de jours avec feu du 2A au niveau 2, 40,4 % [33,2 ; 48,0]. Q2 : valeur de départ de I1, 41,2 % [21,6 ; 64,0].
+- **Statut :** défini ; hypothèse d'indépendance des jours non testée
+- **Origine de la définition :** Fiches Q2 et Q4 (`kpi/fiche-indicateurs-arouna-toure.md`, `kpi/fiche-indicateurs-saran-diabagate.md`).
+- **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137), à la demande d'Arouna TOURE (pull request #139)
+
 ## Seuil d'alerte
 
 - **Définition :** Seuil placé au-delà de la plus forte variation observée d'une année à l'autre, et lié à une décision écrite. Au-delà, on lit un écart comme un signal ; en dessous, on écrit « pas de conclusion ». Ce n'est pas la cible de l'objectif.
@@ -63,6 +75,18 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 - **Statut :** défini ; non estimable pour la Q4, autres fiches en cours
 - **Origine de la définition :** Consigne du dossier KPI (partie D) et `kpi/03_attribution.md` (section 6).
 - **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137)
+
+## Seuil plancher
+
+- **Définition :** Nombre minimal de jours (ou d'observations) en dessous duquel un indicateur n'est pas lu pour une saison, parce qu'une seule observation changerait trop sa valeur.
+- **Sources et colonnes :** Fiches d'indicateurs : Q2 (10 jours de déclenchement), Q4 (30 jours par niveau).
+- **Divergences :** Le seuil dépend de l'indicateur : 10 jours pour I1 de la Q2, 30 jours par niveau pour I2 de la Q4. Il ne se confond pas avec le seuil d'alerte, qui juge une variation.
+- **Règle retenue :** Sous le plancher, l'indicateur n'est pas lu pour la saison. Il est cumulé avec la saison précédente ou la variation n'est pas interprétée.
+- **Unité ou granularité :** Un nombre de jours.
+- **Exemple :** Q2 : sur 17 jours de déclenchement, un jour pèse 5,9 points, et sur 3 jours (été 2024), il pèse 33,3 points. Q4 : le 2A n'a que 8 jours au niveau 1 en 2025, sous le plancher de 30 jours.
+- **Statut :** défini
+- **Origine de la définition :** Fiches Q2 et Q4 (`kpi/fiche-indicateurs-arouna-toure.md`, `kpi/fiche-indicateurs-saran-diabagate.md`).
+- **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137), à la demande d'Arouna TOURE (pull request #139)
 
 ## Situation de référence
 
