@@ -35,7 +35,14 @@ La règle de choix est la même pour toutes les questions :
 2. On vérifie sur l'historique que le groupe et le territoire traité évoluaient dans le même sens avant l'action : tendance, niveau et variations d'une année à l'autre.
 3. On écrit pourquoi le groupe est comparable et ce qui pourrait le rendre moins comparable.
 
-Chaque question propose son groupe dans sa section, et le choix est consigné dans `docs/decisions.md`.
+Chaque question propose son groupe dans sa section.
+
+Choix de la séance 3, consignés dans `docs/decisions.md` (D-018, proposée) :
+- historique retenu : 2024 et 2025, soit 120 jours par saison ;
+- groupe de comparaison : choisi avant le 1er juin 2027, comparabilité testée sur l'historique ;
+- période : voir la section 5.
+
+Les termes sont définis dans `docs/glossaire.md` (« Attribution », « Bruit », « Groupe de comparaison », « Historique retenu », « Seuil d'alerte »).
 
 ## 5. Période
 
