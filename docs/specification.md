@@ -92,6 +92,10 @@ Les scripts de la Q1 et de la Q4 affichent leurs résultats dans le terminal (se
 
 Pour la Q2, la section 6 de `docs/qualite/indicateurs-q2.md` donne aussi les chiffres de la séance 3 (référence, bruit, seuil d'alerte et comparabilité de la Haute-Corse) ; ils sont repris dans `kpi/fiche-indicateurs-arouna-toure.md`.
 
+Pour la Q3, `python src/calcul_s3_q3.py` (mêmes fichiers que `calcul_diagnostic.py`, plus `--sortie docs/qualite/calculs-s3-q3.md`) écrit les chiffres de la séance 3 (référence, intervalle de Wilson, bruit et seuil d'alerte) ; ils sont repris dans `kpi/fiche-indicateurs-biolohf-tchatchoua.md`. Pour la Q4, la section « Bruit » de `src/analyse_comparaison.py` donne la variation de l'écart du 2A entre 2024 et 2025 ; elle est reprise dans `kpi/fiche-indicateurs-saran-diabagate.md`, et le plan d'attribution de la Q4 est la section 12 de `kpi/03_attribution.md`.
+
+Chaque indicateur garde la fenêtre de saison de sa source, écrite dans sa fiche : juin à septembre pour la Q1, du 4 juin au 1er octobre (120 jours) pour les indicateurs qui lisent la Météo des forêts. Deux indicateurs ne se comparent que sur la même fenêtre (`kpi/decisions-kpi.md`, D-018 et D-020).
+
 ## 7. Le tableau de bord
 
 ```
