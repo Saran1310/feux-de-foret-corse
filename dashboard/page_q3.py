@@ -68,7 +68,7 @@ def afficher():
     ax.set_xlabel("Jours de dispositif renforcé par été (coût)", color=TEXTE_2)
     ax.set_ylabel("Feux couverts (%)", color=TEXTE_2)
     st.pyplot(fig)
-    st.caption("En orange : le seuil qui respecte les deux bornes provisoires. Le niveau 4 n'a jamais "
+    st.caption("En vert profond : le seuil qui respecte les deux bornes provisoires. Le niveau 4 n'a jamais "
                "été annoncé en 2024-2025. Couverture du niveau 2 selon l'été : "
                + " puis ".join(f"{fr(v)} % en {a}" for a, v in c["par_ete_n2"].items()) + ".")
     st.markdown(

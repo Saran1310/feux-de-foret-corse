@@ -92,7 +92,7 @@ def afficher():
         cumul = c["par_commune"].cumsum() / c["par_commune"].sum()
         st.subheader(f"{int((cumul < 0.5).sum()) + 1} communes font la moitié des feux de l'été")
         top = c["par_commune"].head(25)
-        fig, ax = commun.figure(hauteur=6)
+        fig, ax = commun.figure(hauteur=6, largeur=5)
         couleurs = [SERIE if code in set(c["liste"]) else GRIS for code in top.index]
         ax.barh([c["noms"][code] for code in top.index][::-1], top.values[::-1],
                 color=couleurs[::-1])
@@ -100,10 +100,11 @@ def afficher():
         ax.grid(axis="y", visible=False)
         ax.set_xlabel("Feux d'été, 2006-2025", color=TEXTE_2)
         st.pyplot(fig)
-        st.caption("En bleu : les 20 communes de la liste de référence (classement 2014-2023).")
+        st.caption("En vert : les 20 communes de la liste de référence (classement 2014-2023). "
+                   "En gris : hors liste.")
     with droite:
         st.subheader("Mais les grands feux partent souvent ailleurs")
-        fig, ax = commun.figure(hauteur=6)
+        fig, ax = commun.figure(hauteur=6, largeur=5)
         ax.bar(s.index, s["i2"], color=[GRIS if ha < 20 else SERIE for ha in s["ha"]])
         for annee, r in s.iterrows():
             ax.annotate(f"{fr(r['ha'], 0)} ha", (annee, r["i2"]), textcoords="offset points",
