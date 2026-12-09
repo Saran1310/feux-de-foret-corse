@@ -67,11 +67,12 @@ def afficher():
     fig, ax = commun.figure(hauteur=4.2)
     noms = list(dict.fromkeys(t["groupe"]))
     largeur = 0.2
-    teintes = [SERIE, "#7fb0ea", GRIS, "#cfcdc8"]
+    teintes = [commun.MISE_EN_AVANT, SERIE, GRIS, commun.CLAIR]
     for i, nom in enumerate(noms):
         g = t[t["groupe"] == nom]
         pos = [n - 1 + (i - 1.5) * largeur for n in g["niveau"]]
-        ax.bar(pos, g["part"], width=largeur, color=teintes[i], label=nom)
+        ax.bar(pos, g["part"], width=largeur, color=teintes[i], label=nom,
+               edgecolor=GRIS if i == 3 else "none", linewidth=0.8)
     ax.set_xticks([0, 1, 2])
     ax.set_xticklabels(["niveau 1", "niveau 2", "niveau 3"])
     ax.set_ylabel("Jours avec au moins un feu (%)", color=TEXTE_2)
