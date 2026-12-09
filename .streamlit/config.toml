@@ -1,0 +1,5 @@
+# Thème clair imposé : lisible au vidéoprojecteur, et assorti aux graphiques
+# (fond blanc) du tableau de bord. Voir le ticket #150.
+[theme]
+base = "light"
+primaryColor = "#2a78d6"
