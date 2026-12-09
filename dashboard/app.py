@@ -30,6 +30,7 @@ import page_q3  # noqa: E402
 import page_q4  # noqa: E402
 
 st.set_page_config(page_title="Feux de forêt en Corse-du-Sud", layout="wide")
+commun.appliquer_style()
 
 PAGES = {
     "Synthèse": commun.page_synthese,
