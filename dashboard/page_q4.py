@@ -44,8 +44,8 @@ def afficher():
     part = t.set_index(["groupe", "niveau"])["part"]
     commun.entete(
         "Q4 · Le lien entre l'indice et les feux est-il le même ailleurs qu'en Corse-du-Sud ?",
-        "**Réponse :** non, à même niveau d'indice, la Corse-du-Sud a beaucoup plus de jours avec feu que "
-        "les autres départements. **Décision :** on ne peut pas copier le seuil d'ailleurs ; on choisit une "
+        "**Réponse :** à même niveau d'indice, la Corse-du-Sud a plus de jours avec feu que les autres "
+        "départements, et l'écart dépend de la référence choisie. **Décision :** on choisit une "
         "base de référence avant le 1er juin 2027 et on vérifie en octobre 2027 que le 2A reste à moins de "
         "[y points] de cette base.",
         "Saran Diabagate")
@@ -58,6 +58,7 @@ def afficher():
                     f"{fr(part[('94 autres départements', n)])} % dans les 94 autres")
     e2b = part[("Corse-du-Sud", 2)] - part[("Haute-Corse", 2)]
     k3.metric("Écart avec la Haute-Corse (niveau 2)", f"{'+' if e2b > 0 else ''}{fr(e2b)} points")
+    k3.caption("l'intervalle à 95 % contient zéro : écart incertain (fiche Q4)")
     jours1 = int(t[(t["groupe"] == "Corse-du-Sud") & (t["niveau"] == 1)]["jours"].iloc[0])
     k4.metric("Jours du 2A au niveau 1", fr(jours1, 0))
     k4.caption("sous le plancher de 30 jours par saison en 2025 : niveau 1 non interprété")
@@ -80,7 +81,7 @@ def afficher():
                "Liste des 13 départements méditerranéens choisie par le groupe, sans source officielle. "
                "Niveau 3 : trop peu de jours en Corse pour comparer.")
     st.markdown(
-        "Le seuil de la Corse-du-Sud doit donc être fixé sur ses propres données, ou sur une base dont on "
+        "Le seuil de la Corse-du-Sud se lit donc sur ses propres données, ou sur une base dont on "
         "connaît l'écart. En 2027, si l'écart bouge au-delà de la tolérance, on réexamine la base, "
         "**sans conclure trop vite** : avec deux saisons, le seuil d'alerte n'est pas encore estimable.")
     with st.expander("Limites"):

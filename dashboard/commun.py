@@ -119,6 +119,9 @@ def page_synthese():
         + " ; ".join(f"{d}-{d + 4} : **{fr(blocs.loc[d:d + 4].mean(), 0)}**"
                      for d in range(2006, 2026, 5))
         + ". Les comparaisons entre années se font donc en part, pas en nombre.")
+    st.caption("Fenêtre : juin à septembre, mois de la date de première alerte (comme la Q1). La Q3 compte "
+               "sur la fenêtre de la Météo des forêts, du 4 juin au 1er octobre : ses moyennes diffèrent "
+               "légèrement (D-020).")
 
     st.subheader("Les quatre questions")
     st.markdown(
@@ -135,4 +138,4 @@ def page_synthese():
 def entete(question, reponse, responsable):
     st.title(question)
     st.markdown(reponse)
-    st.caption(f"Responsable : {responsable}. Page à relire par son responsable.")
+    st.caption(f"Responsable : {responsable}.")
