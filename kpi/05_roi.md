@@ -23,8 +23,8 @@
 
 | Paramètre | Valeur | Statut | Origine |
 |---|---|---|---|
-| Coût d'un point de surveillance et par jour | 510 € | S | Convention État - Collectivité de Corse 2026, article 5 |
-| Agents par patrouille | 2 au minimum | S | Même convention, article 2 |
+| Coût d'un point de surveillance et par jour | 510 € | S | Convention État - Collectivité de Corse 2026 pour la Corse-du-Sud, article 5 (annexe du rapport 2026/181/CP, page 18 du PDF) |
+| Agents par patrouille | 2 au minimum | S | Même convention, article 2 (page 16 du PDF) |
 | Coût d'un jour de travail d'un agent | 255 € | E | 510 € / 2 agents. Le forfait exclut le fonctionnement des véhicules : il paie surtout les agents. Biais : il ne correspond pas à un cadre du SDIS 2A, sans doute mieux payé (sous-estimation du coût). |
 | Coût de restauration d'un hectare de forêt | 5 000 à 10 000 € | S | Ministre de la Transition écologique, 21 juillet 2026 (Banque des territoires) |
 | Valeur des services rendus par un hectare de forêt | 970 € par an | S | Centre d'analyse stratégique, 2009 (rapport Chevassus-au-Louis) |
@@ -200,7 +200,8 @@ Le plan d'attribution de la Q1 (`kpi/03_attribution.md`, section 9) conclut à u
 
 ## Sources
 
-- Convention État - Collectivité de Corse pour les patrouilles de surveillance terrestre des incendies de forêt en Corse-du-Sud, programme 2026 (articles 2 et 5 ; dépense de 718 080 € HT) : [annexe du rapport n° 2026/181/CP](https://www.isula.corsica/assemblea/docs/RapportCP/2026181CP-annexe.pdf) et [rapport n° 2026/181/CP, Commission permanente du 29 juillet 2026](https://www.isula.corsica/assemblea/docs/RapportCP/2026181CP.pdf)
+- Convention relative à la participation financière de l'État pour le fonctionnement des patrouilles de la Collectivité de Corse pour la surveillance terrestre des incendies de forêt sur le territoire de la Corse-du-Sud, 2026 : [annexe du rapport n° 2026/181/CP](https://www.isula.corsica/assemblea/docs/RapportCP/2026181CP-annexe.pdf). L'annexe réunit trois conventions : la première porte sur le brûlage dirigé (pages 1 à 7 du PDF), la deuxième sur la Haute-Corse (à partir de la page 8) ; celle de la Corse-du-Sud est la **troisième**, pages 15 à 19 du PDF. Article 2 (page 16) : juillet à septembre, au moins 70 jours, deux agents au minimum par patrouille ; article 2 (page 17) : 19 patrouilles ; article 3 (page 17) : dépense subventionnable de 718 080 € HT ; article 5 (page 18) : 510 € par point de surveillance et par jour.
+- Montant de 718 080 € HT pour le dispositif estival de surveillance du Pumonte (Corse-du-Sud) : [rapport n° 2026/181/CP, Commission permanente du 29 juillet 2026](https://www.isula.corsica/assemblea/docs/RapportCP/2026181CP.pdf)
 - Coût de restauration d'un hectare de forêt, 5 000 à 10 000 € (Monique Barbut, ministre de la Transition écologique, 21 juillet 2026) : [Banque des territoires, « Adaptation de la forêt au changement climatique : le gouvernement présente un plan pour accélérer la mobilisation »](https://www.banquedesterritoires.fr/adaptation-de-la-foret-au-changement-climatique-le-gouvernement-presente-un-plan-pour-accelerer-la)
 - Valeur des services rendus par la forêt, 970 € par hectare et par an : [Centre d'analyse stratégique, « Approche économique de la biodiversité et des services liés aux écosystèmes », avril 2009](https://www.vie-publique.fr/files/rapport/pdf/094000203.pdf)
 - Dix ans pour retrouver l'ambiance forestière après un incendie (ONF, 16 novembre 2025) : [FFRandonnée, « Faire renaître la forêt après un feu »](https://www.ffrandonnee.fr/s-informer/actualites/faire-renaitre-la-foret-apres-un-feu-un-travail-au-long-cours-des-equipes-de-l-onf)
