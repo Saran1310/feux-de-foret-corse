@@ -84,10 +84,17 @@ Comment atteindre l'objectif sans faire avancer la stratégie ?
 2. **Choisir la liste après coup.** Une liste faite en connaissant les feux de 2027 atteindrait la cible sans rien prévoir. La liste est donc arrêtée avant le 1er juin 2027 et n'est plus modifiée pendant la saison.
 3. **Couvrir les départs, mais pas les dégâts.** La liste peut retrouver beaucoup de petits feux pendant qu'un grand feu brûle ailleurs. Aux étés 2024-2025, les 20 communes ont 53,2 % des départs mais seulement 30,2 % des surfaces brûlées (91 ha sur 302) ; à l'été 2025, 10,3 % (22 ha sur 217), à cause d'un seul feu de 182 ha à Sari-Solenzara. L'objectif serait atteint sans que la lutte contre les feux progresse vraiment. La part de la surface brûlée qui se trouve dans les communes de la liste est à suivre à côté de l'objectif (garde-fou à construire en S2).
 
+## Mesure de la séance 3
+
+- **Valeur mesurée :** 53,2 % (74 feux sur 139). L'objectif n'avait pas de valeur « à mesurer » : elle était déjà calculée en S1. Elle ne change pas sur la couche argent du pipeline, qui garde une ligne par feu de la couche bronze (4 694 feux en Corse-du-Sud).
+- **Bruit :** d'un été à l'autre, I1 varie au plus de 13,0 points (de 2019 à 2020), sur les étés 2016-2025. C'est son seuil d'alerte (`kpi/fiche-indicateurs-ahmed-philippe.md`).
+- **L'écart visé dépasse-t-il le bruit ?** Non : +6,8 points, contre 13,0 points de variation habituelle. L'objectif ne pourra pas être confirmé sur le seul été 2027 ; il faudra plusieurs étés, et la comparaison avec les communes hors liste (`kpi/03_attribution.md`, section 9).
+- **Calcul :** `python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv`, section « Séance 3 » de la sortie.
+
 ## Limites
 
 - **L'effet du dispositif lui-même.** Si les patrouilles et le guet empêchent des feux de partir dans les communes de la liste, la part des feux dans la liste baisse : l'objectif pénaliserait un dispositif efficace. Ce biais ne peut pas être corrigé avec nos données ; il est à signaler à la direction.
-- **Une seule saison mesure mal.** Avec la même méthode, la part varie de 45,3 % à 65,0 % selon les étés (2016-2025) : l'écart entre la référence et la cible (6,8 points) est plus petit que cette variation naturelle. Avec environ 70 feux par été (76 en 2024, 63 en 2025), un feu pèse environ 1,5 point. Un résultat de 2027 au-dessus de la cible ne prouvera pas, à lui seul, que la liste est meilleure ; le plan de mesure (S3) devra en tenir compte.
+- **Une seule saison mesure mal.** Avec la même méthode, la part varie de 45,3 % à 65,0 % selon les étés (2016-2025) : l'écart entre la référence et la cible (6,8 points) est plus petit que cette variation naturelle. Avec environ 70 feux par été (76 en 2024, 63 en 2025), un feu pèse environ 1,5 point. Un résultat de 2027 au-dessus de la cible ne prouvera pas, à lui seul, que la liste est meilleure (voir « Mesure de la séance 3 »).
 - **Les grands feux ne se prévoient pas par le nombre de départs** (voir le verdict) : l'objectif ne couvre que les départs de feu.
 - **Le nombre de feux baisse fortement** (407 en 2006, 86 en 2023, 93 en 2025) : les comparaisons entre années se font en part, jamais en nombre.
 - **Les feux de 2026 ne sont pas utilisés** : l'année n'est pas terminée et la BDIFF ne la publie qu'en 2027 (décision 1 de la matrice). La liste 2027 sera faite sur 2016-2025, ou sur 2017-2026 si la BDIFF publie 2026 avant le 1er juin 2027.

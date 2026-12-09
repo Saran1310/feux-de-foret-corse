@@ -1,8 +1,8 @@
 ## Fiches d'indicateurs : Ahmed Philippe (Q1)
 
-- **Séance :** UE01.B, S2 (construire un indicateur, le protéger)
+- **Séance :** UE01.B, S2 (construire un indicateur, le protéger) ; S3 (mesurer un indicateur : référence, bruit, seuil d'alerte), ticket #136
 - **Objectif suivi :** `kpi/objectif-ahmed-philippe.md` (ticket #73)
-- **Calculs :** `python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv` (section « Fiche d'indicateurs S2 » de la sortie), sur l'export BDIFF de la Corse-du-Sud versionné dans la couche bronze (type de feu "F", 2006-2025, 4 694 feux, D-015)
+- **Calculs :** `python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv` (sections « Fiche d'indicateurs S2 » et « Séance 3 » de la sortie ; ajouter `data/raw/bdiff_2B_2006_2025.csv` en second argument pour le test de la Haute-Corse), sur l'export BDIFF de la Corse-du-Sud versionné dans la couche bronze (type de feu "F", 2006-2025, 4 694 feux, D-015)
 
 ### I1 · Part des feux de l'été partis dans les communes prioritaires (KPI principal)
 
@@ -65,6 +65,20 @@
 | Biais | Très instable : un seul grand feu fait la valeur (Sari-Solenzara, 182 ha le 23 juin 2025). Sur 2016-2025, avec la même méthode, I2 varie de 10,3 % (2025) à 90,8 % (2021). Il se lit toujours avec la surface totale et le plus grand feu de l'été. |
 | Propriétaire | Ahmed Philippe, relu par Arouna Touré. |
 
+### Référence, bruit et seuil d'alerte (séance 3)
+
+Le bruit est mesuré été par été, de 2016 à 2025, avec la même méthode que l'objectif : chaque été, la liste est faite sur les 10 années précédentes, puis on regarde les feux de cet été-là. La valeur est la même sur la couche argent du pipeline, qui garde une ligne par feu de la couche bronze (4 694 feux en Corse-du-Sud, `docs/pipeline/rapport-pipeline.md`).
+
+| Rubrique | I1 (part des feux) | I2 (part des hectares) |
+|---|---|---|
+| Référence | 53,2 % (74 feux sur 139, étés 2024 et 2025). On compare toujours un été à d'autres étés : juin, juillet et août font chacun environ 15 % des feux de l'année, décembre 1,4 %. | 30,2 % (91 ha sur 302, étés 2024 et 2025). |
+| Historique retenu | Étés 2016 à 2025 : la liste a besoin des 10 années précédentes et la BDIFF commence en 2006. Dix étés donnent neuf variations. | Les mêmes étés. |
+| Bruit estimé | Plus forte variation d'un été à l'autre : **13,0 points** (de 49,5 % en 2019 à 62,5 % en 2020). Écart-type sur les dix étés : 6,5 points. | Plus forte variation : **77,2 points** (de 90,8 % en 2021 à 13,6 % en 2022). Écart-type : 30,2 points. |
+| Seuil d'alerte | Une variation de plus de 13,0 points d'un été à l'autre est inhabituelle : elle demande une explication (liste, saisie des feux, saison exceptionnelle) avant toute décision. | **Non estimable** : un seul grand feu fait passer I2 de 10 % à 90 %. I2 ne déclenche aucune alerte seul ; il se lit avec I1, la surface totale de l'été et son plus grand feu, au-dessus du plancher de 20 ha. |
+| L'écart visé dépasse-t-il le bruit ? | Non : l'objectif vise +6,8 points (de 53,2 % à 60 %), moins que la plus forte variation habituelle. Un seul été ne pourra pas prouver que l'objectif est atteint ; il faut plusieurs étés. | Sans objet : I2 n'a pas de cible. |
+| Tendance | Le nombre de feux d'été baisse : 196 par été en moyenne sur 2006-2010, 137 sur 2011-2015, 102 sur 2016-2020, 67 sur 2021-2025. I1 est une part, donc moins touché : 59,4 % sur 2016-2020, 51,6 % sur 2021-2025. Deux blocs ne suffisent pas pour trancher entre tendance et bruit. Moins il y a de feux, plus chacun pèse : un feu vaut 1,6 point de I1 à l'été 2025. Le bruit risque donc d'augmenter. | Les hectares dépendent de quelques grands feux, pas de la tendance du nombre de feux. |
+| Autres saisonnalités | Le jour de la semaine ne change rien (de 338 à 385 feux d'été selon le jour sur 20 ans). L'heure ne change pas l'indicateur, calculé sur l'été entier, mais compte pour l'action : 56,5 % des alertes d'été tombent entre 12 h et 18 h. | Février fait 25,2 % des hectares de 2006-2025, hors de l'été suivi : limite de I2 à signaler. |
+
 ### Pre-mortem
 
 On imagine qu'à l'automne 2027, la direction a pris une mauvaise décision à cause de I1.
@@ -81,7 +95,7 @@ On imagine qu'à l'automne 2027, la direction a pris une mauvaise décision à c
 |---|---|---|
 | KPI principal | I1, part des feux de l'été dans les communes prioritaires | Il répond à la décision de la Q1 : la liste attrape-t-elle les feux ? |
 | KPI secondaire | Nombre de communes qui font la moitié des feux de l'été (10 en 2024, 11 en 2025, 12 sur 2006-2025) | Il dit si les feux restent concentrés. S'il monte nettement, une liste de 20 communes ne suffit plus et la direction élargit la couverture ou garde plus de moyens mobiles. |
+| KPI secondaire | Nombre de feux de l'été dans la liste (en valeur), lu face aux communes hors liste | C'est l'indicateur d'effet du plan d'attribution (`kpi/03_attribution.md`, section 9). Seul, il monte et descend avec la sévérité de l'été ; comparé aux communes hors liste, qui vivent le même été, l'effet de la sévérité s'annule et il reste ce que l'action change. Il n'est donc jamais lu seul. |
 | Garde-fou | I2, part de la surface brûlée de l'été dans les communes prioritaires | Il se dégrade quand I1 est atteint en ignorant les grands feux, et il mesure des hectares, pas un nombre de feux. |
 | Contexte | Nombre total de feux de l'été (76 en 2024, 63 en 2025) et surface totale brûlée | Il dit si l'été a été calme ou sévère. On le note, on ne le pilote pas : le SDIS ne choisit pas le nombre de feux. |
-| Écarté | Nombre de feux dans la liste (en valeur, pas en part) | Il monte et descend avec la sévérité de l'été, pas avec la qualité de la liste. Test : s'il double parce que l'été est sec, personne ne fait rien de différent. |
 | Écarté | Classement des communes par surface brûlée totale depuis 2006 | Trois communes font la moitié des hectares sur 20 ans, à cause de deux ou trois très grands feux anciens : le classement ne prévoit pas où partira le prochain grand feu, il ne change donc pas la liste. |

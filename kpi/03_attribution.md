@@ -70,7 +70,23 @@ L'effet attribuable à la recommandation est la variation de l'indicateur dans l
 
 ## 9. Question 1 (Ahmed PHILIPPE)
 
-À compléter : l'indicateur d'effet, le groupe de comparaison proposé et le résultat de son test sur l'historique, la période, la règle de lecture avec le seuil d'alerte de la fiche, et les limites.
+- **Action évaluée :** concentrer patrouilles et guet sur une liste de 20 communes, arrêtée avant le 1er juin 2027 et non modifiée pendant la saison.
+- **Territoire traité :** pour la Q1, ce sont les 20 communes de la liste, pas toute la Corse-du-Sud.
+- **Indicateur d'effet :** le nombre de feux de l'été (juin à septembre) dans les 20 communes de la liste. I1 (la part de ces feux dans le total) sert à suivre la liste, pas à mesurer l'effet : si le dispositif évite des feux dans la liste, I1 baisse alors que l'action a marché (biais 3 de la fiche).
+- **Groupe de comparaison :** les autres communes de Corse-du-Sud, hors liste (104 communes). Elles ont la même météo, la même source et les mêmes étés, mais ne reçoivent pas le renfort.
+- **Test sur l'historique (étés 2016-2025) :** avec la liste faite chaque été sur les 10 années précédentes, le nombre de feux varie dans le même sens dans la liste et hors liste 8 fois sur 9 d'un été à l'autre (corrélation des variations : 0,74). Les deux groupes suivent donc la même tendance avant l'action.
+- **Groupe écarté, la Haute-Corse :** avec la même méthode, son I1 varie deux fois plus (écart-type de 12,1 points contre 6,5) et pas toujours dans le même sens que le 2A (en 2022 : +33,3 points en 2B, -9,9 points en 2A).
+- **Période :** avant, les étés 2016 à 2025 ; après, l'été 2027 (feux saisis par le SDIS 2A, confirmés par la BDIFF en 2028).
+- **Règle de lecture :** effet attribuable = évolution du nombre de feux dans la liste moins évolution hors liste, en pourcentage, entre la moyenne des étés 2024-2025 et l'été 2027. Sans aucune action, cet écart a déjà atteint **75,8 points** d'un été à l'autre (de 2018 à 2019 : +12 % dans la liste, +88 % hors liste), parce que les nombres de feux sont petits. Ce seuil est prudent : il vient de variations d'un seul été à l'autre, alors que la règle part de la moyenne de deux étés (2024-2025), qui varie moins qu'un été seul. On conclut à un effet seulement au-delà de ce seuil ; en dessous, on écrit « pas de conclusion ». Un seul été ne suffira donc presque jamais : la lecture se refait chaque été, sur la moyenne des étés depuis 2027. I1 se lit à côté avec son propre seuil d'alerte (13,0 points) ; le seuil de I2 n'est pas estimable, I2 reste un repère.
+- **Les trois explications d'un changement, et comment les départager :**
+
+| Explication | Ce qu'on observerait si elle était vraie | Comment le vérifier |
+|---|---|---|
+| L'action a marché | Les feux baissent dans les 20 communes plus que hors liste, au-delà de 75,8 points d'écart, et la baisse se répète d'un été à l'autre. | Règle de lecture ci-dessus, refaite chaque été ; les données du SDIS 2A disent si des patrouilles ont bien eu lieu dans la liste. |
+| Autre chose a changé (météo, nombre de départs, feux déplacés) | Les feux baissent aussi hors liste (été humide, moins de départs partout), ou ils montent dans les communes voisines de la liste (feux déplacés). | Comparer la baisse hors liste à celle de la liste ; regarder à part les communes qui touchent la liste ; lire le niveau de la Météo des forêts de l'été 2027. |
+| Pas un vrai changement (bruit, mesure) | L'écart reste sous 75,8 points, ou il vient d'un changement de mesure : feux comptés autrement par le SDIS 2A qu'en BDIFF, alertes simultanées (règle R1), définition d'un feu (Q-3). | Seuil de la règle de lecture ; règles de qualité R1 à R3 sur les données 2027 ; comparaison des feux du SDIS 2A avec la BDIFF en 2028. |
+
+- **Limites :** un été ne compte qu'environ 70 feux, et un feu pèse 1,6 point ; les grands feux partent souvent hors de la liste (Sari-Solenzara, 182 ha en 2025) ; le renfort peut déplacer des départs vers les communes voisines hors liste, ce qui grossirait l'effet ; les alertes simultanées (règle R1) changent le compte des feux ; le choix de 20 communes reste provisoire.
 
 ## 10. Question 2 (Arouna TOURE)
 

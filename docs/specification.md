@@ -83,12 +83,12 @@ Chaque question a un indicateur principal (I1) et un garde-fou (I2). Les défini
 
 | Question | Commande | I1 attendu | I2 attendu |
 |---|---|---|---|
-| Q1 | `python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv` | 53,2 % (74 feux sur 139) | 30,2 % (91 ha sur 302) |
+| Q1 | `python src/objectif_q1.py data/raw/bdiff_2A_2006_2025.csv data/raw/bdiff_2B_2006_2025.csv` | 53,2 % (74 feux sur 139) | 30,2 % (91 ha sur 302) |
 | Q2 | `python src/pipeline.py` puis `python src/indicateurs_q2.py` | 41,2 % (7 jours sur 17) | 90,6 % (126 feux sur 139) |
 | Q3 | `python src/calcul_diagnostic.py --mdf data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz data/raw/mdf_2026.csv.gz --bdiff-2a data/raw/bdiff_2A_2006_2025.csv --bdiff-2b data/raw/bdiff_2B_2006_2025.csv --sortie docs/qualite/calculs-diagnostic.md` | 89,9 % (125 feux sur 139) | 91,5 jours par été (71 en 2024, 112 en 2025) |
 | Q4 | `python src/analyse_comparaison.py data/raw/bdiff_france_2024_2025.csv data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz` | +14,6 points (niveau 1), +17,6 points (niveau 2) | 57 jours (niveau 1), 166 jours (niveau 2) |
 
-Les scripts de la Q1 et de la Q4 affichent leurs résultats dans le terminal (section « Fiche d'indicateurs S2 »). Ceux de la Q2 et de la Q3 écrivent un fichier dans `docs/qualite/` : après un lancement, `git status` ne doit pas signaler de différence sur `docs/qualite/indicateurs-q2.md` ni sur `docs/qualite/calculs-diagnostic.md`.
+Les scripts de la Q1 et de la Q4 affichent leurs résultats dans le terminal (section « Fiche d'indicateurs S2 » ; pour la Q1, la section « Séance 3 » donne aussi le bruit, le seuil d'alerte et le test du groupe de comparaison, et le second argument, facultatif, sert au test de la Haute-Corse). Ceux de la Q2 et de la Q3 écrivent un fichier dans `docs/qualite/` : après un lancement, `git status` ne doit pas signaler de différence sur `docs/qualite/indicateurs-q2.md` ni sur `docs/qualite/calculs-diagnostic.md`.
 
 Pour la Q2, la section 6 de `docs/qualite/indicateurs-q2.md` donne aussi les chiffres de la séance 3 (référence, bruit, seuil d'alerte et comparabilité de la Haute-Corse) ; ils sont repris dans `kpi/fiche-indicateurs-arouna-toure.md`.
 
