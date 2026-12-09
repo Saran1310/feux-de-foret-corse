@@ -8,10 +8,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import streamlit as st  # noqa: E402
 
+import pandas as pd  # noqa: E402
+
+import calcul_diagnostic as cd  # noqa: E402
 from objectif_q1 import lire_bdiff  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
-BDIFF_2A = RACINE / "data/raw/bdiff_2A_2006_2025.csv"
+RAW = RACINE / "data/raw"
+BDIFF_2A = RAW / "bdiff_2A_2006_2025.csv"
+MDF = [RAW / f"mdf_{a}.csv.gz" for a in (2024, 2025, 2026)]
 
 # Mêmes couleurs que src/dataviz.py
 SERIE = "#2a78d6"
@@ -31,6 +36,33 @@ SOURCE = ("Fait à partir de la base BDIFF, https://bdiff.agriculture.gouv.fr "
 def feux_2a():
     """Feux de la BDIFF Corse-du-Sud (type F, 2006-2025), lus dans la couche bronze."""
     return lire_bdiff(BDIFF_2A)
+
+
+@st.cache_data
+def bulletins():
+    """Bulletins de la Météo des forêts 2024-2026, jour visé = publication + 1 (src/calcul_diagnostic.py)."""
+    return cd.lire_mdf(MDF)
+
+
+@st.cache_data
+def jours(dep):
+    """Un jour par ligne (saisons 2024 et 2025, du 4 juin au 1er octobre) : niveau_j1 et nombre de feux.
+
+    Mêmes règles que src/calcul_diagnostic.py, utilisé par les fiches Q2, Q3 et Q4.
+    """
+    feux, _ = cd.lire_bdiff(RAW / f"bdiff_{dep}_2006_2025.csv", dep)
+    return cd.table_jours(bulletins(), feux, dep)
+
+
+def wilson(k, n, z=1.96):
+    """Intervalle de Wilson à 95 % d'une part k/n, en pourcentage (jours supposés indépendants)."""
+    if n == 0:
+        return float("nan"), float("nan")
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    r = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5)
+    return (c - r) / d * 100, (c + r) / d * 100
 
 
 def fr(x, decimales=1):
@@ -100,7 +132,7 @@ def page_synthese():
     legende_source()
 
 
-def page_a_completer(question, responsable, fiche):
+def entete(question, reponse, responsable):
     st.title(question)
-    st.info(f"Page à écrire par {responsable} dans ce fichier, sur le modèle de "
-            f"dashboard/page_q1.py. Chiffres : {fiche}.")
+    st.markdown(reponse)
+    st.caption(f"Responsable : {responsable}. Page à relire par son responsable.")
