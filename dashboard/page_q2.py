@@ -66,18 +66,24 @@ def afficher():
                 fmt="none", ecolor=TEXTE_2, capsize=4, linewidth=1)
     for i, (n, r) in enumerate(p.iterrows()):
         ax.annotate(f"{fr(parts[n])} %\n{r['avec_feu']} j. sur {r['jours']}", (i, bornes[i][1]),
-                    textcoords="offset points", xytext=(0, 4), ha="center", fontsize=8, color=TEXTE_2)
+                    textcoords="offset points", xytext=(0, 4), ha="center", fontsize=8, color=TEXTE_2,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=1), zorder=4)
+    tous = 100 * p["avec_feu"].sum() / p["jours"].sum()
+    ax.axhline(tous, color=GRIS, linestyle="--", linewidth=1.2, zorder=0)
+    ax.annotate(f"tous niveaux\n{fr(tous)} %", (1.5, tous), textcoords="offset points",
+                xytext=(0, 3), ha="center", va="bottom", fontsize=8, color=TEXTE_2)
     ax.set_ylabel("Jours avec au moins un feu (%)", color=TEXTE_2)
     ax.set_ylim(0, 100)
     st.pyplot(fig)
-    st.caption("Étés 2024 et 2025, Corse-du-Sud, jours du 4 juin au 1er octobre. Trait noir : intervalle "
-               "à 95 %. Le niveau 4 n'a jamais été annoncé.")
+    st.caption("Étés 2024 et 2025, Corse-du-Sud, jours du 4 juin au 1er octobre. En vert profond : "
+               "le niveau de déclenchement. Trait noir : intervalle à 95 %. Pointillé : part de tous "
+               "les jours de la fenêtre. Le niveau 4 n'a jamais été annoncé.")
 
     gauche, droite = st.columns(2)
     with gauche:
         st.subheader("Le nombre de jours déclenchés change beaucoup d'un été à l'autre")
         d = c["decl_saison"]
-        fig, ax = commun.figure(hauteur=4)
+        fig, ax = commun.figure(hauteur=4, largeur=5)
         ax.bar(d.index.astype(str), d.values, color=SERIE, width=0.5)
         for x, v in zip(d.index.astype(str), d.values):
             ax.annotate(f"{v} jours", (x, v), textcoords="offset points", xytext=(0, 4), ha="center",
@@ -89,13 +95,23 @@ def afficher():
     with droite:
         st.subheader("Les jours d'été avec feu deviennent plus rares")
         a = c["part_an"]
-        fig, ax = commun.figure(hauteur=4)
-        ax.plot(a.index, a.values, color=GRIS, marker="o", linewidth=1.5)
+        fig, ax = commun.figure(hauteur=4, largeur=5)
+        ax.plot(a.index, a.values, color=SERIE, marker="o", markersize=4, linewidth=1.5)
+        for debut in range(int(a.index.min()), int(a.index.max()) + 1, 5):
+            bloc = a.loc[debut:debut + 4]
+            ax.hlines(bloc.mean(), debut - 0.3, debut + 4.3, colors=MISE_EN_AVANT,
+                      linestyles="--", linewidth=1.3)
+            ax.annotate(f"{fr(bloc.mean(), 0)} %", (debut + 2, bloc.mean()),
+                        textcoords="offset points", xytext=(0, 5), ha="center",
+                        fontsize=8, color=MISE_EN_AVANT, fontweight="bold",
+                        bbox=dict(facecolor="white", edgecolor="none", pad=1, alpha=0.85))
         ax.set_ylabel("Jours de la fenêtre avec feu (%)", color=TEXTE_2)
         ax.xaxis.set_major_locator(MaxNLocator(integer=True))
         ax.set_ylim(0, 100)
         st.pyplot(fig)
-        st.caption("Part des 120 jours du 4 juin au 1er octobre avec au moins un feu, BDIFF 2006-2025.")
+        st.caption("Part des 120 jours du 4 juin au 1er octobre avec au moins un feu, BDIFF 2006-2025. "
+                   "Pointillés : moyenne de chaque bloc de cinq étés. À règle égale, moins de jours "
+                   "avec feu font monter I1 : la tendance joue contre l'objectif.")
 
     st.subheader("Comment saura-t-on si la nouvelle règle marche ?")
     st.markdown(

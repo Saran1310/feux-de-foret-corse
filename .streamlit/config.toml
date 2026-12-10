@@ -2,4 +2,15 @@
 # (fond blanc) du tableau de bord. Voir le ticket #150.
 [theme]
 base = "light"
-primaryColor = "#2a78d6"
+primaryColor = "#00634B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EAF9F4"
+textColor = "#10231E"
+
+[client]
+# Pas de bouton de mise en ligne : usage local uniquement (licence BDIFF, D-015).
+toolbarMode = "viewer"
+
+[browser]
+# Aucune statistique d'usage envoyée à Streamlit.
+gatherUsageStats = false

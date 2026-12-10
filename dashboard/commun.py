@@ -6,6 +6,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import MaxNLocator  # noqa: E402
 import streamlit as st  # noqa: E402
 
 import pandas as pd  # noqa: E402
@@ -18,13 +19,57 @@ RAW = RACINE / "data/raw"
 BDIFF_2A = RAW / "bdiff_2A_2006_2025.csv"
 MDF = [RAW / f"mdf_{a}.csv.gz" for a in (2024, 2025, 2026)]
 
-# Mêmes couleurs que src/dataviz.py
-SERIE = "#2a78d6"
-MISE_EN_AVANT = "#eb6834"
-GRIS = "#9a9893"
-TEXTE = "#0b0b0b"
-TEXTE_2 = "#52514e"
-GRILLE = "#e4e3df"
+# Palette du tableau de bord, définie une seule fois (verts de HETIC).
+# Vérifiée avec un contrôle de contraste et de daltonisme : les trois couleurs
+# des graphiques restent distinctes pour tous les lecteurs ; le gris de
+# contexte est volontairement discret, avec étiquettes directes à côté.
+MISE_EN_AVANT = "#00382B"   # vert profond : ce qui compte (2025, niveau 3, cible)
+SERIE = "#2E8B6F"           # vert moyen : la série principale
+GRIS = "#AEB4B0"            # gris vert : le contexte (hors liste, repères)
+CLAIR = "#E6EBE8"           # quatrième série, toujours avec un contour GRIS
+TEXTE = "#10231E"
+TEXTE_2 = "#4A5A54"
+GRILLE = "#E2E8E5"
+# Interface (pas les données)
+VERT_HETIC = "#00634B"
+MENTHE = "#2EE7C4"
+FOND_MENTHE = "#EAF9F4"
+
+STYLE = f"""
+<style>
+[data-testid="stSidebar"] {{ background: {MISE_EN_AVANT}; }}
+[data-testid="stSidebar"] * {{ color: #FFFFFF !important; }}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{
+    color: #C9E9DF !important; font-size: 0.78rem; }}
+[data-testid="stSidebar"] h1 {{ border-bottom: 3px solid {MENTHE};
+    padding-bottom: 0.4rem; font-size: 1.35rem; }}
+h1 {{ color: {MISE_EN_AVANT}; font-size: 2.0rem !important;
+    border-left: 6px solid {MENTHE}; padding-left: 0.8rem; }}
+h2, h3 {{ color: {MISE_EN_AVANT}; }}
+[data-testid="stMetric"] {{ background: #FFFFFF; border: 1px solid {GRILLE};
+    border-left: 5px solid {VERT_HETIC}; border-radius: 8px;
+    padding: 0.8rem 1rem; box-shadow: 0 1px 3px rgba(0, 56, 43, 0.08); }}
+[data-testid="stMetricValue"] {{ color: {MISE_EN_AVANT}; }}
+[data-testid="stAlertContainer"], [data-testid="stAlert"] > div {{
+    background-color: {FOND_MENTHE} !important; color: {TEXTE} !important;
+    border-left: 4px solid {VERT_HETIC}; }}
+[data-testid="stAlertContainer"] * {{ color: {TEXTE} !important; }}
+[data-testid="stMetricValue"] * {{ white-space: normal !important;
+    overflow: visible !important; text-overflow: clip !important; }}
+[data-testid="stMetricLabel"] p {{ color: {TEXTE_2}; font-weight: 600;
+    white-space: normal !important; overflow: visible !important; }}
+[data-testid="stMetricLabel"] div {{ overflow: visible !important; }}
+[data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * {{
+    white-space: normal !important; overflow: visible !important;
+    text-overflow: clip !important; max-width: none !important; height: auto !important; }}
+[data-testid="stExpander"] {{ border-color: {GRILLE}; }}
+</style>
+"""
+
+
+def appliquer_style():
+    """Style commun des pages (couleurs HETIC), appelé une fois par app.py."""
+    st.markdown(STYLE, unsafe_allow_html=True)
 
 SOURCE = ("Fait à partir de la base BDIFF, https://bdiff.agriculture.gouv.fr "
           "(droits de reproduction réservés et strictement limités), et des "
@@ -70,8 +115,9 @@ def fr(x, decimales=1):
     return f"{x:,.{decimales}f}".replace(",", " ").replace(".", ",")
 
 
-def figure(hauteur=3.6):
-    fig, ax = plt.subplots(figsize=(9, hauteur), dpi=110)
+def figure(hauteur=3.6, largeur=9):
+    """Figure au style commun. largeur=5 pour un graphique en demi-colonne."""
+    fig, ax = plt.subplots(figsize=(largeur, hauteur), dpi=110)
     for cote in ("top", "right"):
         ax.spines[cote].set_visible(False)
     ax.spines["left"].set_color(GRILLE)
@@ -103,7 +149,7 @@ def page_synthese():
     c1.metric("Feux 2006-2025", fr(len(df), 0), help="BDIFF, type de feu F, Corse-du-Sud")
     c2.metric("Communes touchées", fr(df["Code INSEE"].nunique(), 0), help="sur 124")
     c3.metric(f"Feux en {derniere}", fr(par_an.loc[derniere, "feux"], 0),
-              f"{fr(100 * (par_an.loc[derniere, 'feux'] / moyenne - 1), 0)} % vs moyenne des 10 ans",
+              f"{fr(100 * (par_an.loc[derniere, 'feux'] / moyenne - 1), 0)} % vs {derniere - 10}-{derniere - 1}",
               delta_color="off")
     c4.metric("Surface brûlée 2006-2025", f"{fr(df['ha'].sum(), 0)} ha")
 
@@ -111,6 +157,16 @@ def page_synthese():
     fig, ax = figure()
     couleurs = [MISE_EN_AVANT if a == derniere else SERIE for a in par_an.index]
     ax.bar(par_an.index, par_an["feux"], color=couleurs, width=0.65)
+    ax.hlines(moyenne, derniere - 10 - 0.4, derniere - 1 + 0.4, colors=TEXTE,
+              linestyles="--", linewidth=1.2, zorder=3)
+    boite = dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.9)
+    ax.annotate(f"moyenne\n{fr(moyenne, 0)} feux", (derniere - 0.55, moyenne),
+                ha="left", va="center", fontsize=8, color=TEXTE, bbox=boite, zorder=4)
+    ax.annotate(f"{fr(par_an.loc[derniere, 'feux'], 0)} feux",
+                (derniere, par_an.loc[derniere, "feux"]), textcoords="offset points",
+                xytext=(0, 14), ha="center", fontsize=8, color=MISE_EN_AVANT,
+                fontweight="bold", zorder=4)
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax.set_ylabel("Feux par an", color=TEXTE_2)
     st.pyplot(fig)
     blocs = ete.groupby("Année").size()
