@@ -1,6 +1,6 @@
 # Journal des décisions du cours de KPI
 
-Dernière mise à jour : 2026-12-09 (ticket #158)
+Dernière mise à jour : 2026-12-10 (ticket #164)
 
 Les décisions du cours de KPI (historique retenu, groupe de comparaison, période, indicateur impossible à calculer, objectifs abandonnés ou reportés) sont consignées ici. Les décisions du projet (rôles, sources, pipeline, qualité) restent dans `docs/decisions.md`. Une entrée s'ajoute en bas ; on ne supprime jamais une entrée, on en ajoute une qui la remplace. Les entrées ci-dessous sont proposées par la cheffe de projet et attendent la confirmation d'Ahmed PHILIPPE, de Biolohf TCHATCHOUA et d'Arouna TOURE.
 
@@ -65,6 +65,16 @@ Les décisions du cours de KPI (historique retenu, groupe de comparaison, pério
 - **Raison :** la recommandation ne crée aucune patrouille. Trois saisons, parce que la liste se refait chaque année et que le plan d'attribution demande de cumuler les étés (`kpi/03_attribution.md`, section 9).
 - **Conséquences :** ROI de -66,6 % (prudent), +226,0 % (central) et +3 585,0 % (optimiste) ; l'hypothèse critique est la part d'hectares évitée (bascule à 1,53 % au lieu de 5 %). L'effet attendu est trop petit pour être confirmé par la règle de lecture du plan d'attribution en trois saisons : le ROI reste une hypothèse.
 - **Liens :** ticket #156 ; pull request #157 ; `kpi/05_roi.md` ; `src/roi_q1.py` ; `kpi/glossaire-kpi.md` (« Baseline », « ROI », « Hypothèse critique »)
+
+### D-024 · Termes des sources et des données dans le glossaire du cours
+- **Date :** 2026-12-10
+- **Décidé par :** proposée par Saran DIABAGATE (cheffe de projet) ; accord d'Ahmed PHILIPPE, de Biolohf TCHATCHOUA et d'Arouna TOURE donné dans le groupe le 2026-12-10.
+- **Contexte :** la consigne demande que tout ce qui est évalué soit dans `kpi/` et qu'on ne se répète pas. Les termes des sources et des données sont définis dans `docs/glossaire.md`. Les fiches de `kpi/` les utilisent souvent (BDIFF, SDIS 2A, Météo des forêts, dispositif renforcé).
+- **Options envisagées :** (A) ne rien changer ; (B) ajouter dans `kpi/glossaire-kpi.md` un tableau qui renvoie vers chaque fiche de `docs/glossaire.md` ; (C) recopier les définitions dans `kpi/`.
+- **Décision :** option B.
+- **Raison :** chaque définition reste écrite à un seul endroit, comme la consigne le demande, et le glossaire du cours se lit en entier depuis `kpi/`. Recopier aurait donné deux versions à tenir à jour.
+- **Conséquences :** si une définition change, on ne modifie que `docs/glossaire.md`. Si une fiche de `kpi/` utilise un nouveau terme, on ajoute une ligne au tableau.
+- **Liens :** ticket #164 ; `docs/glossaire.md` ; `kpi/glossaire-kpi.md` (section « Termes des sources et des données »)
 
 ## Objectifs abandonnés ou reportés
 

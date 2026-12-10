@@ -1,8 +1,8 @@
 # Glossaire du cours de KPI
 
-Dernière mise à jour : 2026-12-09 (ticket #158)
+Dernière mise à jour : 2026-12-10 (ticket #164)
 
-Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les termes des sources et des données (BDIFF, Météo des forêts, feu de forêt, saison feux, etc.) sont dans `docs/glossaire.md` et ne sont pas recopiés ici. Quand deux sources diffèrent sur la définition d'un concept, la fiche le note dans « Divergences » et la rubrique « Règle retenue » tranche. Les termes de la séance 4 (baseline, classement par impact et coût, coût évité, délai de retour, hypothèse critique, plafond du bénéfice, ROI, statut d'un chiffre) ont été ajoutés le 2026-12-09 (ticket #158).
+Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les termes des sources et des données (BDIFF, Météo des forêts, feu de forêt, saison feux, etc.) sont dans `docs/glossaire.md` et ne sont pas recopiés ici : la section « Termes des sources et des données », en bas de ce fichier, renvoie vers chacun. Quand deux sources diffèrent sur la définition d'un concept, la fiche le note dans « Divergences » et la rubrique « Règle retenue » tranche. Les termes de la séance 4 (baseline, classement par impact et coût, coût évité, délai de retour, hypothèse critique, plafond du bénéfice, ROI, statut d'un chiffre) ont été ajoutés le 2026-12-09 (ticket #158).
 
 ## Attribution
 
@@ -195,3 +195,21 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 - **Statut :** défini
 - **Origine de la définition :** Consigne du dossier KPI (partie G).
 - **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
+
+## Termes des sources et des données
+
+Ces termes sont définis une seule fois, dans `docs/glossaire.md` (D-024). Le tableau indique où lire chacun.
+
+| Terme | Définition complète |
+|---|---|
+| BDIFF | [docs/glossaire.md, BDIFF](../docs/glossaire.md#bdiff) |
+| Météo des forêts | [docs/glossaire.md, Météo des forêts](../docs/glossaire.md#météo-des-forêts) |
+| SDIS 2A | [docs/glossaire.md, SDIS 2A](../docs/glossaire.md#sdis-2a) |
+| Dispositif renforcé | [docs/glossaire.md, Dispositif renforcé](../docs/glossaire.md#dispositif-renforcé) |
+| Patrouilles renforcées | [docs/glossaire.md, Patrouilles renforcées](../docs/glossaire.md#patrouilles-renforcées) |
+| Danger élevé | [docs/glossaire.md, Danger élevé](../docs/glossaire.md#danger-élevé) |
+| Feu de forêt | [docs/glossaire.md, Feu de forêt](../docs/glossaire.md#feu-de-forêt) |
+| Départ de feu | [docs/glossaire.md, Départ de feu](../docs/glossaire.md#départ-de-feu) |
+| Alertes simultanées | [docs/glossaire.md, Alertes simultanées](../docs/glossaire.md#alertes-simultanées) |
+| Fausse alerte / feu manqué | [docs/glossaire.md, Fausse alerte / feu manqué](../docs/glossaire.md#fausse-alerte--feu-manqué) |
+| Saison feux | [docs/glossaire.md, Saison feux](../docs/glossaire.md#saison-feux) |
