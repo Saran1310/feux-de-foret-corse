@@ -1,0 +1,228 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "qs",
+  "position": {
+    "x": 20,
+    "y": 355,
+    "z": 7,
+    "height": 240,
+    "width": 1240,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Les quatre questions, une décision chacune",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Q1 · Où concentrer patrouilles et guet ?",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "KPI : part des feux de l'été dans 20 communes prioritaires (53,2 %)   ·   Garde-fou : part des hectares (30,2 %)   ·   Responsable : Ahmed Philippe",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Q2 · Déclencher le renfort au niveau 3 : les bons jours ?",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "KPI : jours déclenchés sans feu (41,2 %)   ·   Garde-fou : feux hors des jours déclenchés (90,6 %)   ·   Responsable : Arouna Touré",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Q3 · Quel seuil pour couvrir les feux de l'été ?",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "KPI : feux couverts au niveau 2 (89,9 %)   ·   Garde-fou : jours déclenchés par été (91,5)   ·   Responsable : Biolohf Tchatchoua",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Q4 · Sur quelles données fixer le seuil du 2A ?",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "KPI : écart avec les autres départements (+14,6 et +17,6 points)   ·   Garde-fou : nombre de jours par niveau   ·   Responsable : Saran Diabagate",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5E5DA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

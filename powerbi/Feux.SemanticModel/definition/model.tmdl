@@ -1,0 +1,23 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+
+annotation PBI_QueryOrder = ["fait_feu", "danger_jour", "dim_date", "dim_commune", "dim_departement", "q1_serie", "annee", "carte_dep", "q4_jours", "seuil", "controles"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fait_feu
+ref table danger_jour
+ref table dim_date
+ref table dim_commune
+ref table dim_departement
+ref table q1_serie
+ref table annee
+ref table carte_dep
+ref table q4_jours
+ref table seuil
+ref table controles
+
+ref cultureInfo fr-FR
+

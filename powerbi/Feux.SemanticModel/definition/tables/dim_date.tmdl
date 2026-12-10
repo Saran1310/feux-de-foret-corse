@@ -1,0 +1,65 @@
+table dim_date
+	lineageTag: 0c6184a4-bfa0-4b0c-9419-dcc029eaf8ba
+
+	column id_date
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b5e38eaf-a1d5-45af-8b9c-e85169cb073e
+		summarizeBy: none
+		sourceColumn: id_date
+
+	column date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3874f158-f36f-4bca-80d3-7424c74f7114
+		summarizeBy: none
+		sourceColumn: date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a66bc76-ed29-40b6-8952-ab9582266d5c
+		summarizeBy: none
+		sourceColumn: annee
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: fc5223ae-abc6-4242-bcf4-4ba2ba36c776
+		summarizeBy: none
+		sourceColumn: mois
+
+	column nom_mois
+		dataType: string
+		lineageTag: f19b468d-eec6-4425-97c3-523685fae42b
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+	column jour_semaine
+		dataType: string
+		lineageTag: 44ae26a2-1545-4f82-8ff3-65432fb4c909
+		summarizeBy: none
+		sourceColumn: jour_semaine
+
+	column ete_juin_septembre
+		dataType: boolean
+		lineageTag: 77f0997d-aaf4-426f-8d1a-17157e12de4c
+		summarizeBy: none
+		sourceColumn: ete_juin_septembre
+
+	column bloc_5_ans
+		dataType: string
+		lineageTag: 59a54d2d-94f7-4279-9996-9674040746c3
+		summarizeBy: none
+		sourceColumn: bloc_5_ans
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\dim_date.parquet"))
+				in
+				    Source
+

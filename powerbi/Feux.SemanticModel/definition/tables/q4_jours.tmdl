@@ -1,0 +1,103 @@
+table q4_jours
+	lineageTag: 2d172bd4-0a55-452c-bd52-fc7a473acdf1
+
+	measure 'Q4 Jours' = COUNTROWS(q4_jours)
+		formatString: #,0
+		lineageTag: 35ac54a4-5f03-424c-b582-1deca1156b47
+
+	measure 'Q4 Jours avec feu' = CALCULATE([Q4 Jours], q4_jours[nb_feux] > 0)
+		formatString: #,0
+		lineageTag: 75d7e0d0-2b1c-41ba-b192-492585ec90bf
+
+	measure 'Q4 Part des jours avec feu' = IF([Q4 Jours] >= 30, DIVIDE([Q4 Jours avec feu], [Q4 Jours]))
+		formatString: 0.0 %
+		lineageTag: a14c0f02-00b9-4c5a-9e9e-436c5fba2e9d
+
+	measure 'Q4 Part niveaux 1 et 2' = IF(MAX(q4_jours[niveau_j1]) <= 2, [Q4 Part des jours avec feu])
+		formatString: 0.0 %
+		lineageTag: 0ae3ffbe-34d6-4a85-98e1-6d196dc2f709
+
+	measure 'Q4 Écart 2A - autres (points)' = VAR a = CALCULATE([Q4 Part des jours avec feu], q4_jours[groupe] = "1 - Corse-du-Sud (2A)") VAR r = CALCULATE([Q4 Part des jours avec feu], q4_jours[groupe] = "3 - Autres départements") RETURN IF(ISBLANK(a) || ISBLANK(r), BLANK(), 100 * (a - r))
+		formatString: +0.0;-0.0;0.0
+		lineageTag: ebf2c67c-7a09-4d0d-b83f-c7f40f79a812
+
+	measure 'Q4 I1 écart au niveau 1' = CALCULATE([Q4 Écart 2A - autres (points)], q4_jours[niveau_j1] = 1)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 264d71fb-d1b9-4961-94fd-f43aa2946eb0
+
+	measure 'Q4 I1 écart au niveau 2' = CALCULATE([Q4 Écart 2A - autres (points)], q4_jours[niveau_j1] = 2)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 0dbbe00d-b10e-48db-a418-07dfd4d58bdf
+
+	measure 'Q4 Lecture niveau 1' = IF(ISBLANK([Q4 Jours]), BLANK(), IF([Q4 Jours 2A au niveau 1] >= 30, "Lu", "Non lu (< 30 j)"))
+		lineageTag: 401e98a8-b043-4b44-b893-8fd79242d6ec
+
+	measure 'Q4 Lecture niveau 2' = IF(ISBLANK([Q4 Jours]), BLANK(), IF([Q4 Jours 2A au niveau 2] >= 30, "Lu", "Non lu (< 30 j)"))
+		lineageTag: 6ac8ba4a-0272-4505-a307-e390776b5420
+
+	measure 'Q4 Lecture' = IF(ISBLANK([Q4 Jours]), BLANK(), IF([Q4 Jours] < 30, "Non lu (< 30 j)", "Lu"))
+		lineageTag: 21e39552-ba6d-4f5c-9bfc-9cdb06c847a6
+
+	measure 'Q4 Jours 2A au niveau 1' = CALCULATE([Q4 Jours], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 1)
+		formatString: #,0
+		lineageTag: 781aef3f-4191-4797-902c-2bb1e2ff819d
+
+	measure 'Q4 Part du 2A au niveau 2' = CALCULATE([Q4 Part des jours avec feu], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 2)
+		formatString: 0.0 %
+		lineageTag: 2ab65d62-f6b5-4824-be7b-db08d6071aa9
+
+	measure 'Q4 Jours 2A au niveau 2' = CALCULATE([Q4 Jours], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 2)
+		formatString: #,0
+		lineageTag: daae4463-5f4e-4ff9-84fc-387192340711
+
+	measure 'Q4 Bruit au niveau 2 (points)' = ABS(CALCULATE([Q4 I1 écart au niveau 2], q4_jours[annee] = 2025) - CALCULATE([Q4 I1 écart au niveau 2], q4_jours[annee] = 2024))
+		formatString: 0.0
+		lineageTag: 8fa175be-6f1f-4d32-91c8-7f2a8cf9954e
+
+	column departement
+		dataType: string
+		lineageTag: c344bee4-e77f-4631-ac0b-567b3a41f508
+		summarizeBy: none
+		sourceColumn: departement
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 2502236a-fedd-4577-a3fb-387f4b0bf777
+		summarizeBy: none
+		sourceColumn: annee
+
+	column niveau_j1
+		dataType: int64
+		formatString: 0
+		lineageTag: 801dd9fe-7d7b-4f41-846d-d67c037fee76
+		summarizeBy: none
+		sourceColumn: niveau_j1
+
+	column libelle_niveau
+		dataType: string
+		lineageTag: f0c74129-3cd1-4188-9a63-473fdde8729d
+		summarizeBy: none
+		sourceColumn: libelle_niveau
+
+	column groupe
+		dataType: string
+		lineageTag: ebdbae22-4e07-4b6d-b3f3-6307441197a9
+		summarizeBy: none
+		sourceColumn: groupe
+
+	column nb_feux
+		dataType: int64
+		formatString: 0
+		lineageTag: c539b88c-919b-4897-b4d9-3825cc1cdc05
+		summarizeBy: none
+		sourceColumn: nb_feux
+
+	partition q4_jours = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\q4_jours.parquet"))
+				in
+				    Source
+

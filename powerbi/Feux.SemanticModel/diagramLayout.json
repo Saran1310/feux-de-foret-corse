@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 911.2207284098954,
+            "y": 736.6004600326977
+          },
+          "nodeIndex": "annee",
+          "nodeLineageTag": "4f80db57-7600-44a4-a484-6bc852f1444b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1476.6803940319967,
+            "y": 1178.4861967890972
+          },
+          "nodeIndex": "carte_dep",
+          "nodeLineageTag": "5b944405-58cd-42d9-b953-167050dc1ae4",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1710.6803940319967,
+            "y": 578.24309839454861
+          },
+          "nodeIndex": "controles",
+          "nodeLineageTag": "ac6b8caa-8a31-46e3-9f6f-740428ddb73e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.00280220810725,
+            "y": 650.38527736672847
+          },
+          "nodeIndex": "danger_jour",
+          "nodeLineageTag": "339f9d53-72ce-4e30-a706-4f3782344549",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 209.32631281155489,
+            "y": -50
+          },
+          "nodeIndex": "dim_commune",
+          "nodeLineageTag": "9832a84b-d386-4009-959d-75e81eef526a",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.08056914562258,
+            "y": 510.25266432946012
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "0c6184a4-bfa0-4b0c-9419-dcc029eaf8ba",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 520.12469366719938
+          },
+          "nodeIndex": "dim_departement",
+          "nodeLineageTag": "e77fa877-a5e0-4152-b562-cf070c2207e8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.02677928857963,
+            "y": 227.36118763904597
+          },
+          "nodeIndex": "fait_feu",
+          "nodeLineageTag": "bf55eda5-02de-44c2-88ae-31d52f41c23e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1198.2656669020946,
+            "y": 465.32700628224609
+          },
+          "nodeIndex": "q1_serie",
+          "nodeLineageTag": "c0283869-0035-405e-b1ec-63e7f80d7885",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1197.9663469231759,
+            "y": 825.31748250446776
+          },
+          "nodeIndex": "q4_jours",
+          "nodeLineageTag": "2d172bd4-0a55-452c-bd52-fc7a473acdf1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1994.6803940319967,
+            "y": 650.24309839454861
+          },
+          "nodeIndex": "seuil",
+          "nodeLineageTag": "4356df84-5f16-464d-abf1-7859a8e95a30",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

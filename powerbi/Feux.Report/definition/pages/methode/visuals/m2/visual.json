@@ -1,0 +1,248 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "m2",
+  "position": {
+    "x": 645,
+    "y": 105,
+    "z": 3,
+    "height": 305,
+    "width": 615,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Q2 · Déclencher au niveau 3 (Arouna Touré)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Méthode et limites",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B6B3F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Niveaux officiels de la Météo des forêts : 1 faible (vert), 2 modéré (jaune), 3 élevé (orange), 4 très élevé (rouge).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Fenêtre : 4 juin - 1er octobre, étés 2024 et 2025 ; niveau prévu la veille. Aucun niveau avant 2024.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Seuil plancher : I1 n'est pas lu sous 10 jours de déclenchement (2024 : 3 jours).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• À revoir : la cible de 33 % vient de la Haute-Corse (9 jours), sous ce plancher.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• 65 feux du 2A en 2024-2025 (32 %) partent hors de la fenêtre et n'ont pas de niveau.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Indicateurs écartés",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B6B3F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Part des feux les jours de niveau 1 : elle ne dépend pas du seuil.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Part des jours avec feu au niveau 3 : complément de I1.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Règle à deux jours (niveau_j2) : un seul jour en deux étés.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5E5DA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

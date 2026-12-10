@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "m3",
+  "position": {
+    "x": 20,
+    "y": 425,
+    "z": 4,
+    "height": 305,
+    "width": 615,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Q3 · Seuil et couverture (Biolohf Tchatchoua)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Méthode et limites",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B6B3F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Référence 89,9 % (125 feux sur 139) : 81,6 % en 2024, 100 % en 2025.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Bruit et seuil d'alerte non estimables (deux saisons) : pas de conclusion sous 10 points d'écart.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Compter une seule fois les alertes simultanées (règle R1) : 89,1 % au lieu de 89,9 %.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• La Haute-Corse sert de groupe de comparaison.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Indicateurs écartés",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B6B3F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Nombre de feux couverts : il suit la sévérité de l'été.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Part des jours au niveau 3 ou plus : dépend du climat, pas du SDIS.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5E5DA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

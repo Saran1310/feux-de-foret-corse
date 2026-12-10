@@ -1,0 +1,878 @@
+cultureInfo fr-FR
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "annee.annee": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "annee",
+			          "ConceptualProperty": "annee"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Année": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.hectares_de_lannée": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "Hectares de l'année"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hectares brûlés": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.feux_dété_par_an_moyenne": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "Feux d'été par an (moyenne)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Moyenne": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.feux_dété_par_an_de_la_période": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "Feux d'été par an de la période"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Feux d'été par an (moyenne de la période)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.étiquette_feux_dété_de_la_période": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "Étiquette feux d'été de la période"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fait_feu.étés_avec_feu__8_ou_plus": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "Étés avec feu : 8 ou plus"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "8 étés ou plus sur 10": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.étés_avec_feu__moins_de_8": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "Étés avec feu : moins de 8"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Moins de 8 étés": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.étés_avec_feu_20162025": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "Étés avec feu (2016-2025)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Étés avec feu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.cause": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "cause"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cause": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.classe_surface": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "classe_surface"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Taille": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.date_alerte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "date_alerte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Date d'alerte": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fait_feu.surface_parcourue_ha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fait_feu",
+			          "ConceptualProperty": "surface_parcourue_ha"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Surface (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.bloc_5_ans": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_date",
+			          "ConceptualProperty": "bloc_5_ans"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bloc de 5 ans": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.nom_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_date",
+			          "ConceptualProperty": "nom_mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mois": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_departement.nom_departement": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_departement",
+			          "ConceptualProperty": "nom_departement"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Département": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_commune.nom_commune": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_commune",
+			          "ConceptualProperty": "nom_commune"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Commune": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q1_serie.annee": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q1_serie",
+			          "ConceptualProperty": "annee"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Année": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q1_serie.q1_i1_par_été": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q1_serie",
+			          "ConceptualProperty": "Q1 I1 par été"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "I1 de l'été": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q1_serie.q1_cible": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q1_serie",
+			          "ConceptualProperty": "Q1 Cible"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cible 60,0 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q1_serie.q1_référence": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q1_serie",
+			          "ConceptualProperty": "Q1 Référence"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Référence 53,2 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q1_serie.q1_feux_dans_la_liste_par_été": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q1_serie",
+			          "ConceptualProperty": "Q1 Feux dans la liste par été"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Feux dans la liste": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q1_serie.q1_feux_hors_liste_par_été": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q1_serie",
+			          "ConceptualProperty": "Q1 Feux hors liste par été"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Feux hors liste": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "danger_jour.libelle_niveau": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "danger_jour",
+			          "ConceptualProperty": "libelle_niveau"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Niveau prévu la veille": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "danger_jour.q2_part_des_jours_avec_feu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "danger_jour",
+			          "ConceptualProperty": "Q2 Part des jours avec feu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Jours avec feu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "danger_jour.q2_étiquette": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "danger_jour",
+			          "ConceptualProperty": "Q2 Étiquette"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "danger_jour.q2_i1_jours_déclenchés_sans_feu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "danger_jour",
+			          "ConceptualProperty": "Q2 I1 jours déclenchés sans feu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "I1 jours sans feu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "danger_jour.q2_jours_de_déclenchement_niveau_3": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "danger_jour",
+			          "ConceptualProperty": "Q2 Jours de déclenchement (niveau 3)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Jours déclenchés": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "danger_jour.simulation_2a_feux_couverts": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "danger_jour",
+			          "ConceptualProperty": "Simulation 2A feux couverts"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Feux de l'été couverts": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "danger_jour.simulation_2a_part_des_jours_déclenchés": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "danger_jour",
+			          "ConceptualProperty": "Simulation 2A part des jours déclenchés"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Jours de l'été où le renfort est déclenché": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "danger_jour.q3_i1_feux_couverts_niveau_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "danger_jour",
+			          "ConceptualProperty": "Q3 I1 feux couverts (niveau 2)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "I1 feux couverts": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "carte_dep.carte_de_france": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "carte_dep",
+			          "ConceptualProperty": "Carte de France"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "q4_jours.libelle_niveau": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q4_jours",
+			          "ConceptualProperty": "libelle_niveau"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Niveau prévu la veille": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q4_jours.q4_part_niveaux_1_et_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q4_jours",
+			          "ConceptualProperty": "Q4 Part niveaux 1 et 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Part des jours avec feu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q4_jours.groupe": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q4_jours",
+			          "ConceptualProperty": "groupe"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Groupe": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q4_jours.q4_i1_écart_au_niveau_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q4_jours",
+			          "ConceptualProperty": "Q4 I1 écart au niveau 1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Écart niveau 1 (points)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q4_jours.q4_i1_écart_au_niveau_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q4_jours",
+			          "ConceptualProperty": "Q4 I1 écart au niveau 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Écart niveau 2 (points)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "q4_jours.q4_jours_2a_au_niveau_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "q4_jours",
+			          "ConceptualProperty": "Q4 Jours 2A au niveau 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Jours 2A niveau 2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controles.ordre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "controles",
+			          "ConceptualProperty": "ordre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "N°": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controles.dimension": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "controles",
+			          "ConceptualProperty": "dimension"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dimension": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controles.regle": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "controles",
+			          "ConceptualProperty": "regle"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Règle": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controles.resultat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "controles",
+			          "ConceptualProperty": "resultat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Résultat": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controles.statut": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "controles",
+			          "ConceptualProperty": "statut"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Statut": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "controles.decision": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "controles",
+			          "ConceptualProperty": "decision"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Décision": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

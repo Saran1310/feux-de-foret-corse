@@ -1,0 +1,23 @@
+table dim_departement
+	lineageTag: e77fa877-a5e0-4152-b562-cf070c2207e8
+
+	column departement
+		dataType: string
+		lineageTag: edbd514e-9792-422b-b353-55d4831d1ac4
+		summarizeBy: none
+		sourceColumn: departement
+
+	column nom_departement
+		dataType: string
+		lineageTag: af9a8b12-e400-4d85-a22b-634b798dab00
+		summarizeBy: none
+		sourceColumn: nom_departement
+
+	partition dim_departement = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\dim_departement.parquet"))
+				in
+				    Source
+

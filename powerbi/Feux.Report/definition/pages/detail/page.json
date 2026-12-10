@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "detail",
+  "displayName": "Communes et causes",
+  "displayOption": "FitToPage",
+  "height": 745,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "barCom",
+      "target": "donCause",
+      "type": "NoFilter"
+    },
+    {
+      "source": "donCause",
+      "target": "barCom",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+table carte_dep
+	lineageTag: 5b944405-58cd-42d9-b953-167050dc1ae4
+
+	measure 'Part des jours avec feu au niveau 2' = CALCULATE([Q4 Part des jours avec feu], q4_jours[niveau_j1] = 2)
+		formatString: 0.0 %
+		lineageTag: cb683bc2-d1a5-4155-99b7-62bbd952722f
+
+	measure 'Carte de France' = VAR traces = CONCATENATEX(carte_dep, VAR p = [Part des jours avec feu au niveau 2] VAR c = IF(ISBLANK(p), "%23D9DED9", SWITCH(TRUE(), p < 0.1, "%23E5F2E0", p < 0.2, "%23B5DCA0", p < 0.3, "%2378BE6E", p < 0.4, "%23339A52", "%230B5E35")) RETURN "<path d='" & carte_dep[trace] & "' fill='" & c & "' stroke='white' stroke-width='0.6'/>", "") VAR corse = "<path d='" & LOOKUPVALUE(carte_dep[trace], carte_dep[departement], "2A") & "' fill='none' stroke='%23F59A3A' stroke-width='2.5'/>" RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'>" & traces & corse & "<rect x='8' y='340' width='22' height='20' fill='%23E5F2E0' stroke='%23666' stroke-width='0.5'/><text x='38' y='356' font-family='Segoe UI' font-size='19' fill='%231E2A23'>moins de 10 %25</text><rect x='8' y='370' width='22' height='20' fill='%23B5DCA0' stroke='%23666' stroke-width='0.5'/><text x='38' y='386' font-family='Segoe UI' font-size='19' fill='%231E2A23'>10 à 20 %25</text><rect x='8' y='400' width='22' height='20' fill='%2378BE6E' stroke='%23666' stroke-width='0.5'/><text x='38' y='416' font-family='Segoe UI' font-size='19' fill='%231E2A23'>20 à 30 %25</text><rect x='8' y='430' width='22' height='20' fill='%23339A52' stroke='%23666' stroke-width='0.5'/><text x='38' y='446' font-family='Segoe UI' font-size='19' fill='%231E2A23'>30 à 40 %25</text><rect x='8' y='460' width='22' height='20' fill='%230B5E35' stroke='%23666' stroke-width='0.5'/><text x='38' y='476' font-family='Segoe UI' font-size='19' fill='%231E2A23'>40 %25 et plus</text><rect x='8' y='490' width='22' height='20' fill='%23D9DED9' stroke='%23666' stroke-width='0.5'/><text x='38' y='506' font-family='Segoe UI' font-size='19' fill='%231E2A23'>non lu (moins de 30 jours)</text><rect x='8' y='520' width='22' height='20' fill='none' stroke='%23F59A3A' stroke-width='3'/><text x='38' y='536' font-family='Segoe UI' font-size='19' fill='%231E2A23'>Corse-du-Sud</text></svg>"
+		lineageTag: 0b8354b4-0278-47de-a393-1d72868c0d72
+		dataCategory: ImageUrl
+
+	column departement
+		dataType: string
+		lineageTag: 740a7b98-fb7b-4e8a-ad42-5af6e8696c48
+		summarizeBy: none
+		sourceColumn: departement
+
+	column nom
+		dataType: string
+		lineageTag: 158204eb-4361-4453-bacc-03609b97c1f1
+		summarizeBy: none
+		sourceColumn: nom
+
+	column trace
+		dataType: string
+		lineageTag: c4a26f38-e488-4320-a129-3c1890450069
+		summarizeBy: none
+		sourceColumn: trace
+
+	partition carte_dep = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\carte_dep.parquet"))
+				in
+				    Source
+
