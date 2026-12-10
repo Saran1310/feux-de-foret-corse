@@ -50,9 +50,11 @@
 | Référence | **89,9 %** (125 feux sur 139, étés 2024 et 2025). Par été : 81,6 % (62 sur 76) en 2024 et 100 % (63 sur 63) en 2025. |
 | Historique retenu | 2024 et 2025, les deux seules saisons où l'indice et les feux se croisent, soit 120 jours par saison (du 4 juin au 1er octobre). Les feux de 2026 sont exclus (D-009). Il n'y a pas d'historique plus long : l'indice n'existe pas avant 2024. |
 | Bruit estimé | **Non estimable** par les variations d'une année à l'autre : deux saisons ne donnent qu'une variation (de 81,6 % à 100 %). On donne à la place la précision liée au petit nombre de feux (intervalle de Wilson à 95 %, feux supposés indépendants, calculé dans la section « I1 : intervalle de Wilson » de docs/qualite/calculs-s3-q3.md) : de 83,8 % à 93,9 % sur les deux étés, de 71,4 % à 88,7 % sur l'été 2024 seul. |
+| Tendance | Non vérifiable avec deux saisons : I1 passe de 81,6 % en 2024 à 100 % en 2025, mais deux valeurs ne distinguent pas une tendance d'une variation due au hasard. Seul le nombre de feux montre une tendance, à la baisse (moyennes par blocs de cinq ans : 195,6, 135,0, 100,2 puis 66,2), ce qui rend I1 plus bruité. À revérifier quand une saison s'ajoute. |
 | Seuil d'alerte | **Non estimable** : il faudrait plusieurs variations d'une année à l'autre. Règle de lecture provisoire, à valider avec le groupe : pas de conclusion sous 10 points d'écart sur un été de 60 à 80 feux. |
 | L'écart visé dépasse-t-il le bruit ? | La cible [80 %] est un plancher déjà atteint (89,9 %) : il n'y a pas d'écart à gagner. L'été 2024 (81,6 %) n'est qu'à 1,6 point du plancher, bien dans le bruit : une valeur sous 80 % une année ne prouverait pas que le seuil est mauvais. |
 | Contexte : nombre de feux du 2A par été | De 237 feux (2006) à 63 (2025). Moyennes par blocs de cinq ans : 195,6, 135,0, 100,2 puis 66,2 : tendance à la baisse. Variation absolue d'un été à l'autre depuis 2011 : médiane 27,7 %, moyenne 30,2 %, plus forte variation +68,9 % (2024). Seuil d'alerte du nombre de feux : une variation de plus de 69 % d'un été à l'autre, à relier à une explication (météo, changement de saisie). Moins de feux rend I1 plus bruité. |
+| Couche lue | Couche bronze : le script lit les fichiers de `data/raw` (Météo des forêts 2024 à 2026, BDIFF 2A et 2B), pas l'entrepôt. La référence de 89,9 % est produite par `src/calcul_s3_q3.py` au commit `9619e4c`. |
 | Calcul | `python src/calcul_s3_q3.py --mdf data/raw/mdf_2024.csv.gz data/raw/mdf_2025.csv.gz data/raw/mdf_2026.csv.gz --bdiff-2a data/raw/bdiff_2A_2006_2025.csv --bdiff-2b data/raw/bdiff_2B_2006_2025.csv --sortie docs/qualite/calculs-s3-q3.md` (résultats dans `docs/qualite/calculs-s3-q3.md`). |
 
 ### Effets pervers et garde-fous (K4)
@@ -85,7 +87,9 @@
 | Référence | **91,5 jours** par été au niveau 2 ou plus (71 en 2024, 112 en 2025). En 2026, sur la même fenêtre du 4 juin au 1er octobre : 120 jours sur 120 (18 au niveau 3 ou plus), indice seul. Les 128 jours cités plus haut comptent toute la saison 2026 de la Météo des forêts, pas la fenêtre commune. |
 | Historique retenu | 2024, 2025 et 2026 (indice seul, sans les feux de 2026). |
 | Bruit estimé | **Non estimable de façon fiable** : trois étés, donc deux variations (+58 % de 2024 à 2025, +7 % de 2025 à 2026). Elles viennent du climat de l'été, pas du seuil. |
+| Tendance | Trois étés (71, 112 puis 120 jours, 2026 en indice seul) : le nombre de jours monte, mais trois points ne séparent pas une tendance du climat de l'été. À revérifier quand une saison s'ajoute. |
 | Seuil d'alerte | **Non estimable**, faute d'historique. Le plafond [92] jours est dépassé deux étés sur trois (2025 et 2026) : tant qu'il n'est pas relié à un budget, ce dépassement ne dit rien sur le seuil. |
+| Couche lue | La même que pour I1 : couche bronze, `src/calcul_s3_q3.py` au commit `9619e4c`. |
 | Calcul | La même commande que pour I1 (`docs/qualite/calculs-s3-q3.md`). |
 
 ### Pre-mortem
