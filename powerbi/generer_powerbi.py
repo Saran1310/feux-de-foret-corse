@@ -910,7 +910,7 @@ p_q4 = [
     filtre_annees("y5", 995),
     *cartes("k5", 70, [("Écart niveau 1 (pts)", Q4, "Q4 I1 écart au niveau 1"),
                        ("Écart niveau 2 (pts)", Q4, "Q4 I1 écart au niveau 2"),
-                       ("Jours avec feu du 2A (niv. 2)", Q4, "Q4 Part du 2A au niveau 2"),
+                       ("Part des jours avec feu du 2A (niv. 2)", Q4, "Q4 Part du 2A au niveau 2"),
                        ("Jours du 2A (niv. 2)", Q4, "Q4 Jours 2A au niveau 2")]),
     visual("carte", "tableEx", 20, 195, 520, 480,
            "Part des jours avec feu au niveau 2, par département",

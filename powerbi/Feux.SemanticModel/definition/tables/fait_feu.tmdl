@@ -1,141 +1,141 @@
 table fait_feu
-	lineageTag: 9f960805-cb64-4f48-a7fd-60c1e2a1e1bd
+	lineageTag: bf55eda5-02de-44c2-88ae-31d52f41c23e
 
 	measure 'Nombre de feux' = COUNTROWS(fait_feu)
 		formatString: #,0
-		lineageTag: 9ed6fe3e-4844-48e3-8fd2-ccf960e06107
+		lineageTag: 91957cd8-e62f-4863-954a-c290c0b2a1f7
 
 	measure 'Surface brûlée (ha)' = SUM(fait_feu[surface_parcourue_ha])
 		formatString: #,0
-		lineageTag: fccd77d9-155a-4e6f-8dd6-0f142fe6a73a
+		lineageTag: ca74d49d-7e90-42de-b82c-0524d41d71fc
 
 	measure 'Surface moyenne par feu (ha)' = DIVIDE([Surface brûlée (ha)], [Nombre de feux])
 		formatString: #,0.00
-		lineageTag: ba5520c3-f48d-4490-93e6-98efa5845952
+		lineageTag: 44151f7e-9fb0-4189-a3c9-74f885bd8ce6
 
 	measure 'Feux par an' = DIVIDE([Nombre de feux], CALCULATE(DISTINCTCOUNT(dim_date[annee]), fait_feu))
 		formatString: #,0
-		lineageTag: 7ddb7271-44a3-4d58-81b6-0ae1bec70a89
+		lineageTag: e484a0f3-d32f-4bbe-b72f-5880083a5f6f
 
 	measure 'Feux d''été 2A' = CALCULATE([Nombre de feux], dim_date[ete_juin_septembre] = TRUE(), fait_feu[departement] = "2A")
 		formatString: #,0
-		lineageTag: 46494cee-c222-408d-ac9a-6574b2e02aee
+		lineageTag: 2d48ccc3-a141-4cb4-a72f-d99d9d5916be
 
 	measure 'Q1 Feux de l''été (2024-2025)' = CALCULATE([Nombre de feux], REMOVEFILTERS(annee), dim_date[ete_juin_septembre] = TRUE(), dim_date[annee] IN {2024, 2025}, fait_feu[departement] = "2A")
 		formatString: #,0
-		lineageTag: 800bbaca-e99c-44d6-beec-041cf65a2647
+		lineageTag: dd359fd0-107e-4f81-a082-ebf99a225350
 
 	measure 'Q1 Feux dans la liste' = CALCULATE([Q1 Feux de l'été (2024-2025)], dim_commune[liste_reference] = TRUE())
 		formatString: #,0
-		lineageTag: 8ff3c5c9-1a02-4bfe-bb35-140c194ac96b
+		lineageTag: e191bbb5-3304-413a-a9cf-586431ec9e9c
 
 	measure 'Q1 I1 part des feux dans la liste' = DIVIDE([Q1 Feux dans la liste], [Q1 Feux de l'été (2024-2025)])
 		formatString: 0.0 %
-		lineageTag: 75a2271d-6d68-4406-895e-1234ad4e9e57
+		lineageTag: c0df007f-9a8c-4dfb-84e3-d6e771f94567
 
 	measure 'Q1 I2 part des hectares dans la liste' = DIVIDE(CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(annee), dim_date[ete_juin_septembre] = TRUE(), dim_date[annee] IN {2024, 2025}, fait_feu[departement] = "2A", dim_commune[liste_reference] = TRUE()), CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(annee), dim_date[ete_juin_septembre] = TRUE(), dim_date[annee] IN {2024, 2025}, fait_feu[departement] = "2A"))
 		formatString: 0.0 %
-		lineageTag: bcb1adbf-3f14-4514-864e-3ee26b1305e6
+		lineageTag: e8d1a8f2-ca6f-4654-9740-6117c7a254a9
 
 	measure 'Q1 Cible 2027' = 0.60
 		formatString: 0.0 %
-		lineageTag: a309ccfd-bede-43f3-b68c-4fa48d2fff4c
+		lineageTag: 2ae76a39-f613-4f56-834c-80e1d77d0f3a
 
 	measure 'Feux d''été de l''année' = CALCULATE([Nombre de feux], dim_date[ete_juin_septembre] = TRUE())
 		formatString: #,0
-		lineageTag: b8772e73-ab74-494e-804e-b3126590ac34
+		lineageTag: a369195d-e44a-4760-8216-a415af17dfa3
 
 	measure 'Feux d''été par an de la période' = VAR b = MAX(dim_date[bloc_5_ans]) RETURN IF(ISBLANK([Nombre de feux]), BLANK(), CALCULATE([Feux d'été par an (moyenne)], REMOVEFILTERS(annee), REMOVEFILTERS(dim_date), dim_date[bloc_5_ans] = b))
 		formatString: #,0
-		lineageTag: 597b36da-82cb-4f93-a746-9510f241f4e3
+		lineageTag: 7a9a22ea-9b53-4aea-868a-01eb79501084
 
 	measure 'Hectares de l''année' = [Surface brûlée (ha)]
 		formatString: #,0
-		lineageTag: d519da70-3b27-4efe-be86-5bfcdd6f0cad
+		lineageTag: 78806e02-9081-48c0-939e-7227e607cafe
 
 	measure 'Étiquette feux d''été de la période' = IF(MAX(annee[annee]) IN {2008, 2013, 2018, 2023}, [Feux d'été par an de la période])
 		formatString: #,0
-		lineageTag: 97cc6818-40c6-44e4-8548-896485284d12
+		lineageTag: 8c50c9e7-29c3-4974-8b64-b54ada0c91bc
 
 	measure 'Année des pires étés' = IF(MAX(annee[annee]) IN {2009, 2017, 2020}, [Surface brûlée (ha)])
-		lineageTag: 4678ad3a-eec4-4373-bb68-9bc60b911a20
+		lineageTag: 3d6e437a-a5fa-4eac-a031-a41577541943
 
 		formatStringDefinition = """" & MAX(annee[annee]) & """"
 
 	measure 'Part des hectares des 3 pires années' = DIVIDE(CALCULATE([Surface brûlée (ha)], annee[annee] IN {2009, 2017, 2020}), [Surface brûlée (ha)])
 		formatString: 0 %
-		lineageTag: bf132439-f2f1-4887-b33b-520fcc87fbec
+		lineageTag: a056a8c1-d15f-47a8-bb1c-5aaa813da57a
 
 	measure 'Étés avec feu (2016-2025)' = IF(SELECTEDVALUE(dim_commune[liste_reference]) = TRUE(), COUNTROWS(FILTER(CALCULATETABLE(VALUES(annee[annee]), annee[annee] >= 2016, annee[annee] <= 2025), CALCULATE([Feux d'été 2A]) > 0)) + 0)
 		formatString: 0
-		lineageTag: c6da9f1d-3521-465e-a691-f0a4ad313e96
+		lineageTag: 0c381147-89d8-40a8-86da-d21ef9cceec5
 
 	measure 'Étés avec feu : 8 ou plus' = VAR e = [Étés avec feu (2016-2025)] RETURN IF(e >= 8, e)
 		formatString: 0
-		lineageTag: 6acb53e8-53ae-4254-a12b-cc1bb6391794
+		lineageTag: 5b4d7681-0b1d-4e41-aa40-a067dc307ead
 
 	measure 'Étés avec feu : moins de 8' = VAR e = [Étés avec feu (2016-2025)] RETURN IF(e < 8, e)
 		formatString: 0
-		lineageTag: 645347af-59aa-4e34-8c4a-191949ccd236
+		lineageTag: bec986e9-c91e-4004-abfc-3abb84d83049
 
 	measure 'Feux d''été par an (médiane)' = MEDIANX(CALCULATETABLE(VALUES(dim_date[annee]), fait_feu, dim_date[ete_juin_septembre] = TRUE()), CALCULATE([Nombre de feux], dim_date[ete_juin_septembre] = TRUE()))
 		formatString: #,0
-		lineageTag: dbe0cc01-6915-491f-b8a5-4bbae60592c1
+		lineageTag: cee15651-fa50-4da8-8316-51a9ce496711
 
 	measure 'Feux de 500 ha et plus' = CALCULATE([Nombre de feux], fait_feu[surface_parcourue_ha] >= 500)
 		formatString: #,0
-		lineageTag: 77051603-eb15-4a6b-9958-bb2d2b221447
+		lineageTag: e02e90ee-091c-43ae-bba9-d1508d538dd4
 
 	measure 'Part des hectares des feux de 500 ha et plus' = DIVIDE(CALCULATE([Surface brûlée (ha)], fait_feu[surface_parcourue_ha] >= 500), [Surface brûlée (ha)])
 		formatString: 0.0 %
-		lineageTag: ca49ca7d-ad58-451e-bdb1-88641bc21990
+		lineageTag: 155d9d31-61db-4ef8-a3b8-3aa5fd4a799d
 
 	measure 'Feux d''été dans la commune (liste)' = IF(MAX(annee[annee]) < 2016, BLANK(), CALCULATE([Feux d'été 2A], dim_commune[liste_reference] = TRUE()))
 		formatString: #,0
-		lineageTag: 8f1c18a7-e1e9-4b8f-8570-90e19d2fd954
+		lineageTag: 0193a406-8082-4f3a-af1a-47fb845e770f
 
 	measure 'Plus grand feu (ha)' = MAX(fait_feu[surface_parcourue_ha])
 		formatString: #,0
-		lineageTag: 1bc3d5e3-ccc0-4e7e-b697-5e594ab95779
+		lineageTag: 024645b7-aa85-445b-8333-8853bb8ed424
 
 	measure 'Commune du plus grand feu' = MAXX(TOPN(1, fait_feu, fait_feu[surface_parcourue_ha], DESC), RELATED(dim_commune[nom_commune]))
-		lineageTag: f0bc6e8f-8c6e-4b6d-ad0a-e441b80c802f
+		lineageTag: 2b76d17c-e039-4745-98a5-4efc45f490f6
 
 	measure 'Part du plus grand feu dans les hectares' = DIVIDE([Plus grand feu (ha)], [Surface brûlée (ha)])
 		formatString: 0 %
-		lineageTag: 7edf00d6-2d4d-4852-a2f9-331d9016dac3
+		lineageTag: c10c9e8e-ec1e-45e9-829e-c16e7157ac9f
 
 	measure 'Moyenne sur 5 ans' = VAR a = MAX(annee[annee]) RETURN IF(ISBLANK([Nombre de feux]) || a < 2010, BLANK(), AVERAGEX(FILTER(ALL(annee[annee]), annee[annee] > a - 5 && annee[annee] <= a), CALCULATE([Nombre de feux])))
 		formatString: #,0
-		lineageTag: f755671a-9244-4662-8e9c-0f8094740951
+		lineageTag: 27da313a-634c-4449-8da2-d5ccb3b386fe
 
 	measure 'Part des feux' = DIVIDE([Nombre de feux], CALCULATE([Nombre de feux], REMOVEFILTERS(fait_feu[classe_surface])))
 		formatString: 0.0 %
-		lineageTag: b02e8de6-4b59-4c88-bb03-a4536998491c
+		lineageTag: 85caaf30-f735-4497-bf81-0d86a610797a
 
 	measure 'Part des hectares' = DIVIDE([Surface brûlée (ha)], CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(fait_feu[classe_surface])))
 		formatString: 0.0 %
-		lineageTag: f545f63b-f5b4-42f5-aa97-db8f08b9a511
+		lineageTag: b2a3841e-234d-4750-a91e-ae9ac97277e0
 
 	measure 'Hectares des feux de plus de 50 ha' = CALCULATE([Part des hectares], fait_feu[classe_surface] = "4 - plus de 50 ha")
 		formatString: 0.0 %
-		lineageTag: 3503c907-679e-4bd0-b58e-07f313efb7ce
+		lineageTag: 596108a6-4314-4745-96f0-21fbb794db33
 
 	measure 'Évolution des feux d''été' = VAR d = CALCULATE([Feux d'été par an (moyenne)], REMOVEFILTERS(annee), dim_date[bloc_5_ans] = "2006-2010") VAR f = CALCULATE([Feux d'été par an (moyenne)], REMOVEFILTERS(annee), dim_date[bloc_5_ans] = "2021-2025") RETURN DIVIDE(f - d, d)
 		formatString: +0 %;-0 %
-		lineageTag: 90780b89-2a9f-4853-bd8e-bed046c5cbf4
+		lineageTag: 55d81b89-0a84-40ab-87e2-dfd2511fe000
 
 	measure 'Q1 I1 volume' = FORMAT([Q1 Feux dans la liste], "0") & " feux sur " & FORMAT([Q1 Feux de l'été (2024-2025)], "0")
-		lineageTag: ee98655b-478f-4282-9845-6c1c53251878
+		lineageTag: ea643544-bdcf-4ca3-bac7-103b72a3c408
 
 	measure 'Feux d''été par an (moyenne)' = DIVIDE(CALCULATE([Nombre de feux], dim_date[ete_juin_septembre] = TRUE()), CALCULATE(DISTINCTCOUNT(dim_date[annee]), CALCULATETABLE(fait_feu, dim_date[ete_juin_septembre] = TRUE())))
 		formatString: #,0
-		lineageTag: 49f6fd59-b057-4936-a7af-599daf407f63
+		lineageTag: 39710782-a11f-46b6-a602-88f6270811d6
 
 	column id_feu
 		dataType: string
 		isHidden
-		lineageTag: c16b36d6-9ca2-4ec8-a6b2-69eebb12d0b8
+		lineageTag: dc53cbbd-4e3d-4a3e-b7e2-6e2fd7ca03a6
 		summarizeBy: none
 		sourceColumn: id_feu
 
@@ -143,28 +143,28 @@ table fait_feu
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 89de0e2f-f14f-44c9-8c6a-0d9c481f2da5
+		lineageTag: 43b0de4c-4440-4f9a-9a18-7b8a72b3dcf3
 		summarizeBy: none
 		sourceColumn: id_date
 
 	column code_insee
 		dataType: string
 		isHidden
-		lineageTag: 36c81670-ca2c-4265-b229-0c76ff206b35
+		lineageTag: 91d6c3b4-dfdc-4a4c-bb88-54aae2721036
 		summarizeBy: none
 		sourceColumn: code_insee
 
 	column departement
 		dataType: string
 		isHidden
-		lineageTag: ac8102ce-9eb2-46f4-aad2-8a3d6b4724bb
+		lineageTag: d986f13d-31fb-4178-8ce7-815e8907c460
 		summarizeBy: none
 		sourceColumn: departement
 
 	column date_alerte
 		dataType: dateTime
 		formatString: dd/mm/yyyy hh:nn
-		lineageTag: 7d0b0acc-2e20-47ee-b495-a094fbff93ba
+		lineageTag: fe02e070-574e-4593-a631-7120b40547dd
 		summarizeBy: none
 		sourceColumn: date_alerte
 
@@ -172,40 +172,40 @@ table fait_feu
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 17f24619-1499-4b22-8db5-21bbe9057922
+		lineageTag: d4fd9110-bce5-4d65-8456-43f635c1ed27
 		summarizeBy: none
 		sourceColumn: heure_alerte
 
 	column surface_parcourue_ha
 		dataType: double
 		formatString: #,0.0
-		lineageTag: bbb6b80b-e31a-4ccd-9dce-9dd1a381d546
+		lineageTag: 23803029-97a3-43bf-bcd6-b009998a10e9
 		summarizeBy: none
 		sourceColumn: surface_parcourue_ha
 
 	column surface_foret_ha
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 719cd622-7957-473b-8574-f0f7e77b8ace
+		lineageTag: 1b6ec144-7147-437d-9abd-627b566cdcda
 		summarizeBy: none
 		sourceColumn: surface_foret_ha
 
 	column surface_maquis_garrigues_ha
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 5038a968-742f-43de-bf8f-9ceea7d146d5
+		lineageTag: b7b2cf5c-86f6-492e-b0b9-774eebce5524
 		summarizeBy: none
 		sourceColumn: surface_maquis_garrigues_ha
 
 	column classe_surface
 		dataType: string
-		lineageTag: b4753c4c-87a7-448e-9822-45ad0af0b880
+		lineageTag: 39e873a8-85b9-418b-9067-bb5c2d814a0a
 		summarizeBy: none
 		sourceColumn: classe_surface
 
 	column cause
 		dataType: string
-		lineageTag: 387a67b3-fa1b-4e9a-8ba2-279b3f049825
+		lineageTag: 6fdaca13-72dc-4c79-97ab-6f1972438b12
 		summarizeBy: none
 		sourceColumn: cause
 

@@ -1,40 +1,40 @@
 table dim_commune
-	lineageTag: 8c1f54db-b974-4154-bea4-0bf5e83c6601
+	lineageTag: 9832a84b-d386-4009-959d-75e81eef526a
 
 	column code_insee
 		dataType: string
 		isHidden
-		lineageTag: ee46dad5-e47b-4322-8f28-78102886405a
+		lineageTag: c2513f65-25fe-4cf9-af94-d1241c837b8c
 		summarizeBy: none
 		sourceColumn: code_insee
 
 	column nom_commune
 		dataType: string
-		lineageTag: 15d68293-1bc8-40a7-a6a6-b04fd33268bf
+		lineageTag: dc2771dc-4fb3-42e4-b368-538050c2a31b
 		summarizeBy: none
 		sourceColumn: nom_commune
 
 	column dep_commune
 		dataType: string
-		lineageTag: e3c970b4-2108-4002-adf1-99881ad50458
+		lineageTag: 6790b7a7-7284-4fa7-ab82-16ae1c36d7a2
 		summarizeBy: none
 		sourceColumn: dep_commune
 
 	column liste_reference
 		dataType: boolean
-		lineageTag: 9d1991b3-75aa-42d9-95b2-b36d85c55762
+		lineageTag: 4ad3cfcb-6b52-494b-ba55-33a5f91f25cd
 		summarizeBy: none
 		sourceColumn: liste_reference
 
 	column liste_2027
 		dataType: boolean
-		lineageTag: ed20eeec-d289-4dc7-b9be-1f3d0eaa04a8
+		lineageTag: 16f5e4fe-a33c-46bd-8760-b1436637fb2d
 		summarizeBy: none
 		sourceColumn: liste_2027
 
 	column statut_liste
 		dataType: string
-		lineageTag: 00687643-12c0-4048-81af-2b96cd83c68f
+		lineageTag: 1d17176d-1d50-4bb6-a679-08deaa516693
 		summarizeBy: none
 		sourceColumn: statut_liste
 

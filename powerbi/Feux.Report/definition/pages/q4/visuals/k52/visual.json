@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jours avec feu du 2A (niv. 2)'"
+                  "Value": "'Part des jours avec feu du 2A (niv. 2)'"
                 }
               }
             },
