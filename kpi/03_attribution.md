@@ -129,6 +129,19 @@ Conclusion : la Haute-Corse suit le même niveau mais pas les mêmes variations.
 - La couverture 2027 s'appuiera sur les feux du SDIS 2A, à confirmer avec la BDIFF en 2028.
 - 46,5 % des feux partent hors de juin à septembre : l'indicateur ne les voit pas.
 
+**Obstacles à l'attribution.** Ce qui empêche, aujourd'hui, de relier une variation de I1 ou de I2 à la recommandation :
+
+| Obstacle | Pourquoi il bloque | Ce qu'on fait |
+|---|---|---|
+| I1 et I2 ne dépendent pas de l'action | Ils se calculent sur l'indice et les feux, que le dispositif soit appliqué ou non. | On lit le plan comme une vérification de la couverture et du coût, pas comme une preuve d'effet. |
+| Le seuil actuel du SDIS 2A est inconnu | Sans les jours réellement renforcés, on ne sait pas quels jours ont été « traités » (D-011). | On demande ces jours au SDIS 2A (condition de reprise du report de la Q3, `kpi/decisions-kpi.md`). |
+| Les feux évités ne se voient pas | Un renfort efficace fait baisser les feux, donc la couverture peut baisser alors que le dispositif marche. | On n'attribue rien à la seule variation de I1 ; on regarde la surface des feux des jours déclenchés. |
+| Pas de groupe de comparaison valide | La Haute-Corse suit le niveau mais pas les variations (6 années sur 15). | On la garde comme repère, sans l'utiliser comme groupe valide. |
+| Peu de données | Deux saisons, 17 jours au niveau 3, bruit et seuil d'alerte non estimables. | Règle provisoire : pas de conclusion sous 10 points d'écart. |
+| La mesure peut changer en 2027 | Feux saisis par le SDIS 2A au lieu de la BDIFF, alertes simultanées (R1), définition d'un feu (Q-3). | Comparaison avec la BDIFF de 2028 et recalcul avec la définition de 2024-2025. |
+| Calendrier | La BDIFF 2027 n'est publiée qu'en 2028 ; la mesure d'octobre 2027 repose sur les données du SDIS 2A. | Confirmation en 2028 (D-020). |
+| Hors-saison invisible | 46,5 % des feux partent hors de juin à septembre. | Limite écrite, pas corrigée par cet indicateur. |
+
 **Trois explications possibles d'une variation en 2027.** Si I1 ou I2 change en 2027, trois causes sont possibles. Le tableau dit, pour chacune, ce qu'on observerait et comment on le vérifierait.
 
 | Explication | Ce qu'on observerait | Comment le vérifier |
