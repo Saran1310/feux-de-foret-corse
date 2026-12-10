@@ -179,9 +179,11 @@ def main(chemin):
     for nom, v0, v in (("effet", base["effet"], effet_zero), ("report", base["report"], report_zero),
                        ("valeur_ha", base["valeur_ha"], valeur_zero), ("ha_dans", ha_dans, ha_zero)):
         print(f"  {nom} : {v0:.4g} -> {v:.4g} ({100 * (v - v0) / v0:+.0f} %)")
-    jours_zero = (ben - cache) / COUT_JOUR_AGENT - sum(JOURS_INITIAUX.values())
-    print(f"  jours de travail : bascule si plus de {jours_zero:.0f} jours-agent sur l'horizon "
-          f"(contre {sum(JOURS_INITIAUX.values()) + 3 * sum(JOURS_RECURRENTS.values())})")
+    # jours de travail : initiaux et récurrents ensemble, comparés au total de l'horizon
+    jours_total = sum(JOURS_INITIAUX.values()) + len(HORIZON) * sum(JOURS_RECURRENTS.values())
+    jours_zero = (ben - cache) / COUT_JOUR_AGENT
+    print(f"  jours de travail (initiaux et récurrents) : {jours_total:.4g} -> {jours_zero:.4g} "
+          f"({100 * (jours_zero - jours_total) / jours_total:+.0f} %)")
 
     print("\n=== Lien avec l'attribution ===")
     f_dans = sum(l[1] for l in lignes) / n
