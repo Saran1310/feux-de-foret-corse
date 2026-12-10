@@ -18,7 +18,7 @@
 | 8. Décision éclairée | **Valeur haute** (au-dessus de la plage habituelle de 45 % à 65 %) : la liste attrape bien les feux, la direction la garde pour l'été suivant. **Valeur basse** (sous 45 %) : les feux partent ailleurs ; la direction revoit la règle de classement (fenêtre plus courte, autre critère) ou garde une part plus grande du dispositif en réserve mobile. Une valeur dans la plage ne change rien. |
 | 9. Propriétaire | Calcul : Ahmed Philippe (`src/objectif_q1.py`). Relecture : Arouna Touré (pipeline). |
 
-**Valeur de départ :** 53,2 % (74 feux sur 139, étés 2024-2025, liste faite sur 2014-2023). Plage observée avec la même méthode, été par été de 2016 à 2025 : de 45,3 % à 65,0 %, moyenne 55,2 %.
+**Valeur de départ :** 53,2 % (74 feux sur 139, étés 2024-2025, liste faite sur 2014-2023). Mesurée sur la **couche bronze** (`data/raw/bdiff_2A_2006_2025.csv`, versionné sans modification au commit `5ed6d4d`), avec `src/objectif_q1.py` au commit `0b57f80` ; valeur vérifiée sur `main` au commit `463cbc9`. Plage observée avec la même méthode, été par été de 2016 à 2025 : de 45,3 % à 65,0 %, moyenne 55,2 %.
 
 #### Un paramètre change : ce qui bouge et ce qui ne bouge pas
 
@@ -59,7 +59,7 @@
 | Formule | **Numérateur :** somme de `Surface parcourue (m2)` des feux de l'été (juin à septembre) dont le `Code INSEE` est dans la liste. **Dénominateur :** somme de `Surface parcourue (m2)` de tous les feux de l'été en Corse-du-Sud. **Unité :** pourcentage, affiché avec la surface totale de l'été en hectares. |
 | Paramètres | Les mêmes que I1 (même liste, même saison). |
 | Source et lignes utilisables | BDIFF, champ `Surface parcourue (m2)` : 4 694 lignes sur 4 694, aucune vide, nulle ou négative (`docs/qualite/profil-bdiff.md`). |
-| Valeur de départ | 30,2 % (91 ha sur 302, étés 2024-2025) ; 81,1 % à l'été 2024 (69 ha sur 85), 10,3 % à l'été 2025 (22 ha sur 217). |
+| Valeur de départ | 30,2 % (91 ha sur 302, étés 2024-2025) ; 81,1 % à l'été 2024 (69 ha sur 85), 10,3 % à l'été 2025 (22 ha sur 217). Même couche et mêmes commits que I1 (couche bronze, `5ed6d4d` ; script `0b57f80`). |
 | Seuil plancher | I2 n'est pas lu si la surface totale de l'été est inférieure à 20 ha (été 2018 : 4,8 ha). Un seul feu y ferait passer la part de 0 à 100 %. |
 | Décision éclairée | Si I1 est bon mais I2 bas, les grands feux partent hors de la liste : la direction garde une réserve mobile et regarde les communes à grands feux (Fozzano, Quenza, Sari-Solenzara), même si elles ont peu de départs. |
 | Biais | Très instable : un seul grand feu fait la valeur (Sari-Solenzara, 182 ha le 23 juin 2025). Sur 2016-2025, avec la même méthode, I2 varie de 10,3 % (2025) à 90,8 % (2021). Il se lit toujours avec la surface totale et le plus grand feu de l'été. |
@@ -72,6 +72,7 @@ Le bruit est mesuré été par été, de 2016 à 2025, avec la même méthode qu
 | Rubrique | I1 (part des feux) | I2 (part des hectares) |
 |---|---|---|
 | Référence | 53,2 % (74 feux sur 139, étés 2024 et 2025). On compare toujours un été à d'autres étés : juin, juillet et août font chacun environ 15 % des feux de l'année, décembre 1,4 %. | 30,2 % (91 ha sur 302, étés 2024 et 2025). |
+| Couche lue | **Bronze** : l'export BDIFF de la Corse-du-Sud (`data/raw/bdiff_2A_2006_2025.csv`), versionné sans modification au commit `5ed6d4d` (#87, D-015). Script : `src/objectif_q1.py`, dernière modification au commit `0b57f80` (#136). La couche argent du pipeline garde une ligne par feu de la couche bronze et donne la même valeur. | La même couche et le même script. |
 | Historique retenu | Étés 2016 à 2025 : la liste a besoin des 10 années précédentes et la BDIFF commence en 2006. Dix étés donnent neuf variations. | Les mêmes étés. |
 | Bruit estimé | Plus forte variation d'un été à l'autre : **13,0 points** (de 49,5 % en 2019 à 62,5 % en 2020). Écart-type sur les dix étés : 6,5 points. | Plus forte variation : **77,2 points** (de 90,8 % en 2021 à 13,6 % en 2022). Écart-type : 30,2 points. |
 | Seuil d'alerte | Une variation de plus de 13,0 points d'un été à l'autre est inhabituelle : elle demande une explication (liste, saisie des feux, saison exceptionnelle) avant toute décision. | **Non estimable** : un seul grand feu fait passer I2 de 10 % à 90 %. I2 ne déclenche aucune alerte seul ; il se lit avec I1, la surface totale de l'été et son plus grand feu, au-dessus du plancher de 20 ha. |
