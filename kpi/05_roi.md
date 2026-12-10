@@ -169,7 +169,7 @@ On part du scénario central et on fait varier **un seul paramètre à la fois**
 | Hectares dans la liste | 52,5 ha par été | 16,1 ha par été | **-69 %** |
 | Report hors liste | 1 % | 3,8 % | +283 % |
 | Valeur d'un hectare | 17 200 € | 1 415 € | -92 % |
-| Jours de travail | 27,5 sur trois ans | 319 sur trois ans | +1 060 % |
+| Jours de travail (initiaux et récurrents) | 27,5 sur trois ans | 334 sur trois ans | +1 115 % |
 
 ## 8. L'hypothèse critique
 
@@ -192,7 +192,7 @@ Le plan d'attribution de la Q1 (`kpi/03_attribution.md`, section 9) conclut à u
 
 - **Le ROI repose sur une hypothèse non vérifiable aujourd'hui** (l'effet, section 8). Le scénario prudent est négatif : la recommandation n'est rentable que si le meilleur placement évite plus de 1,5 % des hectares de la liste.
 - **La baseline n'est pas connue** : le placement actuel des patrouilles n'est pas publié. Si la liste ressemble au placement actuel, le bénéfice est surestimé.
-- **Le coût d'une journée de travail est un forfait de patrouille** (255 € par agent), pas le salaire d'un cadre du SDIS 2A : les coûts sont sous-estimés. Même multipliés par dix, ils ne changent pas la conclusion du scénario central (bascule au-delà de 319 jours-agent).
+- **Le coût d'une journée de travail est un forfait de patrouille** (255 € par agent), pas le salaire d'un cadre du SDIS 2A : les coûts sont sous-estimés. Même multipliés par dix, ils ne changent pas la conclusion du scénario central (bascule au-delà de 334 jours-agent sur trois ans, contre 27,5).
 - **La valeur d'un hectare est une moyenne nationale de forêt** : elle surestime la valeur du maquis et ignore les dommages aux biens et au tourisme (section 4).
 - **Les grands feux dominent les hectares** : l'été 2017 (289,3 ha dans la liste) pèse plus que les neuf autres étés réunis (235,4 ha). Le plafond moyen dépend donc de quelques feux.
 - **La saison ne coïncide pas tout à fait** : l'indicateur de la Q1 compte les feux de juin à septembre, alors que les patrouilles couvrent juillet à septembre (convention 2026). Les hectares de juin entrent dans le plafond sans pouvoir être évités par les patrouilles : 62,1 ha sur 524,7 dans la liste sur 2016-2025, soit 11,8 % (E). Le plafond est donc surestimé d'autant.
