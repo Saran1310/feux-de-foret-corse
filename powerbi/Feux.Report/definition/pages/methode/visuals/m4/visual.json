@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "m4",
+  "position": {
+    "x": 645,
+    "y": 425,
+    "z": 5,
+    "height": 305,
+    "width": 615,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Q4 · Comparaison nationale (Saran Diabagate)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Méthode et limites",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B6B3F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• BDIFF France et Météo des forêts, 96 départements, saisons 2024 et 2025 seulement.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Seuil plancher : un niveau n'est pas lu sous 30 jours (2A : niveau 3, 17 jours ; niveau 1 en 2025, 8 jours).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Bruit de l'écart au niveau 2 : 3,5 points ; seuil d'alerte non estimable (une seule variation).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Indicateurs écartés",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B6B3F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Moyenne des proportions par département : dépend du nombre de jours de chacun.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Écart au niveau 3 : intervalle de -11,4 à +31,7 points.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Niveau 4 : jamais atteint en Corse.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5E5DA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

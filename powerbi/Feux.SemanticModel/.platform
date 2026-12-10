@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Feux"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "32c220d3-29ff-4dc2-bdd1-dec935ce21b6"
+  }
+}

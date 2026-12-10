@@ -1,0 +1,121 @@
+table q1_serie
+	lineageTag: 756ab51c-1266-4ba3-9164-647d628b0e1e
+
+	measure 'Q1 I1 par été' = SUM(q1_serie[i1])
+		formatString: 0.0 %
+		lineageTag: 18dbbec1-6f7b-4b2c-8dd4-32fb9e228091
+
+	measure 'Q1 I2 par été (lu au-dessus de 20 ha)' = IF(SUM(q1_serie[ha]) >= 20, SUM(q1_serie[i2]))
+		formatString: 0.0 %
+		lineageTag: 8a4c913c-dc67-4844-a7ac-cda96b4cfd5d
+
+	measure 'Q1 Référence' = [Q1 I1 part des feux dans la liste]
+		formatString: 0.0 %
+		lineageTag: 27e1cd27-f977-48e5-baa8-34fca5e4639b
+
+	measure 'Q1 I1 étés sélectionnés' = DIVIDE(SUM(q1_serie[dans]), SUM(q1_serie[feux]))
+		formatString: 0.0 %
+		lineageTag: cf909436-5f82-47a7-b3bf-c619fcbf2d05
+
+	measure 'Q1 Volume étés sélectionnés' = IF(ISBLANK(SUM(q1_serie[feux])), BLANK(), FORMAT(SUM(q1_serie[dans]), "0") & " sur " & FORMAT(SUM(q1_serie[feux]), "0") & " feux")
+		lineageTag: 7fe47941-28a5-44b5-bfe2-3f8a2ccf6f32
+
+	measure 'Q1 I2 étés sélectionnés' = IF(SUM(q1_serie[ha]) >= 20, DIVIDE(SUM(q1_serie[ha_dans]), SUM(q1_serie[ha])))
+		formatString: 0.0 %
+		lineageTag: c158659a-13a4-46e3-85de-b576780dd443
+
+	measure 'Q1 Cible' = [Q1 Cible 2027]
+		formatString: 0.0 %
+		lineageTag: c14f1c1d-afd6-4b82-8a3f-0cc7fb1fe39d
+
+	measure 'Q1 Bruit (points)' = 100 * MAXX(ALL(q1_serie), ABS(q1_serie[var_i1]))
+		formatString: 0.0
+		lineageTag: 78813597-8dfd-4efa-a335-426d1182b834
+
+	measure 'Q1 Feux dans la liste par été' = SUM(q1_serie[dans])
+		formatString: #,0
+		lineageTag: 7d131cfb-5267-4de4-a866-9fede751c3d1
+
+	measure 'Q1 Feux hors liste par été' = SUM(q1_serie[hors])
+		formatString: #,0
+		lineageTag: 8ef15ba9-3ad4-4e38-8559-b727beb6a70f
+
+	measure 'Q1 Part dans la liste' = DIVIDE(SUM(q1_serie[dans]), SUM(q1_serie[dans]) + SUM(q1_serie[hors]))
+		formatString: 0 %
+		lineageTag: 9f334cbe-ed5f-4be8-9ae4-531db283e1bf
+
+	measure 'Q1 Part hors liste' = DIVIDE(SUM(q1_serie[hors]), SUM(q1_serie[dans]) + SUM(q1_serie[hors]))
+		formatString: 0 %
+		lineageTag: 2ad86bba-7f83-4624-9d77-42097479f9d2
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 6224506c-9050-4b45-ae9b-2da859c22146
+		summarizeBy: none
+		sourceColumn: annee
+
+	column feux
+		dataType: int64
+		formatString: 0
+		lineageTag: 00624d53-94ae-4629-9d67-121c9cc866d2
+		summarizeBy: none
+		sourceColumn: feux
+
+	column dans
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dde4bcd-8211-4e3a-966e-ec9002f2d48d
+		summarizeBy: none
+		sourceColumn: dans
+
+	column hors
+		dataType: int64
+		formatString: 0
+		lineageTag: e6b0f1f3-def4-43aa-abc5-e4da1993a51e
+		summarizeBy: none
+		sourceColumn: hors
+
+	column i1
+		dataType: double
+		formatString: 0.0 %
+		lineageTag: 9646ab13-17d2-4204-acae-adab775b814f
+		summarizeBy: none
+		sourceColumn: i1
+
+	column i2
+		dataType: double
+		formatString: 0.0 %
+		lineageTag: 224cc9fb-c591-4229-a012-ca3a8367047e
+		summarizeBy: none
+		sourceColumn: i2
+
+	column ha
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 80a049ce-ba0d-460d-8d4e-515b8bb399a5
+		summarizeBy: none
+		sourceColumn: ha
+
+	column var_i1
+		dataType: double
+		formatString: 0.0 %
+		lineageTag: 023d7957-02f4-474e-b6c1-d3aaace1afb3
+		summarizeBy: none
+		sourceColumn: var_i1
+
+	column ha_dans
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c9e8efbc-a4dd-4abe-b6c5-f277b631e00c
+		summarizeBy: none
+		sourceColumn: ha_dans
+
+	partition q1_serie = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\q1_serie.parquet"))
+				in
+				    Source
+

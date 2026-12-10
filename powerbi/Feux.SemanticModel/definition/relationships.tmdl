@@ -1,0 +1,36 @@
+relationship dim_date_annee_annee
+	fromColumn: dim_date.annee
+	toColumn: annee.annee
+
+relationship q1_serie_annee_annee
+	fromColumn: q1_serie.annee
+	toColumn: annee.annee
+
+relationship q4_jours_annee_annee
+	fromColumn: q4_jours.annee
+	toColumn: annee.annee
+
+relationship q4_jours_departement_carte_dep
+	fromColumn: q4_jours.departement
+	toColumn: carte_dep.departement
+
+relationship fait_feu_id_date_dim_date
+	fromColumn: fait_feu.id_date
+	toColumn: dim_date.id_date
+
+relationship fait_feu_code_insee_dim_commune
+	fromColumn: fait_feu.code_insee
+	toColumn: dim_commune.code_insee
+
+relationship fait_feu_departement_dim_departement
+	fromColumn: fait_feu.departement
+	toColumn: dim_departement.departement
+
+relationship danger_jour_id_date_dim_date
+	fromColumn: danger_jour.id_date
+	toColumn: dim_date.id_date
+
+relationship danger_jour_departement_dim_departement
+	fromColumn: danger_jour.departement
+	toColumn: dim_departement.departement
+

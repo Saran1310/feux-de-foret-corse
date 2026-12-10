@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "m1",
+  "position": {
+    "x": 20,
+    "y": 105,
+    "z": 2,
+    "height": 305,
+    "width": 615,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Q1 · Communes prioritaires (Ahmed Philippe)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1F3B2E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Méthode et limites",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B6B3F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Liste : 20 communes les plus touchées sur les 10 années avant l'été (src/objectif_q1.py).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Référence 53,2 % (étés 2024-2025). Bruit : 13,0 points d'un été à l'autre ; l'objectif (+6,8 points) est sous le bruit, un seul été ne prouvera rien.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• I2 (hectares) n'est pas lu sous 20 ha brûlés dans l'été.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Effet attribuable = évolution dans la liste − évolution hors liste.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Indicateurs écartés",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B6B3F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Nombre de feux dans la liste : il suit la sévérité de l'été.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Classement par hectares depuis 2006 : 2 ou 3 très grands feux anciens le font.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A23"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5E5DA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

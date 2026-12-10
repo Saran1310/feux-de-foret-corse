@@ -1,0 +1,56 @@
+table controles
+	lineageTag: 9bef1fe3-a855-400f-98d3-de1337605625
+
+	measure 'Contrôles réussis' = CALCULATE(COUNTROWS(controles), controles[statut] = "Réussi")
+		formatString: #,0
+		lineageTag: 2194c635-05d7-4df4-ac9c-df098bf587b1
+
+	measure 'Contrôles en alerte' = CALCULATE(COUNTROWS(controles), controles[statut] = "Alerte")
+		formatString: #,0
+		lineageTag: 8ca4ccfa-3ba1-48ac-84ae-c52c710671b0
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 11a0136b-0824-4ae2-8d9e-d82c9e470ed4
+		summarizeBy: none
+		sourceColumn: ordre
+
+	column dimension
+		dataType: string
+		lineageTag: 159b0713-a216-4e4b-83a4-b6af6fde171f
+		summarizeBy: none
+		sourceColumn: dimension
+
+	column regle
+		dataType: string
+		lineageTag: 709654c3-baa3-46a3-9fe2-b8e4be615e9c
+		summarizeBy: none
+		sourceColumn: regle
+
+	column resultat
+		dataType: string
+		lineageTag: 3df5ba4b-f810-44ac-8dec-8c523ac99e47
+		summarizeBy: none
+		sourceColumn: resultat
+
+	column statut
+		dataType: string
+		lineageTag: 8c8ef941-dbc7-4f24-b4fd-54f39e90f11c
+		summarizeBy: none
+		sourceColumn: statut
+
+	column decision
+		dataType: string
+		lineageTag: 1eb07898-155b-4d4b-88d4-b9296ce9a29a
+		summarizeBy: none
+		sourceColumn: decision
+
+	partition controles = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\controles.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,48 @@
+table dim_commune
+	lineageTag: f821c91a-99d1-402e-b6fd-9c7a1d0cf472
+
+	column code_insee
+		dataType: string
+		isHidden
+		lineageTag: 2a5fd167-b1c9-4cac-a192-dc4cf9fe4925
+		summarizeBy: none
+		sourceColumn: code_insee
+
+	column nom_commune
+		dataType: string
+		lineageTag: 669ab75d-1f9d-4fdf-b916-54f4d5f5bd5c
+		summarizeBy: none
+		sourceColumn: nom_commune
+
+	column dep_commune
+		dataType: string
+		lineageTag: eb365251-e2d5-447a-a18e-6b8eecc34cb8
+		summarizeBy: none
+		sourceColumn: dep_commune
+
+	column liste_reference
+		dataType: boolean
+		lineageTag: 14fbee99-7956-4975-bcab-7214fb000a06
+		summarizeBy: none
+		sourceColumn: liste_reference
+
+	column liste_2027
+		dataType: boolean
+		lineageTag: dae5f2f1-3492-46a9-9407-550326e0bb5d
+		summarizeBy: none
+		sourceColumn: liste_2027
+
+	column statut_liste
+		dataType: string
+		lineageTag: 7b601643-1e5a-4f2b-968c-3661feabcb09
+		summarizeBy: none
+		sourceColumn: statut_liste
+
+	partition dim_commune = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\dim_commune.parquet"))
+				in
+				    Source
+

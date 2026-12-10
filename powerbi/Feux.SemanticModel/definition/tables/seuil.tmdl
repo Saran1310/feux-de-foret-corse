@@ -1,0 +1,24 @@
+table seuil
+	lineageTag: 69db8afb-c9e0-4c12-b0e3-3d52941ed98f
+
+	column seuil
+		dataType: int64
+		formatString: 0
+		lineageTag: bd4b69dc-fd65-42fa-98c1-0f16c6931ee7
+		summarizeBy: none
+		sourceColumn: seuil
+
+	column libelle_seuil
+		dataType: string
+		lineageTag: e4ed99f2-278a-4871-a794-6e93e3cbf5d8
+		summarizeBy: none
+		sourceColumn: libelle_seuil
+
+	partition seuil = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\seuil.parquet"))
+				in
+				    Source
+

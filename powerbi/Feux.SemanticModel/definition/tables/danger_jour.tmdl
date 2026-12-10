@@ -1,0 +1,381 @@
+table danger_jour
+	lineageTag: 85640dcd-0083-46ed-aa56-80b037b5be5f
+
+	measure Jours = COUNTROWS(danger_jour)
+		formatString: #,0
+		lineageTag: 8543ee75-a599-4575-b7e7-c21be53f3850
+
+	measure 'Jours avec au moins un feu' = CALCULATE([Jours], danger_jour[nb_feux] > 0)
+		formatString: #,0
+		lineageTag: 0cd05ae5-c633-43cd-bf21-da3ea4a080a5
+
+	measure 'Part des jours avec feu' = DIVIDE([Jours avec au moins un feu], [Jours])
+		formatString: 0.0 %
+		lineageTag: 2e13301e-17ac-48a5-b99e-ce734ff1b212
+
+	measure 'Feux ces jours-là' = SUM(danger_jour[nb_feux])
+		formatString: #,0
+		lineageTag: 8591a507-cc68-4415-bf5c-d57679b4daab
+
+	measure 'Part des jours avec feu 2A' = CALCULATE([Part des jours avec feu], danger_jour[departement] = "2A")
+		formatString: 0.0 %
+		lineageTag: 5ca11392-70bc-495f-9731-2fa2d6b316ce
+
+	measure 'Jours niveau 3 ou plus' = CALCULATE([Jours], danger_jour[niveau_j1] >= 3)
+		formatString: #,0
+		lineageTag: 21bdb350-7e38-4170-bb04-b0303fbb75ee
+
+	measure 'Q2 Jours 2A' = CALCULATE([Jours], danger_jour[departement] = "2A")
+		formatString: #,0
+		lineageTag: 5b22da1c-4e1b-4e41-9984-79b214ff3f7d
+
+	measure 'Q2 Jours avec feu 2A' = CALCULATE([Jours avec au moins un feu], danger_jour[departement] = "2A")
+		formatString: #,0
+		lineageTag: 26be163b-3945-49df-b4ac-41220c6329d4
+
+	measure 'Q2 Part des jours avec feu' = DIVIDE([Q2 Jours avec feu 2A], [Q2 Jours 2A])
+		formatString: 0.0 %
+		lineageTag: 8a9322fd-e5d5-4d35-8ad5-6fd1d1254997
+
+	measure 'Q2 Étiquette' = [Q2 Part des jours avec feu] * 0.42
+		lineageTag: aaf88862-5e40-40e6-bacb-a4cb5d66983f
+
+		formatStringDefinition = """" & FORMAT([Q2 Part des jours avec feu], "0.0 %") & " · " & [Q2 Jours avec feu 2A] & " j. sur " & [Q2 Jours 2A] & """"
+
+	measure 'Q2 Intervalle haut' = VAR k = [Q2 Jours avec feu 2A] VAR n = [Q2 Jours 2A] VAR z = 1.96 VAR p = DIVIDE(k, n) RETURN IF(n > 0, (p + z*z/(2*n) + z * SQRT(p*(1-p)/n + z*z/(4*n*n))) / (1 + z*z/n))
+		formatString: 0.0 %
+		lineageTag: b65d4c4a-bfc5-4de9-9f69-5a027984c377
+
+	measure 'Q2 Intervalle bas' = VAR k = [Q2 Jours avec feu 2A] VAR n = [Q2 Jours 2A] VAR z = 1.96 VAR p = DIVIDE(k, n) RETURN IF(n > 0, (p + z*z/(2*n) - z * SQRT(p*(1-p)/n + z*z/(4*n*n))) / (1 + z*z/n))
+		formatString: 0.0 %
+		lineageTag: 16a711d8-5289-472e-a41a-b7a33e5cd54a
+
+	measure 'Q2 Trait 00' = [Q2 Intervalle bas] + 0 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 608b529d-4888-4fbf-8c85-9e5be114a929
+
+	measure 'Q2 Trait 01' = [Q2 Intervalle bas] + 1 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 9fe71a6f-cc68-4bb5-a00a-f6cddee0d15e
+
+	measure 'Q2 Trait 02' = [Q2 Intervalle bas] + 2 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: ab2a3d38-56c2-437b-bad2-b71b94618dd8
+
+	measure 'Q2 Trait 03' = [Q2 Intervalle bas] + 3 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: a7d30b46-9392-470b-93ac-876daa2fee1a
+
+	measure 'Q2 Trait 04' = [Q2 Intervalle bas] + 4 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: a693db8d-44c0-4dd5-8d81-eb6e375f8c3a
+
+	measure 'Q2 Trait 05' = [Q2 Intervalle bas] + 5 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: d17e4cb4-4ef3-4afb-a2c2-1995de954abf
+
+	measure 'Q2 Trait 06' = [Q2 Intervalle bas] + 6 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 7b1b1d16-a779-4b48-bef6-65e88b91cf07
+
+	measure 'Q2 Trait 07' = [Q2 Intervalle bas] + 7 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 2b03bcf8-23ca-4bea-8127-c4b14a367e37
+
+	measure 'Q2 Trait 08' = [Q2 Intervalle bas] + 8 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: e20edd77-55ba-4ac7-8e69-6afb9ef0e563
+
+	measure 'Q2 Trait 09' = [Q2 Intervalle bas] + 9 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 8b47e16c-eec7-4edb-8681-cbfce84a3d8c
+
+	measure 'Q2 Trait 10' = [Q2 Intervalle bas] + 10 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 434da9db-c0eb-492e-bab9-5c916a577c7a
+
+	measure 'Q2 Trait 11' = [Q2 Intervalle bas] + 11 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 67162f3c-87fa-4aeb-9f08-cb0ea7f11b87
+
+	measure 'Q2 Trait 12' = [Q2 Intervalle bas] + 12 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: c629163f-bb70-4325-a0f8-9bad977f5f2d
+
+	measure 'Q2 Trait 13' = [Q2 Intervalle bas] + 13 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 122865e7-81f7-48bb-a23c-90a6a8bbc03d
+
+	measure 'Q2 Trait 14' = [Q2 Intervalle bas] + 14 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 7742b673-9440-4084-a32d-289c641ac1b0
+
+	measure 'Q2 Trait 15' = [Q2 Intervalle bas] + 15 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 736135d1-5312-40e6-87e8-1e8ef9557b83
+
+	measure 'Q2 Trait 16' = [Q2 Intervalle bas] + 16 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 2a962c8f-c9a9-4574-a50d-b3f337213c81
+
+	measure 'Q2 Trait 17' = [Q2 Intervalle bas] + 17 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 70349d72-d3e7-457f-a2e8-6a472dc23d60
+
+	measure 'Q2 Trait 18' = [Q2 Intervalle bas] + 18 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 44992025-8261-496f-bc59-dc3a700e058a
+
+	measure 'Q2 Trait 19' = [Q2 Intervalle bas] + 19 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 23e9ec09-006b-4b79-bd89-f3908802a347
+
+	measure 'Q2 Trait 20' = [Q2 Intervalle bas] + 20 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 890a45e3-95b7-40d9-b2c8-0a43e6f77a02
+
+	measure 'Q2 Trait 21' = [Q2 Intervalle bas] + 21 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: a52216ed-5871-4fc1-a055-af02c062479e
+
+	measure 'Q2 Trait 22' = [Q2 Intervalle bas] + 22 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: abecc0a6-f687-48cb-8257-64ffa00f9603
+
+	measure 'Q2 Trait 23' = [Q2 Intervalle bas] + 23 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 075c9f08-3d22-44f2-9fc9-b95ebb34cd27
+
+	measure 'Q2 Trait 24' = [Q2 Intervalle bas] + 24 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 669346dc-e7dc-4bb2-8d1d-a5f35802df39
+
+	measure 'Q2 Trait 25' = [Q2 Intervalle bas] + 25 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 0bd19d3b-e35f-4d7f-8af1-47332dba6ba5
+
+	measure 'Q2 Trait 26' = [Q2 Intervalle bas] + 26 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 24d0c7b5-18f0-419b-b884-cc1f0bc5cb46
+
+	measure 'Q2 Trait 27' = [Q2 Intervalle bas] + 27 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: a9b10111-9421-4392-b934-512021a5c6b0
+
+	measure 'Q2 Trait 28' = [Q2 Intervalle bas] + 28 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 5671dfae-5eec-4fe7-9263-aae9422cc22c
+
+	measure 'Q2 Trait 29' = [Q2 Intervalle bas] + 29 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 63172395-5df9-4a62-9bc5-5a14d027bf85
+
+	measure 'Q2 Trait 30' = [Q2 Intervalle bas] + 30 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 3b69c10d-d9cb-4f3e-8741-290d610475c8
+
+	measure 'Q2 Trait 31' = [Q2 Intervalle bas] + 31 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 7a668800-beda-4bf8-ab87-514c3632576a
+
+	measure 'Q2 Trait 32' = [Q2 Intervalle bas] + 32 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 21fb2d76-979e-4d8c-b770-1db27e52d266
+
+	measure 'Q2 Trait 33' = [Q2 Intervalle bas] + 33 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 083207ba-d0e3-4209-9512-dba3f0fdc0f6
+
+	measure 'Q2 Trait 34' = [Q2 Intervalle bas] + 34 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 7ef6ffae-12ae-408e-a77f-720256989ee7
+
+	measure 'Q2 Trait 35' = [Q2 Intervalle bas] + 35 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 2b671a30-b2b0-4e4c-9f84-d926d26cdb59
+
+	measure 'Q2 Trait 36' = [Q2 Intervalle bas] + 36 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 8897cbb4-49c7-4a46-ad48-4226e8de026b
+
+	measure 'Q2 Trait 37' = [Q2 Intervalle bas] + 37 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 31ba2884-fccb-44ab-922c-dbdc34283fac
+
+	measure 'Q2 Trait 38' = [Q2 Intervalle bas] + 38 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 16764567-0c1e-4e58-b541-ea415a11a7f1
+
+	measure 'Q2 Trait 39' = [Q2 Intervalle bas] + 39 / 39 * ([Q2 Intervalle haut] - [Q2 Intervalle bas])
+		formatString: 0.0 %
+		lineageTag: 965729dc-bdf6-4974-a240-b6b6e9a735aa
+
+	measure 'Q2 Tous niveaux' = IF(ISBLANK([Q2 Jours 2A]), BLANK(), CALCULATE([Q2 Part des jours avec feu], REMOVEFILTERS(danger_jour[libelle_niveau]), REMOVEFILTERS(danger_jour[niveau_j1])))
+		formatString: 0.0 %
+		lineageTag: 2a196f50-844d-4d2d-a917-db430a457046
+
+	measure 'Q2 I1 (par département)' = IF([Jours niveau 3 ou plus] >= 10, DIVIDE(CALCULATE([Jours], danger_jour[niveau_j1] >= 3, danger_jour[nb_feux] = 0) + 0, [Jours niveau 3 ou plus]))
+		formatString: 0.0 %
+		lineageTag: d37cdfd5-93f6-4484-87e6-590f72a63203
+
+	measure 'Q2 I2 (par département)' = DIVIDE(CALCULATE([Feux ces jours-là], danger_jour[niveau_j1] < 3), [Feux ces jours-là])
+		formatString: 0.0 %
+		lineageTag: a2ac1c65-9385-4eef-999a-9f8e5c74b184
+
+	measure 'Q2 Lecture' = IF(ISBLANK([Jours]), BLANK(), IF([Jours niveau 3 ou plus] < 10, "Non lu (< 10 j)", "Lu"))
+		lineageTag: 5ca1e8e8-dde9-412f-a844-4e45f54001f8
+
+	measure 'Jours niveau 2 ou plus' = CALCULATE([Jours], danger_jour[niveau_j1] >= 2)
+		formatString: #,0
+		lineageTag: 01d923dc-bf3b-4e4d-a9d6-83ae5065ef50
+
+	measure 'Q3 I1 (par département)' = DIVIDE(CALCULATE([Feux ces jours-là], danger_jour[niveau_j1] >= 2), [Feux ces jours-là])
+		formatString: 0.0 %
+		lineageTag: 19923e47-ac15-40b3-a87f-1a917d899ece
+
+	measure 'Q3 I1 volume (par département)' = IF(ISBLANK([Jours]), BLANK(), FORMAT(CALCULATE([Feux ces jours-là], danger_jour[niveau_j1] >= 2) + 0, "0") & " feux sur " & FORMAT([Feux ces jours-là] + 0, "0"))
+		lineageTag: 50a70d58-786b-4852-9c3f-dee6a68d18f7
+
+	measure 'Q2 Jours de déclenchement (niveau 3)' = CALCULATE([Jours niveau 3 ou plus], danger_jour[departement] = "2A")
+		formatString: #,0
+		lineageTag: f520dbcc-462d-42a9-b730-51fbbe63ab9f
+
+	measure 'Q2 I1 jours déclenchés sans feu' = CALCULATE([Q2 I1 (par département)], danger_jour[departement] = "2A")
+		formatString: 0.0 %
+		lineageTag: d21a8896-62fe-4af8-8134-3a6b25549285
+
+	measure 'Q2 I1 volume' = FORMAT(CALCULATE([Jours], danger_jour[niveau_j1] >= 3, danger_jour[nb_feux] = 0, danger_jour[departement] = "2A") + 0, "0") & " jours sans feu sur " & FORMAT([Q2 Jours de déclenchement (niveau 3)], "0")
+		lineageTag: 8ba50d55-e966-47c1-b5c4-0e8206173f53
+
+	measure 'Q2 I2 feux hors jours de déclenchement' = CALCULATE([Q2 I2 (par département)], danger_jour[departement] = "2A")
+		formatString: 0.0 %
+		lineageTag: a7b050f6-03e9-4c2c-9aff-4301673f0eec
+
+	measure 'Q2 Lecture 2A' = CALCULATE([Q2 Lecture], danger_jour[departement] = "2A")
+		lineageTag: a5fc8e6a-846c-4f5f-b75b-2915a7c5591c
+
+	measure 'Q2 Cible I1' = 0.33
+		formatString: 0.0 %
+		lineageTag: 0c144758-fe0a-4195-841a-f3b2c85c4600
+
+	measure 'Q3 I1 feux couverts (niveau 2)' = CALCULATE([Q3 I1 (par département)], danger_jour[departement] = "2A")
+		formatString: 0.0 %
+		lineageTag: 366ee0ca-d26f-405f-ab8f-871ce62cd584
+
+	measure 'Q3 I1 volume' = CALCULATE([Q3 I1 volume (par département)], danger_jour[departement] = "2A")
+		lineageTag: c41de924-9491-4356-9ec7-a84090004b56
+
+	measure 'Q3 Jours déclenchés (niveau 2)' = CALCULATE([Jours niveau 2 ou plus], danger_jour[departement] = "2A")
+		formatString: #,0
+		lineageTag: 507c39a5-7e36-4dc6-8322-dd206d30434f
+
+	measure 'Q3 I2 jours déclenchés par été' = DIVIDE([Q3 Jours déclenchés (niveau 2)], CALCULATE(DISTINCTCOUNT(dim_date[annee]), CALCULATETABLE(danger_jour, danger_jour[departement] = "2A")))
+		formatString: #,0.#
+		lineageTag: df3d7369-fe69-476c-9e3b-deba8381b661
+
+	measure 'Q3 Jours déclenchés sans feu (niveau 2)' = DIVIDE(CALCULATE([Jours], danger_jour[niveau_j1] >= 2, danger_jour[nb_feux] = 0, danger_jour[departement] = "2A") + 0, [Q3 Jours déclenchés (niveau 2)])
+		formatString: 0.0 %
+		lineageTag: cc03f648-127f-47d3-8369-ed1efa6a54ab
+
+	measure 'Q3 Cible I1' = 0.80
+		formatString: 0.0 %
+		lineageTag: 3c7b301c-8d35-461e-af5c-d14d8d1e652f
+
+	measure 'Feux en Corse-du-Sud' = CALCULATE(COUNTROWS(fait_feu), fait_feu[departement] = "2A")
+		formatString: #,0
+		lineageTag: 78f3fb02-2207-4754-af0d-01483741fca7
+
+	measure 'Communes du 2A touchées' = CALCULATE(DISTINCTCOUNT(fait_feu[code_insee]), fait_feu[departement] = "2A")
+		formatString: #,0
+		lineageTag: fff5a617-243e-4790-af2e-ae7fe5717945
+
+	measure 'Feux du 2A en 2024-2025' = CALCULATE(COUNTROWS(fait_feu), REMOVEFILTERS(annee), fait_feu[departement] = "2A", dim_date[annee] IN {2024, 2025})
+		formatString: #,0
+		lineageTag: 3aa9e55f-dca5-42ec-b79d-c12b880761b8
+
+	measure 'Feux sans niveau de danger' = VAR t = [Feux du 2A en 2024-2025] VAR f = CALCULATE([Feux ces jours-là], REMOVEFILTERS(annee), danger_jour[departement] = "2A") RETURN FORMAT(t - f, "0") & " feux sur " & FORMAT(t, "0") & " (" & FORMAT(DIVIDE(t - f, t), "0 %") & ")"
+		lineageTag: 3a1097bd-6a37-42f5-9611-a4eecab3ccf0
+
+	measure 'Seuil choisi' = SELECTEDVALUE(seuil[seuil], 3)
+		formatString: 0
+		lineageTag: 55bbc353-73f4-42bf-97e6-494407a68520
+
+	measure 'Feux par niveau 2A' = CALCULATE([Feux ces jours-là], danger_jour[departement] = "2A")
+		formatString: #,0
+		lineageTag: 8841b118-0d37-4d49-b7e1-64d9703e2727
+
+	measure 'Simulation jours déclenchés' = VAR s = [Seuil choisi] RETURN CALCULATE([Jours], danger_jour[niveau_j1] >= s)
+		formatString: #,0
+		lineageTag: d54414b4-5e5f-49ff-bc04-def6107fe7bb
+
+	measure 'Simulation part des feux couverts' = VAR s = [Seuil choisi] RETURN DIVIDE(CALCULATE([Feux ces jours-là], danger_jour[niveau_j1] >= s), [Feux ces jours-là])
+		formatString: 0.0 %
+		lineageTag: 8a812b4a-09db-4224-8a80-431042aded9b
+
+	measure 'Simulation jours déclenchés sans feu' = VAR s = [Seuil choisi] RETURN IF([Simulation jours déclenchés] >= 10, DIVIDE(CALCULATE([Jours], danger_jour[niveau_j1] >= s, danger_jour[nb_feux] = 0) + 0, [Simulation jours déclenchés]))
+		formatString: 0.0 %
+		lineageTag: 73a4b157-a5c1-4b02-a1e1-ebe788f66fd2
+
+	measure 'Simulation 2A feux couverts' = CALCULATE([Simulation part des feux couverts], danger_jour[departement] = "2A")
+		formatString: 0.0 %
+		lineageTag: f3e00323-a649-4c21-a022-5f98a92f2172
+
+	measure 'Simulation 2A part des jours déclenchés' = DIVIDE(CALCULATE([Simulation jours déclenchés], danger_jour[departement] = "2A"), CALCULATE([Jours], danger_jour[departement] = "2A"))
+		formatString: 0.0 %
+		lineageTag: ee132ebb-964c-4bd0-8a82-66b8609fd084
+
+	measure 'Q3 Part des jours déclenchés (niveau 2)' = DIVIDE([Q3 Jours déclenchés (niveau 2)], CALCULATE([Jours], danger_jour[departement] = "2A"))
+		formatString: 0.0 %
+		lineageTag: f7367c3f-38d7-4286-a265-ab692fe9af13
+
+	measure 'Q3 Feux couverts au niveau 3' = CALCULATE([Simulation 2A feux couverts], seuil[seuil] = 3)
+		formatString: 0.0 %
+		lineageTag: 7d3af7f4-965f-45db-b2d9-8de3a6c1f75a
+
+	measure 'Simulation 2A jours par été' = DIVIDE(CALCULATE([Simulation jours déclenchés], danger_jour[departement] = "2A"), CALCULATE(DISTINCTCOUNT(dim_date[annee]), CALCULATETABLE(danger_jour, danger_jour[departement] = "2A")))
+		formatString: #,0
+		lineageTag: 4ee738f9-be20-4ced-8c8d-3ddb64236754
+
+	column id_date
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 71e67e22-fedd-41fa-9ef5-14d3f107fd68
+		summarizeBy: none
+		sourceColumn: id_date
+
+	column departement
+		dataType: string
+		isHidden
+		lineageTag: 98303ee1-d02e-4672-865d-5f727df77aab
+		summarizeBy: none
+		sourceColumn: departement
+
+	column niveau_j1
+		dataType: int64
+		formatString: 0
+		lineageTag: 26151946-2f22-4d21-a3ed-07a61422de53
+		summarizeBy: none
+		sourceColumn: niveau_j1
+
+	column libelle_niveau
+		dataType: string
+		lineageTag: cadfccff-c338-4e52-bdcb-5d29691eeda0
+		summarizeBy: none
+		sourceColumn: libelle_niveau
+
+	column nb_feux
+		dataType: int64
+		formatString: 0
+		lineageTag: c121ac3d-021e-494b-ba59-e923f9b9abed
+		summarizeBy: none
+		sourceColumn: nb_feux
+
+	partition danger_jour = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\biolo\Documents\feux-de-foret-corse\data\processed\powerbi\danger_jour.parquet"))
+				in
+				    Source
+

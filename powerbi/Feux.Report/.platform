@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Feux"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "11b6d249-33c7-4bc4-a34e-e27f70424a96"
+  }
+}
