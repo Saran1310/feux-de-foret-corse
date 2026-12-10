@@ -1,91 +1,95 @@
 table q4_jours
-	lineageTag: 1deeef87-f302-4cb5-aa61-9df3cd08db41
+	lineageTag: 398af041-da3d-4b8c-825b-4d5d5cc260ee
 
 	measure 'Q4 Jours' = COUNTROWS(q4_jours)
 		formatString: #,0
-		lineageTag: 6821f9b2-edfc-47e2-96fe-712ecd6f484a
+		lineageTag: 9e000e38-dfae-4296-a3bc-9cf53c4cd1de
 
 	measure 'Q4 Jours avec feu' = CALCULATE([Q4 Jours], q4_jours[nb_feux] > 0)
 		formatString: #,0
-		lineageTag: 619111dc-13b1-4d55-b4bc-fcc203286db7
+		lineageTag: 29bbd4ec-5191-40df-b805-32552a232b31
 
 	measure 'Q4 Part des jours avec feu' = IF([Q4 Jours] >= 30, DIVIDE([Q4 Jours avec feu], [Q4 Jours]))
 		formatString: 0.0 %
-		lineageTag: 1daec53b-1377-4b35-942f-b9950ac389e9
+		lineageTag: e5d3b769-baef-49d8-ac7c-3466074a5568
 
 	measure 'Q4 Part niveaux 1 et 2' = IF(MAX(q4_jours[niveau_j1]) <= 2, [Q4 Part des jours avec feu])
 		formatString: 0.0 %
-		lineageTag: 1f2cd7bc-2ee5-44dd-a782-9eaa5ad63bc9
+		lineageTag: b0bb1e80-ebab-4c01-9ca0-c0f657f12b88
 
 	measure 'Q4 Écart 2A - autres (points)' = VAR a = CALCULATE([Q4 Part des jours avec feu], q4_jours[groupe] = "1 - Corse-du-Sud (2A)") VAR r = CALCULATE([Q4 Part des jours avec feu], q4_jours[groupe] = "3 - Autres départements") RETURN IF(ISBLANK(a) || ISBLANK(r), BLANK(), 100 * (a - r))
 		formatString: +0.0;-0.0;0.0
-		lineageTag: b985a5fe-0701-41dc-b794-e7ec3b21cae6
+		lineageTag: ef661bb8-9fff-4680-bc47-c549e46a18fe
 
 	measure 'Q4 I1 écart au niveau 1' = CALCULATE([Q4 Écart 2A - autres (points)], q4_jours[niveau_j1] = 1)
 		formatString: +0.0;-0.0;0.0
-		lineageTag: b2907ff7-f795-4954-8a98-42e17d56024a
+		lineageTag: cedd875b-edb6-4696-9a4d-9de24cde9284
 
 	measure 'Q4 I1 écart au niveau 2' = CALCULATE([Q4 Écart 2A - autres (points)], q4_jours[niveau_j1] = 2)
 		formatString: +0.0;-0.0;0.0
-		lineageTag: ba23498f-13f6-4476-9afa-5ca05f21c9f9
+		lineageTag: 8dea866c-85f9-4694-a251-4ed3c25f6a91
 
 	measure 'Q4 Lecture niveau 1' = IF(ISBLANK([Q4 Jours]), BLANK(), IF([Q4 Jours 2A au niveau 1] >= 30, "Lu", "Non lu (< 30 j)"))
-		lineageTag: 646b21cb-27b0-4de8-bb58-6f169ea22c6f
+		lineageTag: 0995efb8-c6d6-4e72-ad00-d50113146245
 
 	measure 'Q4 Lecture niveau 2' = IF(ISBLANK([Q4 Jours]), BLANK(), IF([Q4 Jours 2A au niveau 2] >= 30, "Lu", "Non lu (< 30 j)"))
-		lineageTag: 81cedc48-10f5-4753-814c-68fa495005b4
+		lineageTag: b3077cf8-ea0e-4e98-9969-7fd4c0828f9e
 
 	measure 'Q4 Lecture' = IF(ISBLANK([Q4 Jours]), BLANK(), IF([Q4 Jours] < 30, "Non lu (< 30 j)", "Lu"))
-		lineageTag: 79e8cce4-96e6-490b-aeae-027371eb8183
+		lineageTag: 5cfc30ec-08dc-4b2e-a469-83742e8070f0
 
 	measure 'Q4 Jours 2A au niveau 1' = CALCULATE([Q4 Jours], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 1)
 		formatString: #,0
-		lineageTag: 132a7816-9ac9-4f10-9463-3b20fb18dc28
+		lineageTag: 936789f7-752a-4b2d-9716-fa1db1fb2d1e
+
+	measure 'Q4 Part du 2A au niveau 2' = CALCULATE([Q4 Part des jours avec feu], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 2)
+		formatString: 0.0 %
+		lineageTag: f84d8753-5ab6-4cbf-b351-2d1d3ef0144a
 
 	measure 'Q4 Jours 2A au niveau 2' = CALCULATE([Q4 Jours], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 2)
 		formatString: #,0
-		lineageTag: ae088cae-1b2f-4667-b6c0-7885452a83a8
+		lineageTag: ec79ec35-6750-4fb5-8b8c-8bcc54e3bc95
 
 	measure 'Q4 Bruit au niveau 2 (points)' = ABS(CALCULATE([Q4 I1 écart au niveau 2], q4_jours[annee] = 2025) - CALCULATE([Q4 I1 écart au niveau 2], q4_jours[annee] = 2024))
 		formatString: 0.0
-		lineageTag: b498d228-bb4c-44da-b1fe-02c15b96a1af
+		lineageTag: 8305938c-73f9-437f-8774-3c29ef54c43a
 
 	column departement
 		dataType: string
-		lineageTag: 4e969f70-f0df-4537-a498-7241f80e76ce
+		lineageTag: b1aec6a4-fc97-4077-b2e8-75f07252a261
 		summarizeBy: none
 		sourceColumn: departement
 
 	column annee
 		dataType: int64
 		formatString: 0
-		lineageTag: 083756a4-c177-4574-a61e-ff64d0dd726e
+		lineageTag: a24a3107-a58e-4f60-9866-33d819adaa5e
 		summarizeBy: none
 		sourceColumn: annee
 
 	column niveau_j1
 		dataType: int64
 		formatString: 0
-		lineageTag: 32e69b24-7185-4596-afd3-5dfc6f890f98
+		lineageTag: 15aba6c7-193a-4825-98c3-f5114a8548b7
 		summarizeBy: none
 		sourceColumn: niveau_j1
 
 	column libelle_niveau
 		dataType: string
-		lineageTag: 9cccb3ec-a98e-491d-8185-21ab97e2bf4a
+		lineageTag: 6aea4dc7-b3f3-4251-8c9f-644665729d8e
 		summarizeBy: none
 		sourceColumn: libelle_niveau
 
 	column groupe
 		dataType: string
-		lineageTag: d071c360-c99a-4a20-ba5c-2912da85a746
+		lineageTag: eb31fc32-091e-42a2-9f16-8767e9986ac5
 		summarizeBy: none
 		sourceColumn: groupe
 
 	column nb_feux
 		dataType: int64
 		formatString: 0
-		lineageTag: b6ce3470-9ef1-4bdf-bf8d-247da3fb2b16
+		lineageTag: 15a84fec-241f-4389-87ac-8dce1332a004
 		summarizeBy: none
 		sourceColumn: nb_feux
 

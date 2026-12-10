@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "carte_dep"
+                      "Entity": "q4_jours"
                     }
                   },
-                  "Property": "Rang du 2A"
+                  "Property": "Q4 Part du 2A au niveau 2"
                 }
               },
-              "queryRef": "carte_dep.Rang du 2A",
-              "nativeQueryRef": "Rang du 2A"
+              "queryRef": "q4_jours.Q4 Part du 2A au niveau 2",
+              "nativeQueryRef": "Q4 Part du 2A au niveau 2"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rang du 2A (niveau 2)'"
+                  "Value": "'Jours avec feu du 2A (niv. 2)'"
                 }
               }
             },
@@ -103,7 +103,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "30D"
                 }
               }
             },

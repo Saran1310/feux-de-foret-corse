@@ -1,48 +1,48 @@
 table controles
-	lineageTag: 1754c069-14ba-44d7-828f-a4de4a61c9ca
+	lineageTag: d0d86fec-22b0-4661-9ae1-2f90e05d6b25
 
 	measure 'Contrôles réussis' = CALCULATE(COUNTROWS(controles), controles[statut] = "Réussi")
 		formatString: #,0
-		lineageTag: 8e80ce92-064d-4eb4-80dc-5c8c38720e3b
+		lineageTag: 4b7f84dc-b3b5-409d-b714-7e54e45a7f22
 
 	measure 'Contrôles en alerte' = CALCULATE(COUNTROWS(controles), controles[statut] = "Alerte")
 		formatString: #,0
-		lineageTag: f4f68436-577e-43b1-8749-d07b8fc91958
+		lineageTag: f1b3afa5-eab6-48fc-9554-34f10d146fdb
 
 	column ordre
 		dataType: int64
 		formatString: 0
-		lineageTag: 44f5d509-1e8d-4cae-b03d-c82922ae68d4
+		lineageTag: 3f245e74-ff89-49ad-9c80-560053adb006
 		summarizeBy: none
 		sourceColumn: ordre
 
 	column dimension
 		dataType: string
-		lineageTag: 1923e47a-3b29-41df-ae67-c8a1acd2b0cc
+		lineageTag: 0ad73fb4-e8db-4b9f-95ca-49cefe91b060
 		summarizeBy: none
 		sourceColumn: dimension
 
 	column regle
 		dataType: string
-		lineageTag: 032ab18f-e453-444e-9204-803252d0ec59
+		lineageTag: d65986a4-bf36-49db-b7cc-e0c50513b79d
 		summarizeBy: none
 		sourceColumn: regle
 
 	column resultat
 		dataType: string
-		lineageTag: f7e7d885-eaa4-4bce-aa38-227e72715bbf
+		lineageTag: edf41e5e-2e2f-44d7-b252-eb7e19400564
 		summarizeBy: none
 		sourceColumn: resultat
 
 	column statut
 		dataType: string
-		lineageTag: 109f79b5-6b85-4f9e-8823-65b480ed51b1
+		lineageTag: b28f5637-2428-494b-8dd8-3f025faf8ed1
 		summarizeBy: none
 		sourceColumn: statut
 
 	column decision
 		dataType: string
-		lineageTag: 5a20a9f8-17c4-404b-a819-4862aa433357
+		lineageTag: c39158e5-3d92-4a14-aea3-d1feed47e607
 		summarizeBy: none
 		sourceColumn: decision
 

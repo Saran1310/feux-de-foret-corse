@@ -62,11 +62,11 @@
                       "Entity": "fait_feu"
                     }
                   },
-                  "Property": "Feux de l'année"
+                  "Property": "Feux d'été de l'année"
                 }
               },
-              "queryRef": "fait_feu.Feux de l'année",
-              "nativeQueryRef": "Feux de l'année"
+              "queryRef": "fait_feu.Feux d'été de l'année",
+              "nativeQueryRef": "Feux d'été de l'année"
             }
           ]
         },
@@ -480,7 +480,7 @@
             }
           },
           "selector": {
-            "metadata": "fait_feu.Feux de l'année"
+            "metadata": "fait_feu.Feux d'été de l'année"
           }
         },
         {
@@ -547,7 +547,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le nombre de feux baisse : feux d''été par an de chaque période (pointillé)'"
+                  "Value": "'Les feux d''été (juin à septembre) baissent : chaque été, et moyenne de la période (pointillé)'"
                 }
               }
             }

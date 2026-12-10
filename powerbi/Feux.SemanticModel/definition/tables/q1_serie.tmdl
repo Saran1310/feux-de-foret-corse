@@ -1,117 +1,117 @@
 table q1_serie
-	lineageTag: b1dec59a-c01f-4dca-a4ce-a0dd1fb8fa91
+	lineageTag: bafc5595-c23b-4950-85e8-1938e5f1917c
 
 	measure 'Q1 I1 par été' = SUM(q1_serie[i1])
 		formatString: 0.0 %
-		lineageTag: bdc2dc2b-6f8c-4386-9554-988a28f4540c
+		lineageTag: fc8c7cbd-c66e-4869-8504-96494a6a2f17
 
 	measure 'Q1 I2 par été (lu au-dessus de 20 ha)' = IF(SUM(q1_serie[ha]) >= 20, SUM(q1_serie[i2]))
 		formatString: 0.0 %
-		lineageTag: 3cc0b665-17ef-4165-83aa-99002b9681d3
+		lineageTag: beac1ef0-1b2a-4836-8316-fc85345382f8
 
 	measure 'Q1 Référence' = [Q1 I1 part des feux dans la liste]
 		formatString: 0.0 %
-		lineageTag: 1307ba95-3049-4153-9dbc-69802797e261
+		lineageTag: ffbe3f50-b7de-45c9-aba1-00b926135a7a
 
 	measure 'Q1 I1 étés sélectionnés' = DIVIDE(SUM(q1_serie[dans]), SUM(q1_serie[feux]))
 		formatString: 0.0 %
-		lineageTag: f360555f-6187-46df-b59b-3c5a864979a1
+		lineageTag: e1015608-270c-4c37-a5b3-486ec1c3d443
 
 	measure 'Q1 I1 moyenne par été' = AVERAGE(q1_serie[i1])
 		formatString: 0.0 %
-		lineageTag: 22094aa1-06ee-4c48-a8e7-a0384e51332d
+		lineageTag: 7e9cb946-ff3c-40ee-aa1c-2c22161cb9bd
 
 	measure 'Q1 Volume étés sélectionnés' = IF(ISBLANK(SUM(q1_serie[feux])), BLANK(), FORMAT(SUM(q1_serie[dans]), "0") & " sur " & FORMAT(SUM(q1_serie[feux]), "0") & " feux")
-		lineageTag: a8f90798-8134-4940-bd02-8d7fb25dda04
+		lineageTag: bd851937-6044-48ed-a705-e55a147471a1
 
 	measure 'Q1 I2 étés sélectionnés' = IF(SUM(q1_serie[ha]) >= 20, DIVIDE(SUM(q1_serie[ha_dans]), SUM(q1_serie[ha])))
 		formatString: 0.0 %
-		lineageTag: 8676f8e3-4141-4657-bbf1-033259b66006
+		lineageTag: 1c0e0471-9f2d-45e6-bb22-0a1fd38c8f4d
 
 	measure 'Q1 Cible' = [Q1 Cible 2027]
 		formatString: 0.0 %
-		lineageTag: fc4b9b59-26f5-4b0c-af98-f5adb9331923
+		lineageTag: 174c8855-133f-4002-b0c2-7773ed3ec5ea
 
 	measure 'Q1 Bruit (points)' = 100 * MAXX(ALL(q1_serie), ABS(q1_serie[var_i1]))
 		formatString: 0.0
-		lineageTag: 5c32a3f5-20a4-422a-a0e1-27d7a3ab53d7
+		lineageTag: ef0e98c7-76e7-442f-8bfe-fdc51f563895
 
 	measure 'Q1 Feux dans la liste par été' = SUM(q1_serie[dans])
 		formatString: #,0
-		lineageTag: 4c5d72c9-8eb8-4a4b-8e9a-fb16201a5807
+		lineageTag: 8c4ac3f8-714e-47d5-8044-9a6a0848f67e
 
 	measure 'Q1 Feux hors liste par été' = SUM(q1_serie[hors])
 		formatString: #,0
-		lineageTag: 6b4aaf14-dd54-497a-b5fd-06f71f008f38
+		lineageTag: 0466a3f8-0c11-4a68-8a76-775076e8244e
 
 	measure 'Q1 Part dans la liste' = DIVIDE(SUM(q1_serie[dans]), SUM(q1_serie[dans]) + SUM(q1_serie[hors]))
 		formatString: 0 %
-		lineageTag: 77cf4b2d-ba43-46aa-bd21-e4c1a622f597
+		lineageTag: 82fd434b-323f-4736-944b-cd908b1ece24
 
 	measure 'Q1 Part hors liste' = DIVIDE(SUM(q1_serie[hors]), SUM(q1_serie[dans]) + SUM(q1_serie[hors]))
 		formatString: 0 %
-		lineageTag: d744436d-7d79-4dd8-b289-2130e043991e
+		lineageTag: b44d9cb4-737f-413b-90f0-08de33ad6635
 
 	column annee
 		dataType: int64
 		formatString: 0
-		lineageTag: 3ddb6235-45c2-445b-adae-b4c1cab02aec
+		lineageTag: 544d0ef0-2cfd-4244-b327-7f1575481b16
 		summarizeBy: none
 		sourceColumn: annee
 
 	column feux
 		dataType: int64
 		formatString: 0
-		lineageTag: 42a43e4b-81dd-40fd-902e-28caeaa6e4f4
+		lineageTag: 647be95e-ce8c-4445-87fe-10b714a24686
 		summarizeBy: none
 		sourceColumn: feux
 
 	column dans
 		dataType: int64
 		formatString: 0
-		lineageTag: 0fef849e-aaf1-4737-a2a9-c882d5da4453
+		lineageTag: 95ed8f7c-047e-4551-a4e6-9ac1c9309095
 		summarizeBy: none
 		sourceColumn: dans
 
 	column hors
 		dataType: int64
 		formatString: 0
-		lineageTag: 0960a883-a0cd-400a-9990-2a4d79c28226
+		lineageTag: 8b41c8fd-db02-449d-a367-0517021b9cac
 		summarizeBy: none
 		sourceColumn: hors
 
 	column i1
 		dataType: double
 		formatString: 0.0 %
-		lineageTag: 155f2156-bf5f-43d7-8846-8c2a6a604455
+		lineageTag: 63ffe863-a1bd-4b32-90cc-a9d2b9b65fa7
 		summarizeBy: none
 		sourceColumn: i1
 
 	column i2
 		dataType: double
 		formatString: 0.0 %
-		lineageTag: 43946c03-6c58-4b69-80e5-8e8db12ba089
+		lineageTag: 16928feb-191d-49c9-8056-ea8bbbd328e6
 		summarizeBy: none
 		sourceColumn: i2
 
 	column ha
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 9f7f8fe1-0a98-446a-a65d-1bbb9b34360a
+		lineageTag: bc740e4e-c886-4d31-a216-cc28fa769fab
 		summarizeBy: none
 		sourceColumn: ha
 
 	column var_i1
 		dataType: double
 		formatString: 0.0 %
-		lineageTag: b65aa160-a209-49cf-9e82-c926509f2fbd
+		lineageTag: 6a3def9e-3de4-4584-ba61-47332ba9d364
 		summarizeBy: none
 		sourceColumn: var_i1
 
 	column ha_dans
 		dataType: double
 		formatString: #,0.0
-		lineageTag: e9f634c4-505f-4508-aa6e-642c74fefa39
+		lineageTag: 85c26fd4-2842-4c6a-9aaa-341d80cd46ff
 		summarizeBy: none
 		sourceColumn: ha_dans
 

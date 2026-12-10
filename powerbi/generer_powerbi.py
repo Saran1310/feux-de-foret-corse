@@ -231,7 +231,7 @@ MEASURES = {
          f"DIVIDE(CALCULATE([Surface brûlée (ha)], {ETE_REF}, {A2}, dim_commune[liste_reference] = TRUE()), "
          f"CALCULATE([Surface brûlée (ha)], {ETE_REF}, {A2}))", PCT),
         ("Q1 Cible 2027", "0.60", PCT),
-        ("Feux de l'année", "[Nombre de feux]", NB),
+        ("Feux d'été de l'année", "CALCULATE([Nombre de feux], dim_date[ete_juin_septembre] = TRUE())", NB),
         ("Feux d'été par an de la période",
          "VAR b = MAX(dim_date[bloc_5_ans]) RETURN IF(ISBLANK([Nombre de feux]), BLANK(), "
          "CALCULATE([Feux d'été par an (moyenne)], REMOVEFILTERS(annee), REMOVEFILTERS(dim_date), dim_date[bloc_5_ans] = b))", NB),
@@ -396,6 +396,7 @@ MEASURES = {
         ("Q4 Lecture niveau 2", 'IF(ISBLANK([Q4 Jours]), BLANK(), IF([Q4 Jours 2A au niveau 2] >= 30, "Lu", "Non lu (< 30 j)"))', None),
         ("Q4 Lecture", 'IF(ISBLANK([Q4 Jours]), BLANK(), IF([Q4 Jours] < 30, "Non lu (< 30 j)", "Lu"))', None),
         ("Q4 Jours 2A au niveau 1", 'CALCULATE([Q4 Jours], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 1)', NB),
+        ("Q4 Part du 2A au niveau 2", 'CALCULATE([Q4 Part des jours avec feu], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 2)', PCT),
         ("Q4 Jours 2A au niveau 2", 'CALCULATE([Q4 Jours], q4_jours[groupe] = "1 - Corse-du-Sud (2A)", q4_jours[niveau_j1] = 2)', NB),
         ("Q4 Bruit au niveau 2 (points)",
          "ABS(CALCULATE([Q4 I1 écart au niveau 2], q4_jours[annee] = 2025) "
@@ -404,11 +405,6 @@ MEASURES = {
     "carte_dep": [
         ("Part des jours avec feu au niveau 2", "CALCULATE([Q4 Part des jours avec feu], q4_jours[niveau_j1] = 2)", PCT),
         ("Carte de France", CARTE, None),
-        ("Rang du 2A",
-         'VAR p = CALCULATE([Part des jours avec feu au niveau 2], carte_dep[departement] = "2A") '
-         'VAR lus = COUNTROWS(FILTER(ALL(carte_dep), NOT ISBLANK([Part des jours avec feu au niveau 2]))) '
-         'VAR rang = COUNTROWS(FILTER(ALL(carte_dep), [Part des jours avec feu au niveau 2] > p)) + 1 '
-         'RETURN IF(ISBLANK(p), "Non lu", FORMAT(rang, "0") & IF(rang = 1, "er", "e") & " sur " & FORMAT(lus, "0"))', None),
     ],
     "controles": [
         ("Contrôles réussis", 'CALCULATE(COUNTROWS(controles), controles[statut] = "Réussi")', NB),
@@ -650,7 +646,7 @@ def filtre_annees(vid, x=720, y=8, w=260, h=64):
     return slicer(vid, x, y, w, h, "Années", "annee", "annee")
 
 
-TEXTE = {"Rang du 2A", "Q1 I1 volume", "Q1 Volume étés sélectionnés", "Q2 I1 volume", "Q3 I1 volume", "Q2 Lecture 2A", "Feux sans niveau de danger"}
+TEXTE = {"Q1 I1 volume", "Q1 Volume étés sélectionnés", "Q2 I1 volume", "Q3 I1 volume", "Q2 Lecture 2A", "Feux sans niveau de danger"}
 
 
 ALERTE = {"Q2 I2 feux hors jours de déclenchement"}  # garde-fou : valeur haute = mauvais signe, en orange
@@ -711,8 +707,8 @@ p_synthese = [
                        ("Feux par an (année entière)", F, "Feux par an"),
                        ("Feux d'été par an (juin à septembre)", F, "Feux d'été par an (moyenne)")]),
     visual("lnTend", "lineStackedColumnComboChart", 20, 205, 640, 510,
-           "Le nombre de feux baisse : feux d'été par an de chaque période (pointillé)",
-           {"Category": [("annee", "annee", COL)], "Y": [(F, "Feux de l'année", MES)],
+           "Les feux d'été (juin à septembre) baissent : chaque été, et moyenne de la période (pointillé)",
+           {"Category": [("annee", "annee", COL)], "Y": [(F, "Feux d'été de l'année", MES)],
             "Series": [("dim_date", "bloc_5_ans", COL)],
             "Y2": [(F, "Feux d'été par an de la période", MES),
                    (F, "Étiquette feux d'été de la période", MES)]},
@@ -735,7 +731,7 @@ p_synthese = [
             "labels": [{"properties": {"show": lit("true"), "fontSize": lit("14D"), "labelDisplayUnits": lit("1D"),
                                        "color": {"solid": {"color": lit("'#000000'")}}, "labelPosition": lit("'Above'")}}]
                       + [{"properties": {"showSeries": lit("false")}, "selector": {"metadata": f"fait_feu.{m}"}}
-                         for m in ("Feux de l'année", "Feux d'été par an de la période")]
+                         for m in ("Feux d'été de l'année", "Feux d'été par an de la période")]
                       + [{"properties": {"showSeries": lit("true")},
                           "selector": {"metadata": "fait_feu.Étiquette feux d'été de la période"}}],
             "legend": [{"properties": {"show": lit("true"), "position": lit("'Top'")}}]}),
@@ -914,7 +910,7 @@ p_q4 = [
     filtre_annees("y5", 995),
     *cartes("k5", 70, [("Écart niveau 1 (pts)", Q4, "Q4 I1 écart au niveau 1"),
                        ("Écart niveau 2 (pts)", Q4, "Q4 I1 écart au niveau 2"),
-                       ("Rang du 2A (niveau 2)", "carte_dep", "Rang du 2A"),
+                       ("Jours avec feu du 2A (niv. 2)", Q4, "Q4 Part du 2A au niveau 2"),
                        ("Jours du 2A (niv. 2)", Q4, "Q4 Jours 2A au niveau 2")]),
     visual("carte", "tableEx", 20, 195, 520, 480,
            "Part des jours avec feu au niveau 2, par département",
