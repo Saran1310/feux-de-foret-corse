@@ -1,8 +1,8 @@
 # Glossaire du cours de KPI
 
-Dernière mise à jour : 2026-12-08 (ticket #137)
+Dernière mise à jour : 2026-12-09 (ticket #158)
 
-Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les termes des sources et des données (BDIFF, Météo des forêts, feu de forêt, saison feux, etc.) sont dans `docs/glossaire.md` et ne sont pas recopiés ici. Quand deux sources diffèrent sur la définition d'un concept, la fiche le note dans « Divergences » et la rubrique « Règle retenue » tranche. Les termes de la séance 4 (baseline, ROI, hypothèse critique) seront ajoutés ensuite.
+Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les termes des sources et des données (BDIFF, Météo des forêts, feu de forêt, saison feux, etc.) sont dans `docs/glossaire.md` et ne sont pas recopiés ici. Quand deux sources diffèrent sur la définition d'un concept, la fiche le note dans « Divergences » et la rubrique « Règle retenue » tranche. Les termes de la séance 4 (baseline, classement par impact et coût, coût évité, délai de retour, hypothèse critique, plafond du bénéfice, ROI, statut d'un chiffre) ont été ajoutés le 2026-12-09 (ticket #158).
 
 ## Attribution
 
@@ -16,6 +16,18 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 - **Origine de la définition :** Consigne du dossier KPI (partie E) et `kpi/03_attribution.md`.
 - **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137)
 
+## Baseline
+
+- **Définition :** Ce qui se passe si l'on ne fait rien : les moyens, les coûts et les résultats sans la recommandation. Seul ce que la recommandation ajoute à la baseline entre dans le ROI ; ce qui est déjà payé ou fait sans le projet n'y entre pas.
+- **Sources et colonnes :** `kpi/05_roi.md` (section 1). Pas de colonne : la baseline de la Q1 vient de la convention État - Collectivité de Corse de 2026 (19 patrouilles, 510 € par point de surveillance et par jour).
+- **Divergences :** La consigne parle de « ne rien faire ». Pour le SDIS 2A, « ne rien faire » ne veut pas dire « zéro moyen » : la surveillance estivale existe déjà. On garde le sens de la consigne : la baseline est le dispositif actuel, inchangé.
+- **Règle retenue :** La baseline est le dispositif en place avant la recommandation. Les 718 080 € de la surveillance estivale 2026 de la Corse-du-Sud sont dans la baseline et hors du ROI.
+- **Unité ou granularité :** Euros, jours de travail, ou la valeur de l'indicateur sans action.
+- **Exemple :** Q1 : les 19 patrouilles sont payées avec ou sans la liste de communes ; seuls les 15,5 jours de travail du départ et les 4 jours par an pour faire et mesurer la liste sont ajoutés.
+- **Statut :** défini
+- **Origine de la définition :** Consigne du dossier KPI (partie G).
+- **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
+
 ## Bruit
 
 - **Définition :** Variation d'un indicateur d'une année à l'autre alors qu'aucune action n'a eu lieu. Elle donne l'ordre de grandeur de ce qui peut changer sans cause. On vérifie d'abord s'il y a une tendance.
@@ -27,6 +39,42 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 - **Statut :** vérifié dans les données (calcul reproductible) ; un seuil d'alerte n'est pas estimable avec deux saisons
 - **Origine de la définition :** Consigne du dossier KPI (partie D) et fiche Q4 (ticket #134, pull request #135).
 - **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137)
+
+## Classement par impact et coût
+
+- **Définition :** Ordre dans lequel mener les objectifs retenus. Les objectifs dont une donnée nécessaire manque sont reportés d'abord ; les autres sont placés sur une matrice qui croise leur impact et leur coût, lus ensemble.
+- **Sources et colonnes :** `kpi/04_classement.md` (sections 1 à 5), où sont écrites les règles des trois niveaux d'impact et des trois niveaux de coût.
+- **Divergences :** Diviser l'impact par le coût donnerait un seul chiffre, mais il cache les deux valeurs : un objectif très utile et très cher peut avoir le même ratio qu'un objectif inutile et gratuit.
+- **Règle retenue :** Pas de ratio. Impact et coût sont donnés côte à côte, en niveaux (fort, moyen, faible), parce que le coût d'un jour de dispositif n'est pas connu (D-011 de `docs/decisions.md`). Un bénéfice qui n'est qu'une hypothèse est classé avec cette réserve écrite.
+- **Unité ou granularité :** Un rang par objectif (une question analytique Q1 à Q4).
+- **Exemple :** Q1 : impact fort, coût faible, rang 1 ; Q2 : donnée manquante, reportée (section « Objectifs abandonnés ou reportés » de `kpi/decisions-kpi.md`).
+- **Statut :** défini ; classement proposé, à valider par le groupe
+- **Origine de la définition :** Consigne du dossier KPI (partie F).
+- **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
+
+## Coût évité
+
+- **Définition :** Bénéfice d'une recommandation qui ne rapporte aucune recette : la dépense ou la perte qui n'a pas lieu grâce à elle.
+- **Sources et colonnes :** `kpi/05_roi.md` (section 4). Pour la Q1, un hectare non brûlé est valorisé par la restauration (5 000 à 10 000 €, ministère, 2026) et par les services rendus par la forêt pendant sa reconstitution (970 € par an pendant 10 ans, Centre d'analyse stratégique 2009 et ONF).
+- **Divergences :** Deux façons de valoriser un hectare : ce que coûte sa restauration, ou ce que la société perd tant qu'il n'est pas reconstitué. La forêt méditerranéenne se régénère souvent seule, sans replantation (ONF) : la restauration n'est alors pas payée.
+- **Règle retenue :** Le scénario prudent ne compte que les services perdus (9 700 € par hectare) ; les scénarios central et optimiste y ajoutent la restauration (17 200 € et 19 700 € par hectare). Chaque coût évité est mesuré par un indicateur du jeu.
+- **Unité ou granularité :** Euros par saison.
+- **Exemple :** Q1, scénario central : 5 % des 52,5 ha brûlés par été dans la liste évités, soit 45 123 € par saison pleine.
+- **Statut :** défini ; la part évitée est une hypothèse (voir « Hypothèse critique »)
+- **Origine de la définition :** Consigne du dossier KPI (partie G).
+- **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
+
+## Délai de retour
+
+- **Définition :** L'année où le cumul net (bénéfices moins coûts, additionnés année après année) passe à zéro ou au-dessus. Il se lit avec l'horizon : un délai au-delà de l'horizon veut dire que la recommandation ne se rembourse pas dans la période étudiée.
+- **Sources et colonnes :** `kpi/05_roi.md` (section 6, échéancier) ; calcul : `src/roi_q1.py`.
+- **Divergences :** Aucune.
+- **Règle retenue :** Les coûts initiaux, les coûts récurrents et les bénéfices sont séparés année par année. Le bénéfice de la première année est réduit tant que le dispositif n'est pas pleinement en place (50 % en 2027 pour la Q1).
+- **Unité ou granularité :** Une année.
+- **Exemple :** Q1 : retour en 2027 au scénario central ; pas de retour d'ici 2029 au scénario prudent.
+- **Statut :** défini
+- **Origine de la définition :** Consigne du dossier KPI (partie G).
+- **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
 
 ## Groupe de comparaison
 
@@ -52,6 +100,18 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 - **Origine de la définition :** Consigne du dossier KPI (partie D), D-009 et D-010 ; corrigée après la relecture d'Arouna TOURE (pull request #139).
 - **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137)
 
+## Hypothèse critique
+
+- **Définition :** Le paramètre du ROI qui fait basculer la décision (ROI égal à zéro) pour la plus petite variation, en pourcentage. Il se trouve par le calcul, en faisant varier un paramètre à la fois.
+- **Sources et colonnes :** `kpi/05_roi.md` (sections 7 et 8) ; calcul : `src/roi_q1.py`, section « Bascule ».
+- **Divergences :** Deux paramètres de la Q1 basculent à la même variation (-69 %) : l'effet et les hectares brûlés dans la liste.
+- **Règle retenue :** À variation égale, l'hypothèse critique est le paramètre le moins sourcé. Pour la Q1, c'est l'effet (aucune source), et non les hectares (mesurés sur dix étés).
+- **Unité ou granularité :** Un paramètre et sa variation de bascule, en pourcentage.
+- **Exemple :** Q1 : la part des hectares de la liste évitée par le meilleur placement des patrouilles ; si elle passe de 5 % à 1,53 %, le ROI tombe à zéro.
+- **Statut :** vérifié par le calcul
+- **Origine de la définition :** Consigne du dossier KPI (partie G).
+- **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
+
 ## Intervalle de confiance
 
 - **Définition :** Plage de valeurs compatible avec la mesure d'un indicateur. À 95 %, on s'attend à ce que la vraie valeur y soit dans 95 cas sur 100, si les hypothèses du calcul sont vraies.
@@ -63,6 +123,30 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 - **Statut :** défini ; hypothèse d'indépendance des jours non testée
 - **Origine de la définition :** Fiches Q2 et Q4 (`kpi/fiche-indicateurs-arouna-toure.md`, `kpi/fiche-indicateurs-saran-diabagate.md`).
 - **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137), à la demande d'Arouna TOURE (pull request #139)
+
+## Plafond du bénéfice
+
+- **Définition :** La plus grande valeur que le bénéfice peut atteindre, si la recommandation évitait tout ce qu'elle vise. Il est calculé sur la couche de données que lisent les indicateurs.
+- **Sources et colonnes :** `kpi/05_roi.md` (section 4) ; calcul : `src/roi_q1.py`, sur l'export BDIFF de la Corse-du-Sud (couche bronze : `Code INSEE`, `Date de première alerte`, `Surface parcourue (m2)`), avec les fonctions de `src/objectif_q1.py`.
+- **Divergences :** La moyenne des hectares dépend de quelques grands feux : avec l'été 2017, 52,5 ha par été dans la liste ; sans lui, 26,2 ha.
+- **Règle retenue :** On garde la moyenne des étés 2016-2025, l'historique de la Q1 (D-018), sans retirer l'été 2017, et on écrit son poids.
+- **Unité ou granularité :** Hectares par été, puis euros par été.
+- **Exemple :** Q1 : 52,5 ha par été, soit 902 458 € par été au scénario central. Le bénéfice retenu n'en vise que 1 % à 10 %.
+- **Statut :** vérifié dans les données (calcul reproductible)
+- **Origine de la définition :** Consigne du dossier KPI (partie G).
+- **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
+
+## ROI
+
+- **Définition :** Retour sur investissement : (bénéfices moins coûts) divisé par les coûts, sur un horizon écrit. Les coûts sont ceux que la recommandation ajoute à la baseline, en trois familles : initiaux (une fois), récurrents (chaque année, dont le coût de mesurer l'indicateur) et cachés.
+- **Sources et colonnes :** `kpi/05_roi.md` (section 5) ; calcul : `src/roi_q1.py`.
+- **Divergences :** Quand les coûts sont très petits, le ratio devient très grand sans que la décision soit plus sûre (Q1, scénario optimiste : +3 585 % pour 7 012 € de coûts). Le rapport du Sénat d'août 2022 sur le risque incendie propose de mieux prendre en compte la « valeur du sauvé », sans en faire un ratio rapporté aux coûts.
+- **Règle retenue :** Le ROI est toujours donné avec les bénéfices et les coûts en euros à côté, et avec trois scénarios (prudent, central, optimiste). Chaque chiffre a un statut (voir « Statut d'un chiffre »).
+- **Unité ou granularité :** Pourcentage, sur l'horizon choisi (trois saisons, 2027 à 2029, pour la Q1).
+- **Exemple :** Q1 : -66,6 % (prudent), +226,0 % (central : 112 807 € de bénéfices pour 34 602 € de coûts), +3 585,0 % (optimiste).
+- **Statut :** défini ; le bénéfice reste une hypothèse
+- **Origine de la définition :** Consigne du dossier KPI (partie G).
+- **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
 
 ## Seuil d'alerte
 
@@ -99,3 +183,15 @@ Ce glossaire définit les termes du cours de KPI utilisés dans `kpi/`. Les term
 - **Statut :** défini
 - **Origine de la définition :** Consigne du dossier KPI (parties B et D).
 - **Ajouté par :** Saran DIABAGATE, 2026-12-08 (ticket #137)
+
+## Statut d'un chiffre
+
+- **Définition :** L'origine d'un chiffre, écrite à côté de lui : **sourcé** (établi, tiré d'une source citée ou des données), **estimé** (calculé à partir d'un chiffre sourcé, avec une règle écrite) ou **hypothèse** (supposé, sans source).
+- **Sources et colonnes :** `kpi/05_roi.md` (section 2), où chaque paramètre du ROI a son statut ; `src/roi_q1.py`, où chaque constante est marquée S, E ou H.
+- **Divergences :** Un chiffre qui vient d'un tableur ou d'un script n'est pas sourcé pour autant : il est estimé si la règle de calcul et le chiffre de départ sont écrits.
+- **Règle retenue :** Aucun chiffre du dossier de ROI n'est partagé sans statut.
+- **Unité ou granularité :** Un statut par chiffre.
+- **Exemple :** 510 € par point de surveillance et par jour : sourcé ; 255 € par jour et par agent : estimé (510 € / 2 agents) ; 5 % d'hectares évités : hypothèse.
+- **Statut :** défini
+- **Origine de la définition :** Consigne du dossier KPI (partie G).
+- **Ajouté par :** Arouna TOURE, 2026-12-09 (ticket #158)
