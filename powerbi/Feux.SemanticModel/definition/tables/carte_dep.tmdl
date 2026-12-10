@@ -1,32 +1,32 @@
 table carte_dep
-	lineageTag: fe7e37d8-b1cf-4919-a816-b3ccdb3e8043
+	lineageTag: 17785322-9ced-4d65-a9bd-eb5c4b548088
 
 	measure 'Part des jours avec feu au niveau 2' = CALCULATE([Q4 Part des jours avec feu], q4_jours[niveau_j1] = 2)
 		formatString: 0.0 %
-		lineageTag: ea6d7df6-180f-4647-a677-859c5e5a2b12
+		lineageTag: 827782b8-ff57-4c89-afb1-ac9c7a9a22bb
 
 	measure 'Carte de France' = VAR traces = CONCATENATEX(carte_dep, VAR p = [Part des jours avec feu au niveau 2] VAR c = IF(ISBLANK(p), "%23D9DED9", SWITCH(TRUE(), p < 0.1, "%23E5F2E0", p < 0.2, "%23B5DCA0", p < 0.3, "%2378BE6E", p < 0.4, "%23339A52", "%230B5E35")) RETURN "<path d='" & carte_dep[trace] & "' fill='" & c & "' stroke='white' stroke-width='0.6'/>", "") VAR corse = "<path d='" & LOOKUPVALUE(carte_dep[trace], carte_dep[departement], "2A") & "' fill='none' stroke='%23F59A3A' stroke-width='2.5'/>" RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'>" & traces & corse & "<rect x='8' y='340' width='22' height='20' fill='%23E5F2E0' stroke='%23666' stroke-width='0.5'/><text x='38' y='356' font-family='Segoe UI' font-size='19' fill='%231E2A23'>moins de 10 %25</text><rect x='8' y='370' width='22' height='20' fill='%23B5DCA0' stroke='%23666' stroke-width='0.5'/><text x='38' y='386' font-family='Segoe UI' font-size='19' fill='%231E2A23'>10 à 20 %25</text><rect x='8' y='400' width='22' height='20' fill='%2378BE6E' stroke='%23666' stroke-width='0.5'/><text x='38' y='416' font-family='Segoe UI' font-size='19' fill='%231E2A23'>20 à 30 %25</text><rect x='8' y='430' width='22' height='20' fill='%23339A52' stroke='%23666' stroke-width='0.5'/><text x='38' y='446' font-family='Segoe UI' font-size='19' fill='%231E2A23'>30 à 40 %25</text><rect x='8' y='460' width='22' height='20' fill='%230B5E35' stroke='%23666' stroke-width='0.5'/><text x='38' y='476' font-family='Segoe UI' font-size='19' fill='%231E2A23'>40 %25 et plus</text><rect x='8' y='490' width='22' height='20' fill='%23D9DED9' stroke='%23666' stroke-width='0.5'/><text x='38' y='506' font-family='Segoe UI' font-size='19' fill='%231E2A23'>non lu (moins de 30 jours)</text><rect x='8' y='520' width='22' height='20' fill='none' stroke='%23F59A3A' stroke-width='3'/><text x='38' y='536' font-family='Segoe UI' font-size='19' fill='%231E2A23'>Corse-du-Sud</text></svg>"
-		lineageTag: f942aa39-7fed-434b-afd7-143e3f760287
+		lineageTag: 62095be2-1b02-4d87-ade2-fb7988b8a5ba
 		dataCategory: ImageUrl
 
 	measure 'Rang du 2A' = VAR p = CALCULATE([Part des jours avec feu au niveau 2], carte_dep[departement] = "2A") VAR lus = COUNTROWS(FILTER(ALL(carte_dep), NOT ISBLANK([Part des jours avec feu au niveau 2]))) VAR rang = COUNTROWS(FILTER(ALL(carte_dep), [Part des jours avec feu au niveau 2] > p)) + 1 RETURN IF(ISBLANK(p), "Non lu", FORMAT(rang, "0") & IF(rang = 1, "er", "e") & " sur " & FORMAT(lus, "0"))
-		lineageTag: ad064c9d-6b56-4555-b823-b72225885d4b
+		lineageTag: 619aa193-fb2f-4432-bd41-fc7260452570
 
 	column departement
 		dataType: string
-		lineageTag: 0692a3e6-1b06-4694-a7c2-370856f68b94
+		lineageTag: 62471f48-8c45-4da2-b434-c2e82a4fafa8
 		summarizeBy: none
 		sourceColumn: departement
 
 	column nom
 		dataType: string
-		lineageTag: 17fcf892-990a-4f4e-b93c-c97934d5db4e
+		lineageTag: 021ef897-bcc7-4041-bf74-b4e17d62fd37
 		summarizeBy: none
 		sourceColumn: nom
 
 	column trace
 		dataType: string
-		lineageTag: 2a1af832-49de-4a3a-94e4-cd2439da615e
+		lineageTag: 3cd9993a-492e-45a4-9b47-1361d1285820
 		summarizeBy: none
 		sourceColumn: trace
 

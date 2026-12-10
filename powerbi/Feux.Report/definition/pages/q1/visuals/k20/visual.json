@@ -23,11 +23,11 @@
                       "Entity": "q1_serie"
                     }
                   },
-                  "Property": "Q1 I1 étés sélectionnés"
+                  "Property": "Q1 I1 moyenne par été"
                 }
               },
-              "queryRef": "q1_serie.Q1 I1 étés sélectionnés",
-              "nativeQueryRef": "Q1 I1 étés sélectionnés"
+              "queryRef": "q1_serie.Q1 I1 moyenne par été",
+              "nativeQueryRef": "Q1 I1 moyenne par été"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux d''été dans la liste (2016-2025)'"
+                  "Value": "'I1 moyen par été (2016-2025)'"
                 }
               }
             },

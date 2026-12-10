@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "colHa",
   "position": {
-    "x": 795,
+    "x": 675,
     "y": 230,
     "z": 9,
     "height": 510,
-    "width": 465,
+    "width": 585,
     "tabOrder": 9
   },
   "visual": {
@@ -104,7 +104,21 @@
             "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "'Scalar'"
+                  "Value": "'Categorical'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -1102,7 +1116,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hectares brûlés : 3 années font 48 % du total (en rouge)'"
+                  "Value": "'Hectares brûlés : 3 années font 48 % du total (rouge)'"
                 }
               }
             }

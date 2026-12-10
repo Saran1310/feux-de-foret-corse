@@ -1,15 +1,15 @@
 table dim_departement
-	lineageTag: 842d0b4e-c364-4cba-a362-5ab210d8aeca
+	lineageTag: bfbd97e3-1257-4db7-aea5-27093becd125
 
 	column departement
 		dataType: string
-		lineageTag: bfb41175-463a-47a8-a311-7b4e2eaf8883
+		lineageTag: b8e3a160-14ef-477b-ae07-c0bb14de7f99
 		summarizeBy: none
 		sourceColumn: departement
 
 	column nom_departement
 		dataType: string
-		lineageTag: 1e65b630-1c1b-4525-8030-6acea61229b2
+		lineageTag: 845a51a5-4b4a-45f5-942e-96db24bfe059
 		summarizeBy: none
 		sourceColumn: nom_departement
 

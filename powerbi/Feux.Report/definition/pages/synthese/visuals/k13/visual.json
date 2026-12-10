@@ -49,7 +49,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux d''été par an'"
+                  "Value": "'Feux d''été par an (juin à septembre)'"
                 }
               }
             },

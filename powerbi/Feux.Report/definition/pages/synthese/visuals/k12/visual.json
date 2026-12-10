@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux par an'"
+                  "Value": "'Feux par an (année entière)'"
                 }
               }
             },
